@@ -125,7 +125,7 @@
       <div id="bh-clock" style="font-size:12px; color:#94a3b8; margin-top:2px;">Memuat tanggal, hari & jam WIB...</div>
       <div id="bh-live-countdown" style="font-size:11px; color:#fbbf24; font-weight:800; margin-top:2px; font-family:monospace;">⏳ Menghitung mundur real-time...</div>
     </div>
-    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; width:100%; margin-top:4px;">
       <span title="Penyimpanan lokal & IndexedDB terpisah dari v10.4" style="font-size:10px; background:#3b0764; color:#e9d5ff; padding:4px 8px; border-radius:8px; border:1px solid #a855f7; font-weight:800;">💾 Storage: v11_sep</span>
       <span id="bh-live-badge" style="font-size:11px; background:#064e3b; color:#34d399; padding:4px 8px; border-radius:8px; border:1px solid #10b981; font-weight:700;">🟢 Browser Relay (Standalone Chrome)</span>
       <select id="bh-poll-select" onchange="changePollInterval(this.value)" style="font-size:11px; background:#1e293b; color:#e2e8f0; padding:4px 6px; border-radius:8px; border:1px solid #475569; font-weight:700;">
@@ -136,12 +136,11 @@
         <option value="0" >⏸️ Jeda</option>
       </select>
       <button id="btn-install-pwa" onclick="installPwaApp()" style="display:none; font-size:11px; background:#7c3aed; color:#ffffff; padding:4px 8px; border-radius:8px; border:1px solid #a78bfa; font-weight:800; cursor:pointer;">📲 Instal App</button>
+      <button id="btn-toggle-top-controls" onclick="toggleTopControlsDrawer()" style="margin-left:auto; padding:4px 10px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#93c5fd; font-size:10.5px; font-weight:800; cursor:pointer;">▼ Buka Kontrol</button>
     </div>
   </div>
 
-  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-bottom:10px; line-height:1.45;">
-    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
-  </div>
+  <div id="bh-top-controls-drawer" style="display:none;">
 
   <div class="bh-card-modern" style="padding:7px 9px; border-radius:12px; margin-bottom:8px;">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
@@ -244,6 +243,11 @@
     <button id="btn-buah-list" onclick="toggleBuahListBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #fbbf24; background:#78350f; color:#fef08a; font-weight:800; font-size:11px; cursor:pointer;">📜 List Result (1-183)</button>
     <button onclick="togglePasteBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #475569; background:#0f172a; color:#fbbf24; font-weight:700; font-size:11px; cursor:pointer;">📥 Tempel Riwayat / Teks</button>
     <button onclick="toggleSourcesBox()" style="padding:7px 10px; border-radius:9px; border:1px solid #0ea5e9; background:#0c4a6e; color:#e0f2fe; font-weight:800; font-size:11px; cursor:pointer;">⚙️ Kelola Sumber URL</button>
+  </div>
+  </div>
+
+  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-bottom:10px; line-height:1.45;">
+    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
   </div>
 
   <div id="bh-toast-anchor" style="position:relative; margin-bottom:10px;">
@@ -557,6 +561,7 @@
     }
   }
   let currentActiveTab = "ALIEN";
+  let topControlsCollapsed = true;
 
   function saveUiState() {
     try {
@@ -567,6 +572,7 @@
         activePerspective: activePerspective,
         poltarDigitCount: poltarDigitCount,
         activeTab: currentActiveTab,
+        topControlsCollapsed: topControlsCollapsed,
         jadwalFilter: jf ? jf.value : "ALL",
         scrollY: window.scrollY || 0,
         jadwalScrollTop: jl ? jl.scrollTop : 0
@@ -3867,6 +3873,16 @@
     runOneLiveCycle();
   };
 
+  window.toggleTopControlsDrawer = function(forceCollapsed) {
+    const drawer = document.getElementById("bh-top-controls-drawer");
+    const btn = document.getElementById("btn-toggle-top-controls");
+    if (!drawer) return;
+    topControlsCollapsed = (typeof forceCollapsed === "boolean") ? forceCollapsed : !topControlsCollapsed;
+    drawer.style.display = topControlsCollapsed ? "none" : "block";
+    if (btn) btn.textContent = topControlsCollapsed ? "▼ Buka Kontrol" : "▲ Sembunyikan Kontrol";
+    saveUiState();
+  };
+
   window.toggleAudioAdvanced = function() {
     const el = document.getElementById("bh-audio-advanced");
     const btn = document.getElementById("btn-toggle-audio-adv");
@@ -4417,6 +4433,9 @@
     applyEngineLockOnBoot();
     const jfEl = document.getElementById("jadwal-filter");
     if (jfEl && savedUiState.jadwalFilter) jfEl.value = savedUiState.jadwalFilter;
+    if (typeof savedUiState.topControlsCollapsed === "boolean") {
+      toggleTopControlsDrawer(savedUiState.topControlsCollapsed);
+    }
     if (savedUiState.activeTab && ["ALIEN", "JADWAL", "REKAP", "LOG"].includes(savedUiState.activeTab)) {
       switchTab(savedUiState.activeTab);
     } else {
