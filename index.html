@@ -265,7 +265,7 @@
     </div>
     <div id="bh-buah-list-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
-        <span style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT LIVE SITUS BUAH (1–183)</span>
+        <span id="bh-buah-list-title" style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT SUMBER AKTIF (1–183)</span>
         <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
           <button id="btn-copy-buah-list" onclick="copyBuahListText()" style="padding:2px 8px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
           <button onclick="toggleBuahListBox(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
@@ -280,7 +280,10 @@
   <div id="bh-sources-panel" style="display:none; background:#1e293b; padding:10px; border-radius:12px; border:1px solid #38bdf8; margin-bottom:12px;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:6px; flex-wrap:wrap;">
       <span style="font-size:12px; color:#7dd3fc; font-weight:800;">🌐 Daftar Sumber URL Live & Cadangan (Otomatis Diputar Jika Putus):</span>
-      <button onclick="resetSourcesToDefault()" style="padding:4px 8px; border-radius:7px; border:1px solid #64748b; background:#0f172a; color:#cbd5e1; font-weight:700; font-size:10px; cursor:pointer;">Reset Default</button>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button onclick="clearAllSourceUrls()" style="padding:4px 8px; border-radius:7px; border:1px solid #f43f5e; background:#881337; color:#ffe4e6; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Kosongkan</button>
+        <button onclick="resetSourcesToDefault()" style="padding:4px 8px; border-radius:7px; border:1px solid #64748b; background:#0f172a; color:#cbd5e1; font-weight:700; font-size:10px; cursor:pointer;">Reset Default</button>
+      </div>
     </div>
     <div id="bh-sources-list" style="display:flex; flex-direction:column; gap:5px; margin-bottom:8px;"></div>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -506,6 +509,10 @@
   Object.keys(INITIAL_DB.markets).forEach((m, i) => { MARKET_ORDER_INDEX[m.trim().toUpperCase()] = i + 1; });
   function getMarketNo(nama) {
     const key = String(nama || "").trim().toUpperCase();
+    if (typeof isCustomSourceMode === "function" && isCustomSourceMode()) {
+      const cIdx = getCustomMarketOrder().indexOf(key);
+      if (cIdx >= 0) return cIdx + 1;
+    }
     if (MARKET_ORDER_INDEX[key]) return MARKET_ORDER_INDEX[key];
     const idx = Object.keys(db.markets).indexOf(key);
     return idx >= 0 ? idx + 1 : 0;
@@ -1051,8 +1058,15 @@
     refreshMp3Label();
   })();
 
-  const dl = document.getElementById("datalist-183");
-  if (dl) dl.innerHTML = Object.keys(db.markets).sort((a, b) => (getMarketNo(a) || 9999) - (getMarketNo(b) || 9999)).map(m => `<option value="${formatMarketLabel(m)}">`).join("");
+  function refreshMarketDatalist() {
+    const dl = document.getElementById("datalist-183");
+    if (!dl) return;
+    const keys = (typeof getActiveSourceMarketKeys === "function" ? getActiveSourceMarketKeys() : Object.keys(db.markets))
+      .slice()
+      .sort((a, b) => (getMarketNo(a) || 9999) - (getMarketNo(b) || 9999));
+    dl.innerHTML = keys.map(m => `<option value="${formatMarketLabel(m)}">`).join("");
+  }
+  refreshMarketDatalist();
 
   window.stopCurrentAudio = function() {
     if (currentAudioEl) {
@@ -2669,7 +2683,10 @@
   };
 
   window.renderAlienView = function() {
-    if (!db.markets[activeAlienMarket]) activeAlienMarket = "ROMA NIGHT";
+    const activeKeys = (typeof getActiveSourceMarketKeys === "function") ? getActiveSourceMarketKeys() : Object.keys(db.markets);
+    if (!db.markets[activeAlienMarket] || (activeKeys.length > 0 && !activeKeys.includes(activeAlienMarket))) {
+      activeAlienMarket = activeKeys[0] || "ROMA NIGHT";
+    }
     normalizeMarketData(db.markets[activeAlienMarket]);
     document.getElementById("alien-market-input").value = formatMarketLabel(activeAlienMarket);
     const p = computeAlienPrediction(activeAlienMarket);
@@ -3092,7 +3109,7 @@
     const noScripts = rawText.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ");
     const noUrls = noScripts.replace(/https?:\/\/\S+/gi, " ");
     const spaced = noUrls.replace(/<\/(?:td|th|tr|div|li|p|span|a|b|strong)>/gi, " | ").replace(/<br\s*\/?>/gi, " | ");
-    const clean = spaced.replace(/<[^>]+>/g, " ").replace(/\s*\|\s*/g, " | ").replace(/\s+/g, " ").trim();
+    const clean = spaced.replace(/<[^>]+>/g, " ").replace(/[\r\n\t]+/g, " | ").replace(/\s*\|\s*/g, " | ").replace(/\s+/g, " ").trim();
 
     const sortedMkts = Object.keys(db.markets).sort((a, b) => b.length - a.length);
     const anyMktRx = new RegExp("(?<![A-Z0-9])(?:" + sortedMkts.map(m => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")(?![A-Z0-9])", "gi");
@@ -3158,7 +3175,51 @@
         }
       }
     }
-    return { isMaint: false, entries, historyUpdates, scanned, blocked, snippet: clean.slice(0, 220) };
+    const discoveredMarkets = {};
+    const noiseRx = /^(?:NO|PASARAN|MARKET|NAMA|HARI|TANGGAL|TGL|JADWAL|JAM|TUTUP|BUKA|RESULT|HASIL|KELUARAN|DATA|LIVE|WIB|WITA|WIT|TIAP HARI|SETIAP HARI|PERIODE|PRD|DRAW|HTTP|HTTPS|WWW|HTML|BODY|DIV|SPAN|TABLE|TR|TD|TH|SCRIPT|STYLE|ADMIN|LOGIN|DAFTAR|HOME|MENU|INDEX|INFO|STATUS|ONLINE|OFFLINE|UPDATE)$/i;
+    const segments = clean.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+    for (let si = 0; si < segments.length; si++) {
+      let seg = segments[si].replace(/^\[\s*\d+\s*\]\s*/, "").trim();
+      let jadwalFound = "TIAP HARI";
+      const jwM = seg.match(/\(([^)]{3,30})\)\s*$/);
+      if (jwM) {
+        jadwalFound = jwM[1].trim().toUpperCase();
+        seg = seg.slice(0, jwM.index).trim();
+      }
+      const candUp = seg.replace(/\s+/g, " ").trim().toUpperCase();
+      if (!/^[A-Z][A-Z0-9 .\-]{2,34}$/.test(candUp) || /^\d+$/.test(candUp) || noiseRx.test(candUp) || seen.has(candUp)) continue;
+      const lookSlice = segments.slice(si + 1, si + 6).join(" | ");
+      const resM = lookSlice.match(/(?:^|\|\s*)(\d{4})(?:\s*\||$)/);
+      const timeMatches = lookSlice.match(/\b(\d{1,2}:\d{2}(?::\d{2})?)\b/g) || [];
+      if (!resM && timeMatches.length === 0) continue;
+      seen.add(candUp);
+      let jRes = "00:00", jTutup = "00:00:00 WIB";
+      if (timeMatches.length >= 2) {
+        if (timeMatches[0].length === 5 && timeMatches[1].length > 5) {
+          jRes = timeMatches[0].slice(0, 5);
+          jTutup = timeMatches[1] + " WIB";
+        } else {
+          jTutup = timeMatches[0].length === 5 ? timeMatches[0] + ":00 WIB" : timeMatches[0] + " WIB";
+          jRes = timeMatches[1].slice(0, 5);
+        }
+      } else if (timeMatches.length === 1) {
+        jRes = timeMatches[0].slice(0, 5);
+        jTutup = timeMatches[0].length === 5 ? timeMatches[0] + ":00 WIB" : timeMatches[0] + " WIB";
+      }
+      discoveredMarkets[candUp] = { jadwal: jadwalFound, jam_result: jRes, jam_tutup: jTutup };
+      if (resM) {
+        const hasil = resM[1];
+        scanned++;
+        const prev = db.markets[candUp] ? db.markets[candUp].last_result : "";
+        const rKey = `${candUp}|${tglNow}|${hasil}`;
+        if (prev !== hasil && !existingKeys.has(rKey)) {
+          entries.push({ id: `${candUp}_${tglNow}_${pkl}_${hasil}`, tanggal: tglNow, hari: hariNow, pukul: pkl, pasaran: candUp, result: hasil, jam_jadwal: jRes, jam_tutup: jTutup, jadwal: jadwalFound, sumber: sourceLabel });
+          existingKeys.add(rKey);
+        }
+      }
+    }
+
+    return { isMaint: false, entries, historyUpdates, discoveredMarkets, seenMarkets: Array.from(seen), scanned, blocked, snippet: clean.slice(0, 220) };
   }
 
   const DEFAULT_CLOUD_URL = "https://script.google.com/macros/s/AKfycbzJmKRpHZqWbP7ApOK1BFP_E-49F13oAECVsHUoDAkYTCScI0Rqf_1HJ9zukhTQMPmx/exec";
@@ -3186,7 +3247,7 @@
     if (!inp) return;
     const val = (inp.value || "").trim();
     if (!/^https?:\/\//i.test(val)) return bhNotify("Masukkan URL Cloud yang valid diawali https://");
-    try { localStorage.setItem(CLOUD_URL_KEY, val); } catch (e) {}
+    try { localStorage.setItem(CLOUD_URL_KEY, val); localStorage.removeItem(CUSTOM_SOURCE_PASTE_KEY); } catch (e) {}
     setCloudStatusText("💾 Link Cloud tersimpan. Menarik data...");
     syncFromAppsScriptCloud(true, true);
   };
@@ -3196,6 +3257,7 @@
     const inp = document.getElementById("bh-cloud-url-input");
     if (inp) inp.value = "";
     setCloudStatusText("⏸️ Sinkronisasi Cloud dinonaktifkan (link dikosongkan).", true);
+    syncAllSourceViews(true);
     bhNotify("Link Cloud dikosongkan.");
   };
 
@@ -3276,11 +3338,21 @@
                       : (Array.isArray(jData.rows) ? jData.rows : []))))));
           const entries = [];
           const histUpdates = {};
+          const discoveredMarkets = {};
+          const cloudOrder = [];
           list.forEach((item, idx) => {
             if (!item || typeof item !== "object") return;
             const pas = String(item.pasaran || item.market || item.nama || "").trim().toUpperCase();
             const res4 = String(item.result || item.hasil || item.res || item.angka || "").trim();
             if (!pas) return;
+            if (!cloudOrder.includes(pas)) cloudOrder.push(pas);
+            if (item.jam_result || item.jam_jadwal || item.jam_tutup || item.jadwal) {
+              discoveredMarkets[pas] = {
+                jadwal: item.jadwal || "TIAP HARI",
+                jam_result: item.jam_result || item.jam_jadwal || "00:00",
+                jam_tutup: item.jam_tutup || "00:00:00 WIB"
+              };
+            }
             if (Array.isArray(item.riwayat) || Array.isArray(item.paito_hist)) {
               if (!histUpdates[pas]) histUpdates[pas] = { riwayat: [], paito_hist: [] };
               if (Array.isArray(item.paito_hist)) histUpdates[pas].paito_hist.push(...item.paito_hist);
@@ -3315,17 +3387,33 @@
           if (jData && jData.markets && typeof jData.markets === "object") {
             for (const [mName, mVal] of Object.entries(jData.markets)) {
               const mUp = String(mName || "").trim().toUpperCase();
-              if (mUp && mVal && (Array.isArray(mVal.riwayat) || Array.isArray(mVal.paito_hist))) {
-                if (!histUpdates[mUp]) histUpdates[mUp] = { riwayat: [], paito_hist: [] };
-                if (Array.isArray(mVal.paito_hist)) histUpdates[mUp].paito_hist.push(...mVal.paito_hist);
-                if (Array.isArray(mVal.riwayat)) histUpdates[mUp].riwayat.push(...mVal.riwayat);
+              if (!mUp || !mVal) continue;
+              if (!cloudOrder.includes(mUp)) cloudOrder.push(mUp);
+              discoveredMarkets[mUp] = {
+                jadwal: mVal.jadwal || "TIAP HARI",
+                jam_result: mVal.jam_result || "00:00",
+                jam_tutup: mVal.jam_tutup || "00:00:00 WIB"
+              };
+              if (!histUpdates[mUp]) histUpdates[mUp] = { riwayat: [], paito_hist: [] };
+              if (Array.isArray(mVal.paito_hist)) histUpdates[mUp].paito_hist.push(...mVal.paito_hist);
+              if (Array.isArray(mVal.riwayat)) histUpdates[mUp].riwayat.push(...mVal.riwayat);
+              if (/^\d{4}$/.test(String(mVal.last_result || "").trim())) {
+                const lRes = String(mVal.last_result).trim();
+                const lIso = normalizeDateIsoJS(mVal.last_update_tgl || "");
+                histUpdates[mUp].paito_hist.unshift({ tgl: lIso, periode: "", res: lRes, ts: 0, order_idx: -1 });
               }
             }
           }
-          const histAdded = mergeSilentHistoryToRekap(histUpdates);
-          if (entries.length > 0 || Object.keys(histUpdates).length > 0 || histAdded > 0) {
-            handleIncomingEntries(entries, "AppsScript-Cloud", pkl, entries.length, 0, "", false, Object.keys(histUpdates).length ? histUpdates : null);
+          let cloudOrderUpdated = false;
+          if (cloudOrder.length > 0 && (cloudUrl !== DEFAULT_CLOUD_URL || !isUsingDefaultBuahSource())) {
+            saveCustomMarketOrder(cloudOrder);
+            cloudOrderUpdated = true;
           }
+          const histAdded = mergeSilentHistoryToRekap(histUpdates);
+          if (entries.length > 0 || Object.keys(histUpdates).length > 0 || Object.keys(discoveredMarkets).length > 0 || histAdded > 0) {
+            handleIncomingEntries(entries, "AppsScript-Cloud", pkl, entries.length, 0, "", false, Object.keys(histUpdates).length ? histUpdates : null, discoveredMarkets);
+          }
+          if (cloudOrderUpdated) syncAllSourceViews(true);
           const mktHistCount = Object.keys(histUpdates).length;
           setCloudStatusText(`✅ Cloud & Internal sinkron (${pkl} WIB) • ${entries.length} hari ini, ${mktHistCount} pasaran riwayat.`);
           return;
@@ -3333,9 +3421,15 @@
       }
 
       const parsed = parseRawHtmlToEntries(rawText, "AppsScript-Cloud", !LIVE_CFG.strictScheduleGate);
-      if (parsed && (parsed.entries.length > 0 || Object.keys(parsed.historyUpdates || {}).length > 0)) {
+      if (parsed && (parsed.entries.length > 0 || Object.keys(parsed.historyUpdates || {}).length > 0 || Object.keys(parsed.discoveredMarkets || {}).length > 0)) {
+        let cloudOrderUpdated = false;
+        if (parsed.seenMarkets && parsed.seenMarkets.length > 0 && (cloudUrl !== DEFAULT_CLOUD_URL || !isUsingDefaultBuahSource())) {
+          saveCustomMarketOrder(parsed.seenMarkets);
+          cloudOrderUpdated = true;
+        }
         const histAdded = mergeSilentHistoryToRekap(parsed.historyUpdates);
-        handleIncomingEntries(parsed.entries, "AppsScript-Cloud", pkl, parsed.scanned, parsed.blocked, parsed.snippet, false, parsed.historyUpdates);
+        handleIncomingEntries(parsed.entries, "AppsScript-Cloud", pkl, parsed.scanned, parsed.blocked, parsed.snippet, false, parsed.historyUpdates, parsed.discoveredMarkets);
+        if (cloudOrderUpdated) syncAllSourceViews(true);
         const mktHistCount = Object.keys(parsed.historyUpdates || {}).length;
         setCloudStatusText(`✅ Cloud & Internal sinkron (${pkl} WIB) • ${parsed.entries.length} hari ini, ${mktHistCount} pasaran riwayat${histAdded ? ` (+${histAdded} arsip)` : ""}.`);
       } else if (showStatus) {
@@ -3348,14 +3442,65 @@
   };
 
     const SOURCES_KEY = "bh_alien_custom_sources_v11_sep";
+  const CUSTOM_MKT_ORDER_KEY = "bh_alien_custom_mkt_order_v11_sep";
+  const CUSTOM_SOURCE_PASTE_KEY = "bh_alien_custom_paste_mode_v11_sep";
+  function isUsingDefaultBuahSource() {
+    return getActiveSourceUrls().some(u => /buahharum\.cc/i.test(u));
+  }
+  function getCustomMarketOrder() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(CUSTOM_MKT_ORDER_KEY) || "[]");
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveCustomMarketOrder(arr) {
+    try { localStorage.setItem(CUSTOM_MKT_ORDER_KEY, JSON.stringify(arr || [])); } catch (e) {}
+  }
+  function isCustomSourceMode() {
+    const customOrder = getCustomMarketOrder();
+    if (customOrder.length === 0) return false;
+    const cloudUrl = getCloudSyncUrl();
+    const hasCustomUrl = !isUsingDefaultBuahSource();
+    const hasCustomCloud = Boolean(cloudUrl && cloudUrl !== DEFAULT_CLOUD_URL);
+    let hasPasteMode = false;
+    try { hasPasteMode = localStorage.getItem(CUSTOM_SOURCE_PASTE_KEY) === "1"; } catch (e) {}
+    return hasCustomUrl || hasCustomCloud || hasPasteMode;
+  }
+  function getActiveSourceMarketKeys() {
+    if (isCustomSourceMode()) {
+      const valid = getCustomMarketOrder().filter(k => Boolean(db.markets[k]));
+      if (valid.length > 0) return valid;
+    }
+    return Object.keys(db.markets);
+  }
+  function syncAllSourceViews(forceRenderAll = false) {
+    if (typeof refreshMarketDatalist === "function") refreshMarketDatalist();
+    const activeKeys = getActiveSourceMarketKeys();
+    if (activeKeys.length > 0 && !activeKeys.includes(activeAlienMarket)) {
+      activeAlienMarket = activeKeys[0];
+      saveUiState();
+    }
+    if (forceRenderAll || document.getElementById("view-alien").style.display !== "none") renderAlienView();
+    if (forceRenderAll || document.getElementById("view-jadwal").style.display !== "none") renderJadwalList();
+    if (forceRenderAll || document.getElementById("view-rekap").style.display !== "none") renderRekapTable();
+    if (forceRenderAll || document.getElementById("view-log").style.display !== "none") renderLogTab();
+    const buahPanel = document.getElementById("bh-buah-list-panel");
+    if (forceRenderAll || (buahPanel && (buahPanel.classList.contains("bh-buah-open") || buahPanel.style.display !== "none"))) {
+      renderBuahResultList();
+    }
+    if (typeof updateQuickClosingBar === "function") updateQuickClosingBar(getTglHariPkl().w);
+  }
   let lastWorkingRelayName = "";
 
   function getActiveSourceUrls() {
     const defaults = [LIVE_CFG.urlPrimary, LIVE_CFG.urlBackup, LIVE_CFG.urlBackup2].filter(Boolean);
     try {
-      const saved = JSON.parse(localStorage.getItem(SOURCES_KEY) || "null");
-      if (Array.isArray(saved) && saved.length > 0) {
-        return Array.from(new Set(saved.map(u => String(u || "").trim()).filter(u => /^https?:\/\//i.test(u))));
+      const raw = localStorage.getItem(SOURCES_KEY);
+      if (raw !== null) {
+        const saved = JSON.parse(raw);
+        if (Array.isArray(saved)) {
+          return Array.from(new Set(saved.map(u => String(u || "").trim()).filter(u => /^https?:\/\//i.test(u))));
+        }
       }
     } catch (e) {}
     return Array.from(new Set(defaults));
@@ -3376,12 +3521,12 @@
     const box = document.getElementById("bh-sources-list");
     if (!box) return;
     const urls = getActiveSourceUrls();
-    box.innerHTML = urls.map((u, idx) => `
+    box.innerHTML = urls.length ? urls.map((u, idx) => `
       <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; background:#0f172a; padding:6px 8px; border-radius:8px; border:1px solid #334155;">
         <span style="font-size:11px; color:#e2e8f0; word-break:break-all;"><b>#${idx + 1}</b> ${u}</span>
         <button onclick="removeSourceUrl(${idx})" style="padding:3px 7px; border-radius:6px; border:1px solid #f43f5e; background:#881337; color:#ffe4e6; font-size:10px; font-weight:800; cursor:pointer; flex-shrink:0;">Hapus</button>
       </div>
-    `).join("");
+    `).join("") : `<div style="background:#0f172a; padding:8px 10px; border-radius:8px; border:1px dashed #475569; font-size:11px; color:#94a3b8; text-align:center;">Daftar sumber URL kosong. Tempel URL baru di bawah lalu klik <b>+ Tambah Sumber</b>, atau tekan <b>Reset Default</b>.</div>`;
   };
 
   window.toggleSourcesBox = function() {
@@ -3399,21 +3544,33 @@
     if (!/^https?:\/\//i.test(val)) return bhNotify("Masukkan URL valid yang diawali http:// atau https://");
     const list = getActiveSourceUrls();
     if (!list.includes(val)) list.push(val);
+    try { localStorage.removeItem(CUSTOM_SOURCE_PASTE_KEY); } catch (e) {}
     saveActiveSourceUrls(list);
     inp.value = "";
     triggerManualSyncNow(true);
+    syncAllSourceViews(true);
   };
 
   window.removeSourceUrl = function(idx) {
     const list = getActiveSourceUrls();
-    if (list.length <= 1) return bhNotify("Minimal harus ada 1 sumber URL aktif.");
     list.splice(idx, 1);
+    try { localStorage.removeItem(CUSTOM_SOURCE_PASTE_KEY); } catch (e) {}
     saveActiveSourceUrls(list);
+    if (list.length > 0) triggerManualSyncNow(true);
+    syncAllSourceViews(true);
+  };
+
+  window.clearAllSourceUrls = function() {
+    try { localStorage.removeItem(CUSTOM_SOURCE_PASTE_KEY); } catch (e) {}
+    saveActiveSourceUrls([]);
+    syncAllSourceViews(true);
+    bhNotify("Semua sumber URL web dikosongkan. Silakan tambah URL sumber baru.");
   };
 
   window.resetSourcesToDefault = function() {
-    try { localStorage.removeItem(SOURCES_KEY); } catch (e) {}
+    try { localStorage.removeItem(SOURCES_KEY); localStorage.removeItem(CUSTOM_MKT_ORDER_KEY); localStorage.removeItem(CUSTOM_SOURCE_PASTE_KEY); } catch (e) {}
     renderSourcesList();
+    syncAllSourceViews(true);
     triggerManualSyncNow(true);
   };
 
@@ -3495,7 +3652,22 @@
     return { ok: false, isMaint: sawMaint };
   }
 
-  function handleIncomingEntries(newEntries, sourceLabel, timeStr, scannedCount = 0, blockedCount = 0, snippet = "", saveToBackend = false, historyUpdates = null) {
+  function handleIncomingEntries(newEntries, sourceLabel, timeStr, scannedCount = 0, blockedCount = 0, snippet = "", saveToBackend = false, historyUpdates = null, discoveredMarkets = null) {
+    let mktMetaChanged = false;
+    if (discoveredMarkets && typeof discoveredMarkets === "object") {
+      for (const [mRaw, meta] of Object.entries(discoveredMarkets)) {
+        const mUp = String(mRaw || "").trim().toUpperCase();
+        if (!mUp || !meta) continue;
+        if (!db.markets[mUp]) {
+          db.markets[mUp] = { jadwal: meta.jadwal || "TIAP HARI", jam_result: meta.jam_result || "00:00", jam_tutup: meta.jam_tutup || "00:00:00 WIB", last_result: "", riwayat: [], paito_hist: [], last_update_tgl: "", last_update_pkl: "" };
+          mktMetaChanged = true;
+        } else {
+          if (meta.jam_result && meta.jam_result !== "00:00" && db.markets[mUp].jam_result === "00:00") { db.markets[mUp].jam_result = meta.jam_result; mktMetaChanged = true; }
+          if (meta.jam_tutup && meta.jam_tutup !== "00:00:00 WIB" && db.markets[mUp].jam_tutup === "00:00:00 WIB") { db.markets[mUp].jam_tutup = meta.jam_tutup; mktMetaChanged = true; }
+          if (meta.jadwal && meta.jadwal !== "TIAP HARI" && db.markets[mUp].jadwal === "TIAP HARI") { db.markets[mUp].jadwal = meta.jadwal; mktMetaChanged = true; }
+        }
+      }
+    }
     setMaintenanceBanner(false);
     const actuallyNew = [], evalResults = [];
     const existingKeys = new Set(db.rekap_harian.map(x => `${x.pasaran}|${x.tanggal}|${x.result}`));
@@ -3587,7 +3759,7 @@
       }
     });
 
-    if (actuallyNew.length > 0 || histChanged) {
+    if (actuallyNew.length > 0 || histChanged || mktMetaChanged) {
       db.rekap_harian = dedupRekapListJS(db.rekap_harian);
       (db.rekap_harian || []).forEach(r => {
         const pas = String(r.pasaran || "").trim().toUpperCase();
@@ -3610,12 +3782,7 @@
         const tag = firstEval ? (firstEval.isHit4D ? ` • 👑 JACKPOT 4D POLTAR 8D!${tagPersp}` : (firstEval.isHit3D ? ` • 🔥 HIT 3D POLTAR 8D!${tagPersp}` : (firstEval.isHit ? ` • 🪙 HIT 2D POLTAR 8D!${tagPersp}` : ` • 🎻 MISS POLTAR 8D${tagPersp}`))) : "";
         triggerAlert(alertType, `🔔 RESULT MASUK (${actuallyNew.length})${tag}`, `${first.hari}, ${first.tanggal} Pkl ${first.pukul} WIB • ${actuallyNew.slice(0, 3).map(x => `${x.pasaran} (${x.result})`).join(", ")}`);
       }
-      if (document.getElementById("view-alien").style.display !== "none") renderAlienView();
-      if (document.getElementById("view-rekap").style.display !== "none") renderRekapTable();
-      if (document.getElementById("view-jadwal").style.display !== "none") renderJadwalList();
-      if (document.getElementById("bh-buah-list-panel")?.classList.contains("bh-buah-open")) renderBuahResultList();
-      if (document.getElementById("view-log").style.display !== "none") renderLogTab();
-      if (document.getElementById("bh-buah-list-panel") && document.getElementById("bh-buah-list-panel").style.display !== "none") renderBuahResultList();
+      syncAllSourceViews(false);
     }
 
     if (showDiagnosticsNext) {
@@ -3666,7 +3833,13 @@
         for (const u of orderedUrls) {
           const relayRes = await fetchViaBrowserRelays(u);
           if (relayRes.ok) {
-            handleIncomingEntries(relayRes.entries, relayRes.source, pkl, relayRes.scanned, relayRes.blocked, relayRes.snippet, true, relayRes.historyUpdates);
+            let liveOrderUpdated = false;
+            if (relayRes.seenMarkets && relayRes.seenMarkets.length > 0 && !isUsingDefaultBuahSource()) {
+              saveCustomMarketOrder(relayRes.seenMarkets);
+              liveOrderUpdated = true;
+            }
+            handleIncomingEntries(relayRes.entries, relayRes.source, pkl, relayRes.scanned, relayRes.blocked, relayRes.snippet, true, relayRes.historyUpdates, relayRes.discoveredMarkets);
+            if (liveOrderUpdated) syncAllSourceViews(false);
             return;
           }
           if (relayRes.isMaint) hitMaintenance = true;
@@ -3680,6 +3853,10 @@
           showDiagnosticsNext = false;
           showDiagMessage(`Status: MAINTENANCE SERVER pada ${pkl} WIB. Data lokal tetap utuh & polling otomatis melambat.`);
         }
+      } else if (getActiveSourceUrls().length === 0) {
+        setMaintenanceBanner(false);
+        const hasCloud = Boolean(getCloudSyncUrl());
+        setLiveBadge(hasCloud ? `☁️ Mode Cloud (${pkl})` : `⏸️ Sumber Web Kosong (${pkl})`, "warn");
       } else {
         setMaintenanceBanner(false);
         const errReason = (payload && payload.error) ? payload.error : "Menunggu Relay";
@@ -3911,7 +4088,14 @@
     const box = document.getElementById("bh-buah-list-items");
     if (!box) return;
     const q = (document.getElementById("bh-buah-search")?.value || "").trim().toUpperCase();
-    const keys = Object.keys(db.markets);
+    const useCustomOnly = isCustomSourceMode();
+    const keys = getActiveSourceMarketKeys();
+    const titleEl = document.getElementById("bh-buah-list-title");
+    if (titleEl) {
+      titleEl.textContent = useCustomOnly
+        ? `📜 LIST RESULT SUMBER CUSTOM (1–${keys.length})`
+        : `📜 LIST RESULT SUMBER AKTIF (1–${keys.length})`;
+    }
     const { w: wNow } = getTglHariPkl();
     const rows = keys.map((nama, idx) => {
       const info = db.markets[nama] || {};
@@ -3970,7 +4154,7 @@
 
   window.copyBuahListText = function() {
     const { w: wNow } = getTglHariPkl();
-    const keys = Object.keys(db.markets);
+    const keys = getActiveSourceMarketKeys();
     const lines = keys.map((nama, idx) => {
       const info = db.markets[nama] || {};
       const { res: resDisplay } = getLatestResultForList(nama, info, wNow);
@@ -4004,8 +4188,18 @@
     const txt = document.getElementById("bh-paste-input").value || "";
     const parsed = parseRawHtmlToEntries(txt, "Tempel-Riwayat", true);
     if (parsed.isMaint) { setMaintenanceBanner(true); return bhNotify("Teks yang ditempel berisi pemberitahuan Maintenance Server."); }
+    if (parsed.seenMarkets && parsed.seenMarkets.length > 0) {
+      const hasNewCustomMkts = parsed.seenMarkets.some(m => !INITIAL_DB.markets[m]);
+      const cloudUrl = getCloudSyncUrl();
+      const shouldSyncSource = hasNewCustomMkts || !isUsingDefaultBuahSource() || (cloudUrl && cloudUrl !== DEFAULT_CLOUD_URL) || parsed.seenMarkets.length >= 10;
+      if (shouldSyncSource) {
+        saveCustomMarketOrder(parsed.seenMarkets);
+        try { localStorage.setItem(CUSTOM_SOURCE_PASTE_KEY, "1"); } catch (e) {}
+      }
+    }
     const { pkl } = getTglHariPkl();
-    handleIncomingEntries(parsed.entries, "Tempel-Riwayat", pkl, parsed.scanned, 0, parsed.snippet, true, parsed.historyUpdates);
+    handleIncomingEntries(parsed.entries, "Tempel-Riwayat", pkl, parsed.scanned, 0, parsed.snippet, true, parsed.historyUpdates, parsed.discoveredMarkets);
+    syncAllSourceViews(true);
     document.getElementById("bh-paste-input").value = "";
     document.getElementById("bh-paste-panel").style.display = "none";
   };
@@ -4168,8 +4362,11 @@
     const { w } = getTglHariPkl();
     const q = (document.getElementById("jadwal-search").value || "").trim().toUpperCase();
     const mode = document.getElementById("jadwal-filter").value;
+    const activeKeys = getActiveSourceMarketKeys();
     const items = [];
-    for (const [nama, info] of Object.entries(db.markets)) {
+    for (const nama of activeKeys) {
+      const info = db.markets[nama];
+      if (!info) continue;
       normalizeMarketData(info);
       const cd = computeMarketCountdown(nama, info, w);
       if (cd) items.push(cd);
@@ -4185,7 +4382,7 @@
       items.sort((a, b) => a.diffCloseSec - b.diffCloseSec || a.nama.localeCompare(b.nama));
     }
     let filtered = q ? items.filter(x => x.nama.includes(q)) : (mode === "SOON_CLOSE" ? items.filter(x => x.isOpen && x.diffClose <= 30) : (mode === "SOON_RES" ? items.filter(x => !x.libur && !x.alreadyResulted && x.diffRes <= 60) : (mode === "OPEN" ? items.filter(x => x.isOpen) : items)));
-    document.getElementById("jadwal-header").textContent = `Menampilkan ${filtered.length} dari 183 pasaran`;
+    document.getElementById("jadwal-header").textContent = `Menampilkan ${filtered.length} dari ${activeKeys.length} pasaran${isCustomSourceMode() ? " (Sumber Custom)" : ""}`;
     document.getElementById("jadwal-list").innerHTML = filtered.length ? filtered.map(x => {
       const badge = renderCountdownBadgeHtml(x);
       const todayRes = getTodayResultForMarket(x.nama, x.info, w);
@@ -4288,7 +4485,9 @@
     const bar = document.getElementById("bh-quick-closing-bar");
     if (bar) {
       const openList = [];
-      for (const [nama, info] of Object.entries(db.markets)) {
+      for (const nama of getActiveSourceMarketKeys()) {
+        const info = db.markets[nama];
+        if (!info) continue;
         const cd = computeMarketCountdown(nama, info, w);
         if (cd && cd.isOpen) openList.push(cd);
       }
@@ -4339,7 +4538,9 @@
     const cdEl = document.getElementById("bh-live-countdown");
     if (cdEl) {
       let soonestOpen = null;
-      for (const [nama, info] of Object.entries(db.markets)) {
+      for (const nama of getActiveSourceMarketKeys()) {
+        const info = db.markets[nama];
+        if (!info) continue;
         const cd = computeMarketCountdown(nama, info, w);
         if (cd && cd.isOpen && (!soonestOpen || cd.diffCloseSec < soonestOpen.diffCloseSec)) {
           soonestOpen = cd;
