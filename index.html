@@ -7,13 +7,13 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Mesin Alien v11" />
+  <meta name="apple-mobile-web-app-title" content="ALIEN ENGINE PRO" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <title>👽 MESIN ALIEN 24 JAM v11.0 • EDISI TERPISAH</title>
 </head>
-<body style="margin:0; padding:6px; background:#020617; color:#f8fafc; min-height:100vh;">
+<body class="theme-swiss_titanium" style="margin:0; padding:6px; background:#020617; color:#f8fafc; min-height:100vh;">
 
 <style>
   #bh-alien-app.bh-fullscreen-active,
@@ -75,7 +75,7 @@
   }
   .bh-tabs-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 6px;
     background: #0f172a;
     padding: 5px;
@@ -105,6 +105,376 @@
     opacity: 1;
     pointer-events: auto;
   }
+  /* === MATURE OBSIDIAN FINTECH & THUMB-ZONE ERGONOMICS === */
+  body {
+    background: #060911 !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #bh-alien-app {
+    background: #090e1a !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    border-radius: 20px !important;
+    padding: 14px 14px 86px 14px !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78) !important;
+  }
+  @media (max-width: 560px) {
+    #bh-alien-app { padding: 10px 10px 84px 10px !important; border-radius: 16px !important; }
+  }
+  .bh-card-modern {
+    background: #0f1624 !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+  }
+  .bh-tabs-grid {
+    background: #0c1220 !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    border-radius: 12px !important;
+    padding: 4px !important;
+    gap: 4px !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    margin-bottom: 10px !important;
+  }
+  .bh-tabs-grid > button {
+    min-height: 32px !important;
+    padding: 6px 4px !important;
+    border-radius: 9px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.1px;
+  }
+  #card-poltar-8d {
+    background: linear-gradient(180deg, #101829 0%, #0b111e 100%) !important;
+    border: 1px solid rgba(245, 158, 11, 0.32) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42) !important;
+  }
+  #card-cb, #card-mk, #card-naga, #card-bbfs, #card-2d-dtb, #card-poltar, #card-paito-rumus {
+    background: #0f1624 !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24) !important;
+  }
+  #alien-market-banner {
+    background: #0f1624 !important;
+    border: 1px solid rgba(148, 163, 184, 0.16) !important;
+    border-radius: 14px !important;
+  }
+
+  .bh-dasbor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+  .bh-dasbor-tile {
+    background: linear-gradient(155deg, rgba(24, 34, 54, 0.92), rgba(13, 19, 34, 0.96));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    color: #f8fafc;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .bh-dasbor-tile:hover { border-color: rgba(52, 211, 153, 0.45); }
+  #bh-bottom-nav {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(calc(100% - 20px), 780px);
+    background: rgba(10, 15, 28, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 18px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    z-index: 99990;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  .bh-bnav-btn {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    border-radius: 12px;
+    padding: 7px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .bh-bnav-btn.bh-bnav-active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22));
+    color: #34d399;
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4);
+  }
+  .bh-bnav-ico { font-size: 15px; line-height: 1.1; }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.4); }
+  ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.45); border-radius: 99px; }
+
+  /* === THEME SYSTEM (DEFAULT: SWISS TITANIUM & SAMPANYE) === */
+  body.theme-swiss_titanium {
+    background: #0F1115 !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] {
+    background: #16181D !important;
+    border: 1px solid rgba(212, 175, 122, 0.28) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(212, 175, 122, 0.12) !important;
+    color: #F2EFE9;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] #bh-sticky-header {
+    background: rgba(22, 24, 29, 0.96) !important;
+    border-bottom: 1px solid rgba(212, 175, 122, 0.24) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] .bh-card-modern,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-cb,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-mk,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-naga,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-bbfs,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-2d-dtb,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-poltar,
+  #bh-alien-app[data-theme="swiss_titanium"] #card-paito-rumus,
+  #bh-alien-app[data-theme="swiss_titanium"] #alien-market-banner,
+  #bh-alien-app[data-theme="swiss_titanium"] #eval-stats-panel {
+    background: #1E2128 !important;
+    border: 1px solid rgba(212, 175, 122, 0.22) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.32) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] #card-poltar-8d {
+    background: linear-gradient(180deg, #22262F 0%, #191C22 100%) !important;
+    border: 1px solid rgba(212, 175, 122, 0.48) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] .bh-tabs-grid {
+    background: #121419 !important;
+    border: 1px solid rgba(212, 175, 122, 0.22) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] .bh-dasbor-tile {
+    background: linear-gradient(155deg, #22262F, #181B21) !important;
+    border: 1px solid rgba(212, 175, 122, 0.24) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] .bh-dasbor-tile:hover {
+    border-color: #D4AF7A !important;
+  }
+  body.theme-swiss_titanium #bh-bottom-nav {
+    background: rgba(20, 22, 27, 0.94) !important;
+    border: 1px solid rgba(212, 175, 122, 0.30) !important;
+  }
+  body.theme-swiss_titanium .bh-bnav-btn.bh-bnav-active {
+    background: linear-gradient(135deg, rgba(212, 175, 122, 0.24), rgba(180, 140, 82, 0.14)) !important;
+    color: #E7C896 !important;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.50) !important;
+  }
+  #bh-alien-app[data-theme="swiss_titanium"] #btn-toggle-top-controls,
+  #bh-alien-app[data-theme="swiss_titanium"] #bh-poll-select {
+    background: #232730 !important;
+    border-color: rgba(212, 175, 122, 0.30) !important;
+    color: #E7C896 !important;
+  }
+
+  /* ROYAL EMERALD & KUNINGAN */
+  body.theme-royal_emerald {
+    background: #03110C !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] {
+    background: #061B14 !important;
+    border: 1px solid rgba(201, 162, 91, 0.32) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(201, 162, 91, 0.14) !important;
+    color: #ECFDF5;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] #bh-sticky-header {
+    background: rgba(6, 27, 20, 0.96) !important;
+    border-bottom: 1px solid rgba(201, 162, 91, 0.28) !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] .bh-card-modern,
+  #bh-alien-app[data-theme="royal_emerald"] #card-cb,
+  #bh-alien-app[data-theme="royal_emerald"] #card-mk,
+  #bh-alien-app[data-theme="royal_emerald"] #card-naga,
+  #bh-alien-app[data-theme="royal_emerald"] #card-bbfs,
+  #bh-alien-app[data-theme="royal_emerald"] #card-2d-dtb,
+  #bh-alien-app[data-theme="royal_emerald"] #card-poltar,
+  #bh-alien-app[data-theme="royal_emerald"] #card-paito-rumus,
+  #bh-alien-app[data-theme="royal_emerald"] #alien-market-banner,
+  #bh-alien-app[data-theme="royal_emerald"] #eval-stats-panel {
+    background: #0B281E !important;
+    border: 1px solid rgba(201, 162, 91, 0.26) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] #card-poltar-8d {
+    background: linear-gradient(180deg, #0E3326 0%, #082018 100%) !important;
+    border: 1px solid rgba(201, 162, 91, 0.52) !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] .bh-tabs-grid {
+    background: #04150F !important;
+    border: 1px solid rgba(201, 162, 91, 0.24) !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] .bh-dasbor-tile {
+    background: linear-gradient(155deg, #0E3326, #072017) !important;
+    border: 1px solid rgba(201, 162, 91, 0.28) !important;
+  }
+  body.theme-royal_emerald #bh-bottom-nav {
+    background: rgba(5, 22, 16, 0.94) !important;
+    border: 1px solid rgba(201, 162, 91, 0.34) !important;
+  }
+  body.theme-royal_emerald .bh-bnav-btn.bh-bnav-active {
+    background: linear-gradient(135deg, rgba(201, 162, 91, 0.26), rgba(16, 185, 129, 0.16)) !important;
+    color: #E6C580 !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 162, 91, 0.52) !important;
+  }
+  #bh-alien-app[data-theme="royal_emerald"] #btn-toggle-top-controls,
+  #bh-alien-app[data-theme="royal_emerald"] #bh-poll-select {
+    background: #0E3326 !important;
+    border-color: rgba(201, 162, 91, 0.34) !important;
+    color: #E6C580 !important;
+  }
+
+  /* ALABASTER EDITORIAL (MODE SIANG) */
+  body.theme-alabaster_light {
+    background: #EAE5DC !important;
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] {
+    background: #F4F1EA !important;
+    border: 1px solid rgba(24, 24, 27, 0.14) !important;
+    box-shadow: 0 20px 50px rgba(24, 24, 27, 0.12) !important;
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-sticky-header {
+    background: rgba(244, 241, 234, 0.96) !important;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.12) !important;
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] .bh-card-modern,
+  #bh-alien-app[data-theme="alabaster_light"] #card-cb,
+  #bh-alien-app[data-theme="alabaster_light"] #card-mk,
+  #bh-alien-app[data-theme="alabaster_light"] #card-naga,
+  #bh-alien-app[data-theme="alabaster_light"] #card-bbfs,
+  #bh-alien-app[data-theme="alabaster_light"] #card-2d-dtb,
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar,
+  #bh-alien-app[data-theme="alabaster_light"] #card-paito-rumus,
+  #bh-alien-app[data-theme="alabaster_light"] #alien-market-banner,
+  #bh-alien-app[data-theme="alabaster_light"] #eval-stats-panel,
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(24, 24, 27, 0.13) !important;
+    box-shadow: 0 4px 16px rgba(24, 24, 27, 0.06) !important;
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #card-poltar-8d {
+    border-color: rgba(29, 78, 216, 0.30) !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] .bh-tabs-grid {
+    background: #E6E0D4 !important;
+    border: 1px solid rgba(24, 24, 27, 0.12) !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] .bh-dasbor-tile {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(24, 24, 27, 0.14) !important;
+    color: #18181B !important;
+    box-shadow: 0 4px 12px rgba(24, 24, 27, 0.05) !important;
+  }
+  body.theme-alabaster_light #bh-bottom-nav {
+    background: rgba(255, 255, 255, 0.94) !important;
+    border: 1px solid rgba(24, 24, 27, 0.14) !important;
+    box-shadow: 0 10px 30px rgba(24, 24, 27, 0.14) !important;
+  }
+  body.theme-alabaster_light .bh-bnav-btn {
+    color: #52525B !important;
+  }
+  body.theme-alabaster_light .bh-bnav-btn.bh-bnav-active {
+    background: linear-gradient(135deg, rgba(29, 78, 216, 0.12), rgba(194, 65, 12, 0.10)) !important;
+    color: #1D4ED8 !important;
+    box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.32) !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #btn-toggle-top-controls,
+  #bh-alien-app[data-theme="alabaster_light"] #bh-poll-select {
+    background: #FFFFFF !important;
+    border-color: rgba(24, 24, 27, 0.18) !important;
+    color: #18181B !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-live-countdown {
+    color: #9A3412 !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-sticky-header > div:nth-child(2) {
+    background: #FFFFFF !important;
+    border-color: rgba(24, 24, 27, 0.12) !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] h1,
+  #bh-alien-app[data-theme="alabaster_light"] h2,
+  #bh-alien-app[data-theme="alabaster_light"] h3,
+  #bh-alien-app[data-theme="alabaster_light"] b,
+  #bh-alien-app[data-theme="alabaster_light"] strong {
+    color: #18181B;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-live-toast,
+  #bh-alien-app[data-theme="alabaster_light"] #bh-live-toast * {
+    color: #FFFFFF !important;
+  }
+  #bh-alien-app[data-theme="alabaster_light"] #bh-notif-history-panel,
+  #bh-alien-app[data-theme="alabaster_light"] #bh-buah-list-panel {
+    background: rgba(255, 255, 255, 0.98) !important;
+    color: #18181B !important;
+    border-color: #1D4ED8 !important;
+  }
+  .bh-theme-btn {
+    padding: 6px 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(15, 23, 42, 0.55);
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s ease;
+  }
+  .bh-theme-btn.bh-theme-active {
+    border-color: #D4AF7A !important;
+    background: rgba(212, 175, 122, 0.20) !important;
+    color: #FDE68A !important;
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 122, 0.45);
+  }
+  #bh-alien-app[data-theme="alabaster_light"] .bh-theme-btn {
+    background: #F4F1EA;
+    color: #27272A;
+    border-color: rgba(24, 24, 27, 0.18);
+  }
+  #bh-alien-app[data-theme="alabaster_light"] .bh-theme-btn.bh-theme-active {
+    border-color: #1D4ED8 !important;
+    background: rgba(29, 78, 216, 0.12) !important;
+    color: #1D4ED8 !important;
+    box-shadow: inset 0 0 0 1px rgba(29, 78, 216, 0.35);
+  }
+
+
+  body.theme-swiss_titanium .bh-bnav-btn {
+    color: #9CA3AF !important;
+  }
+  body.theme-royal_emerald .bh-bnav-btn {
+    color: #A7F3D0 !important;
+  }
+  body.theme-obsidian_fintech #bh-bottom-nav {
+    background: rgba(10, 15, 28, 0.92) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  }
+  body.theme-obsidian_fintech .bh-bnav-btn.bh-bnav-active {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(2, 132, 199, 0.22)) !important;
+    color: #34d399 !important;
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.4) !important;
+  }
+
 </style>
 <div id="bh-inline-dialog" style="display:none; position:fixed; inset:0; z-index:1000000; background:rgba(2,6,23,0.78); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:16px;">
   <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:14px; max-width:380px; width:100%; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,0.8); color:#f8fafc; font-family:inherit;">
@@ -118,29 +488,87 @@
   </div>
 </div>
 <audio id="bh-keepalive-audio" loop playsinline style="display:none;"></audio>
-<div id="bh-alien-app" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 820px; margin: 0 auto; background: #0b1120; color: #f8fafc; border-radius: 16px; padding: 14px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.45);">
-  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; border-bottom:1px solid #1e293b; padding-bottom:10px; margin-bottom:10px;">
-    <div>
-      <div style="font-size:15px; font-weight:900; color:#38bdf8; letter-spacing:0.3px;">👽 MESIN ALIEN 24 JAM v11.0 (EDISI TERPISAH) • POLTAR 8 DIGIT (AS-KOP-KEP-EKOR)</div>
-      <div id="bh-clock" style="font-size:12px; color:#94a3b8; margin-top:2px;">Memuat tanggal, hari & jam WIB...</div>
-      <div id="bh-live-countdown" style="font-size:11px; color:#fbbf24; font-weight:800; margin-top:2px; font-family:monospace;">⏳ Menghitung mundur real-time...</div>
+<div id="bh-alien-app" data-theme="swiss_titanium" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 820px; margin: 0 auto; background: #0b1120; color: #f8fafc; border-radius: 16px; padding: 14px; border: 1px solid #334155; box-shadow: 0 10px 25px rgba(0,0,0,0.45);">
+  <div id="bh-sticky-header" style="position:sticky; top:0; z-index:99980; background:rgba(9,14,26,0.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid rgba(148,163,184,0.16); padding:6px 4px 10px 4px; margin:-4px -4px 10px -4px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:7px;">
+      <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+        <img src="data:image/png;base64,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" alt="ALIEN ENGINE PRO" style="width:32px; height:32px; border-radius:9px; border:1px solid rgba(251,191,36,0.45); object-fit:cover; flex-shrink:0; box-shadow:0 2px 10px rgba(0,0,0,0.4);" />
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <span style="font-size:14px; font-weight:900; color:#f8fafc; letter-spacing:0.5px;">ALIEN ENGINE PRO</span>
+          </div>
+          <div id="bh-clock" style="font-size:10.5px; color:#94a3b8; margin-top:1px;">Memuat tanggal, hari & jam WIB...</div>
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+        <button id="btn-install-pwa" onclick="installPwaApp()" style="display:none; font-size:10px; background:rgba(124,58,237,0.25); color:#ddd6fe; padding:5px 8px; border-radius:8px; border:1px solid rgba(167,139,250,0.45); font-weight:800; cursor:pointer;">📲 Instal</button>
+        <button id="btn-toggle-top-controls" onclick="toggleTopControlsDrawer()" style="padding:5px 10px; border-radius:9px; border:1px solid rgba(148,163,184,0.2); background:#131c2e; color:#cbd5e1; font-size:10.5px; font-weight:800; cursor:pointer; white-space:nowrap;">▼ Buka Kontrol</button>
+      </div>
     </div>
-    <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap; width:100%; margin-top:4px;">
-      <span title="Penyimpanan lokal & IndexedDB terpisah dari v10.4" style="font-size:10px; background:#3b0764; color:#e9d5ff; padding:4px 8px; border-radius:8px; border:1px solid #a855f7; font-weight:800;">💾 Storage: v11_sep</span>
-      <span id="bh-live-badge" style="font-size:11px; background:#064e3b; color:#34d399; padding:4px 8px; border-radius:8px; border:1px solid #10b981; font-weight:700;">🟢 Browser Relay (Standalone Chrome)</span>
-      <select id="bh-poll-select" onchange="changePollInterval(this.value)" style="font-size:11px; background:#1e293b; color:#e2e8f0; padding:4px 6px; border-radius:8px; border:1px solid #475569; font-weight:700;">
+
+    <div style="background:#0f1624; border:1px solid rgba(148,163,184,0.12); border-radius:10px; padding:6px 9px; margin-bottom:7px;">
+      <div id="bh-live-countdown" style="font-size:10.5px; color:#fbbf24; font-weight:800; font-family:monospace; line-height:1.4;">⏳ Menghitung mundur real-time...</div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+        <span title="Penyimpanan lokal & IndexedDB terpisah dari v10.4" style="font-size:9.5px; background:rgba(30,41,59,0.75); color:#94a3b8; padding:3px 7px; border-radius:7px; border:1px solid rgba(148,163,184,0.16); font-weight:800;">v11_sep</span>
+        <span id="bh-live-badge" style="font-size:10px; background:rgba(6,78,59,0.55); color:#34d399; padding:3px 8px; border-radius:7px; border:1px solid rgba(16,185,129,0.35); font-weight:800;">🟢 Browser Relay</span>
+      </div>
+      <select id="bh-poll-select" onchange="changePollInterval(this.value)" style="font-size:10px; background:#131c2e; color:#cbd5e1; padding:3px 7px; border-radius:7px; border:1px solid rgba(148,163,184,0.2); font-weight:800;">
         <option value="2000" selected>⚡ 2 Detik</option>
         <option value="3000" >⚡ 3 Detik</option>
         <option value="5000" >⏱️ 5 Detik</option>
         <option value="10000" >⏱️ 10 Detik</option>
         <option value="0" >⏸️ Jeda</option>
       </select>
-      <button id="btn-install-pwa" onclick="installPwaApp()" style="display:none; font-size:11px; background:#7c3aed; color:#ffffff; padding:4px 8px; border-radius:8px; border:1px solid #a78bfa; font-weight:800; cursor:pointer;">📲 Instal App</button>
-      <button id="btn-toggle-top-controls" onclick="toggleTopControlsDrawer()" style="margin-left:auto; padding:4px 10px; border-radius:8px; border:1px solid #475569; background:#0f172a; color:#93c5fd; font-size:10.5px; font-weight:800; cursor:pointer;">▼ Buka Kontrol</button>
     </div>
+  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-top:7px; margin-bottom:0; line-height:1.45;">
+    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
+  </div>
+
+  <div id="bh-toast-anchor" style="position:relative; margin-top:7px; margin-bottom:0;">
+    <div id="bh-live-toast" onclick="toggleNotifHistoryPanel()" title="Ketuk untuk buka ruang Riwayat Notifikasi (Buka, Tutup, Hit/Miss)" style="display:none; cursor:pointer; background:linear-gradient(90deg, #065f46, #047857); color:#ecfdf5; padding:10px 12px; border-radius:10px; border:1.5px solid #34d399; font-size:12px; font-weight:800; line-height:1.45;"></div>
+
+    <div id="bh-notif-history-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #38bdf8; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
+        <span style="font-size:11.5px; color:#7dd3fc; font-weight:900;">🔔 RIWAYAT NOTIFIKASI (BUKA • TUTUP • HIT/MISS)</span>
+        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
+          <button onclick="clearNotifHistoryFromPanel()" style="background:#1e293b; border:1px solid #ef4444; border-radius:7px; padding:2px 7px; color:#f87171; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Hapus</button>
+          <button onclick="toggleNotifHistoryPanel(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div id="bh-notif-history-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:11px;"></div>
+    </div>
+    <div id="bh-buah-list-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
+        <span id="bh-buah-list-title" style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT SUMBER AKTIF (1–183)</span>
+        <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
+          <button id="btn-copy-buah-list" onclick="copyBuahListText()" style="padding:2px 8px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
+          <button onclick="toggleBuahListBox(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <input id="bh-buah-search" type="text" oninput="renderBuahResultList()" placeholder="Cari nomor urut, pasaran, atau angka..." style="width:100%; box-sizing:border-box; padding:7px 9px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:12px; margin-bottom:7px; flex-shrink:0;" />
+      <div id="bh-buah-list-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:monospace; font-size:11px;"></div>
+    </div>
+  </div>
   </div>
 
   <div id="bh-top-controls-drawer" style="display:none;">
+
+  <div class="bh-card-modern" style="padding:7px 9px; border-radius:12px; margin-bottom:8px;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+      <span style="font-size:10.5px; font-weight:900; color:#D4AF7A; letter-spacing:0.3px;">🎨 TEMA TAMPILAN</span>
+      <span id="bh-theme-active-label" style="font-size:9.5px; color:#94a3b8; font-weight:700;">Swiss Titanium</span>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:5px;">
+      <button id="btn-theme-swiss_titanium" class="bh-theme-btn bh-theme-active" onclick="setAppTheme('swiss_titanium')">⌚ Swiss Titanium</button>
+      <button id="btn-theme-royal_emerald" class="bh-theme-btn" onclick="setAppTheme('royal_emerald')">💚 Royal Emerald</button>
+      <button id="btn-theme-alabaster_light" class="bh-theme-btn" onclick="setAppTheme('alabaster_light')">☀️ Alabaster Siang</button>
+      <button id="btn-theme-obsidian_fintech" class="bh-theme-btn" onclick="setAppTheme('obsidian_fintech')">🌑 Obsidian Fintech</button>
+    </div>
+  </div>
+
 
   <div class="bh-card-modern" style="padding:7px 9px; border-radius:12px; margin-bottom:8px;">
     <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
@@ -160,41 +588,39 @@
         <div style="background:#0f172a; padding:5px 6px; border-radius:7px; border:1px solid #334155;">
           <div style="color:#fbbf24; font-weight:800; margin-bottom:2px;">🪙 HIT</div>
           <select id="tone-hit" onchange="saveAudioPrefs()" style="width:100%; background:#1e293b; color:#fff; border:1px solid #475569; border-radius:5px; padding:2px 4px; font-size:10px;">
+            <option value="CRYSTAL" selected>Crystal Bell</option>
+            <option value="GOLD">Gold Coin</option>
+            <option value="CHORD">Soft Chord</option>
+            <option value="PULSE">Pulse Pro</option>
             <option value="MP3">MP3 Custom</option>
-            <option value="CERIA">Fanfare Koin</option>
-            <option value="CHIME">Lonceng</option>
-            <option value="TEKNO">Synth Cepat</option>
-            <option value="LEMBUT">Akord Lembut</option>
           </select>
         </div>
         <div style="background:#0f172a; padding:5px 6px; border-radius:7px; border:1px solid #334155;">
           <div style="color:#fb7185; font-weight:800; margin-bottom:2px;">🎻 MISS</div>
           <select id="tone-miss" onchange="saveAudioPrefs()" style="width:100%; background:#1e293b; color:#fff; border:1px solid #475569; border-radius:5px; padding:2px 4px; font-size:10px;">
+            <option value="WOOD" selected>Muted Wood</option>
+            <option value="DROP">Soft Drop</option>
+            <option value="DEEP">Deep Pulse</option>
+            <option value="WHISPER">Whisper</option>
             <option value="MP3">MP3 Custom</option>
-            <option value="BIOLA">Biola Sedih</option>
-            <option value="TURUN">Nada Turun</option>
-            <option value="LEMBUT">Senar Lembut</option>
-            <option value="ALARM">Denyut Pendek</option>
           </select>
         </div>
         <div style="background:#0f172a; padding:5px 6px; border-radius:7px; border:1px solid #334155;">
           <div style="color:#38bdf8; font-weight:800; margin-bottom:2px;">🟢 Buka</div>
           <select id="tone-buka" onchange="saveAudioPrefs()" style="width:100%; background:#1e293b; color:#fff; border:1px solid #475569; border-radius:5px; padding:2px 4px; font-size:10px;">
+            <option value="PLUCK" selected>Air Pluck</option>
+            <option value="PING">Clean Ping</option>
+            <option value="RISE">Chime Rise</option>
             <option value="MP3">MP3 Custom</option>
-            <option value="NAIK">Nada Naik</option>
-            <option value="CHIME">Chime Buka</option>
-            <option value="TEKNO">Pulse</option>
-            <option value="LEMBUT">Chime Lembut</option>
           </select>
         </div>
         <div style="background:#0f172a; padding:5px 6px; border-radius:7px; border:1px solid #334155;">
           <div style="color:#fde047; font-weight:800; margin-bottom:2px;">⏰ Tutup</div>
           <select id="tone-tutup" onchange="saveAudioPrefs()" style="width:100%; background:#1e293b; color:#fff; border:1px solid #475569; border-radius:5px; padding:2px 4px; font-size:10px;">
+            <option value="WATCH" selected>Smart Watch</option>
+            <option value="RADAR">Radar Ping</option>
+            <option value="ALERT">Gentle Alert</option>
             <option value="MP3">MP3 Custom</option>
-            <option value="ALARM">Alarm Ganda</option>
-            <option value="TURUN">Penutup</option>
-            <option value="TEKNO">Bip Cepat</option>
-            <option value="LEMBUT">Ketukan Lembut</option>
           </select>
         </div>
       </div>
@@ -246,35 +672,7 @@
   </div>
   </div>
 
-  <div id="bh-maintenance-banner" style="display:none; background:linear-gradient(90deg, #7c2d12, #9a3412); color:#ffedd5; padding:10px 12px; border-radius:10px; border:1.5px solid #fb923c; font-size:12px; margin-bottom:10px; line-height:1.45;">
-    <b>🛠️ SERVER SUMBER SEDANG MAINTENANCE:</b> Halaman melaporkan pemeliharaan server. Data paito & rekap lokal tetap aman; interval otomatis dilonggarkan & siap kembali normal otomatis.
-  </div>
 
-  <div id="bh-toast-anchor" style="position:relative; margin-bottom:10px;">
-    <div id="bh-live-toast" onclick="toggleNotifHistoryPanel()" title="Ketuk untuk buka ruang Riwayat Notifikasi (Buka, Tutup, Hit/Miss)" style="display:none; cursor:pointer; background:linear-gradient(90deg, #065f46, #047857); color:#ecfdf5; padding:10px 12px; border-radius:10px; border:1.5px solid #34d399; font-size:12px; font-weight:800; line-height:1.45;"></div>
-
-    <div id="bh-notif-history-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #38bdf8; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
-        <span style="font-size:11.5px; color:#7dd3fc; font-weight:900;">🔔 RIWAYAT NOTIFIKASI (BUKA • TUTUP • HIT/MISS)</span>
-        <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-          <button onclick="clearNotifHistoryFromPanel()" style="background:#1e293b; border:1px solid #ef4444; border-radius:7px; padding:2px 7px; color:#f87171; font-weight:800; font-size:10px; cursor:pointer;">🗑️ Hapus</button>
-          <button onclick="toggleNotifHistoryPanel(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
-        </div>
-      </div>
-      <div id="bh-notif-history-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:11px;"></div>
-    </div>
-    <div id="bh-buah-list-panel" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; background:rgba(15,23,42,0.98); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.8); box-sizing:border-box;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:7px; padding-bottom:6px; border-bottom:1px solid #334155;">
-        <span id="bh-buah-list-title" style="font-size:11.5px; color:#fde047; font-weight:900;">📜 LIST RESULT SUMBER AKTIF (1–183)</span>
-        <div style="display:flex; gap:5px; align-items:center; flex-shrink:0;">
-          <button id="btn-copy-buah-list" onclick="copyBuahListText()" style="padding:2px 8px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
-          <button onclick="toggleBuahListBox(false)" style="background:#1e293b; border:1px solid #475569; border-radius:7px; padding:2px 8px; color:#e2e8f0; font-weight:800; font-size:12px; cursor:pointer;">✕</button>
-        </div>
-      </div>
-      <input id="bh-buah-search" type="text" oninput="renderBuahResultList()" placeholder="Cari nomor urut, pasaran, atau angka..." style="width:100%; box-sizing:border-box; padding:7px 9px; border-radius:8px; border:1px solid #475569; background:#1e293b; color:#fff; font-size:12px; margin-bottom:7px; flex-shrink:0;" />
-      <div id="bh-buah-list-items" style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:monospace; font-size:11px;"></div>
-    </div>
-  </div>
 
 
   <div id="bh-sources-panel" style="display:none; background:#1e293b; padding:10px; border-radius:12px; border:1px solid #38bdf8; margin-bottom:12px;">
@@ -315,10 +713,54 @@
   <div class="bh-tabs-grid">
     <button id="tab-alien-btn" onclick="switchTab('ALIEN')" style="padding:10px 6px; border-radius:10px; border:none; background:#0284c7; color:#fff; font-weight:900; font-size:11px; cursor:pointer;">👽 Mesin Prediksi ALIEN</button>
     <button id="tab-jadwal-btn" onclick="switchTab('JADWAL')" style="padding:10px 6px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#cbd5e1; font-weight:800; font-size:11px; cursor:pointer;">⏰ Jadwal 24J (183)</button>
-    <button id="tab-rekap-btn" onclick="switchTab('REKAP')" style="padding:10px 6px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#cbd5e1; font-weight:800; font-size:11px; cursor:pointer;">📋 Rekap <span id="badge-rekap" style="background:#fbbf24; color:#0f172a; padding:1px 5px; border-radius:99px; font-size:10px;">0</span></button>
     <button id="tab-log-btn" onclick="switchTab('LOG')" style="padding:10px 6px; border-radius:10px; border:1px solid #334155; background:#1e293b; color:#cbd5e1; font-weight:800; font-size:11px; cursor:pointer;">🧠 History Result <span id="badge-alarm" style="background:#38bdf8; color:#0f172a; padding:1px 5px; border-radius:99px; font-size:10px;">0</span></button>
   </div>
 
+
+  <div id="view-dasbor" style="display:none;">
+    <div class="bh-dasbor-grid">
+      <button class="bh-dasbor-tile" onclick="switchTab('ALIEN')" style="border-color:rgba(16,185,129,0.45);">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <span style="font-size:17px;">🤖</span>
+          <span style="font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:99px; background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(16,185,129,0.35);">AKTIF</span>
+        </div>
+        <div style="font-size:13px; font-weight:900; color:#f8fafc;">ENGINEER ALIEN</div>
+        <div style="font-size:10.5px; color:#94a3b8;">Konsensus 10-Mesin & Poltar</div>
+      </button>
+      <button class="bh-dasbor-tile" onclick="switchTab('JADWAL')">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <span style="font-size:17px;">⏰</span>
+          <span id="dasbor-jadwal-count" style="font-size:10px; font-weight:800; color:#fbbf24;">183 Pasaran</span>
+        </div>
+        <div style="font-size:13px; font-weight:900; color:#f8fafc;">Jadwal 24J</div>
+        <div id="dasbor-next-close" style="font-size:10.5px; color:#94a3b8; font-family:monospace;">Memuat jadwal...</div>
+      </button>
+      <button class="bh-dasbor-tile" onclick="switchTab('REKAP')">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <span style="font-size:17px;">📋</span>
+          <span id="dasbor-rekap-count" style="font-size:10px; font-weight:800; color:#38bdf8;">0 Data</span>
+        </div>
+        <div style="font-size:13px; font-weight:900; color:#f8fafc;">Rekap Harian</div>
+        <div style="font-size:10.5px; color:#94a3b8;">Tabel keluaran & backup</div>
+      </button>
+      <button class="bh-dasbor-tile" onclick="switchTab('LOG')">
+        <div style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+          <span style="font-size:17px;">🏆</span>
+          <span id="dasbor-perf-badge" style="font-size:10px; font-weight:900; color:#fbbf24;">0% 2D</span>
+        </div>
+        <div style="font-size:13px; font-weight:900; color:#f8fafc;">History Result</div>
+        <div id="dasbor-perf-sub" style="font-size:10.5px; color:#94a3b8;">Riwayat evaluasi HIT/MISS</div>
+      </button>
+    </div>
+
+    <div class="bh-card-modern" style="padding:12px; margin-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:12px; font-weight:900; color:#e2e8f0; letter-spacing:0.3px;">⏳ PASARAN TERDEKAT TUTUP</span>
+        <button onclick="switchTab('JADWAL')" style="background:none; border:none; color:#38bdf8; font-size:11px; font-weight:800; cursor:pointer;">Lihat Semua →</button>
+      </div>
+      <div id="dasbor-closing-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+  </div>
 
   <div id="view-alien">
     <div class="bh-card-modern" style="padding:10px; border-radius:12px; margin-bottom:10px;">
@@ -421,17 +863,32 @@
   </div>
 
   <div id="view-log" style="display:none;">
-    <div id="eval-stats-panel" style="background:#1e293b; padding:11px; border-radius:12px; border:1px solid #334155; margin-bottom:10px;"></div>
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-      <span style="font-size:12px; font-weight:800; color:#38bdf8;">📊 RIWAYAT EVALUASI LENGKAP (POLTAR 8D 4D/3D/2D • CB • MK • NAGA • BBFS • 2D):</span>
+    <div id="eval-stats-panel" class="bh-card-modern" style="padding:9px 10px; border-radius:12px; margin-bottom:8px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:7px;">
+      <span style="font-size:11.5px; font-weight:900; color:#7dd3fc; letter-spacing:0.2px;">📊 RIWAYAT EVALUASI</span>
       <div style="display:flex; gap:5px;">
-        <button onclick="resetAllCooldowns()" style="padding:4px 9px; border-radius:7px; border:1px solid #f59e0b; background:#0f172a; color:#fbbf24; font-size:10px; font-weight:700; cursor:pointer;">♻️ Reset Cooldown</button>
-        <button onclick="clearEvalLogs()" style="padding:4px 9px; border-radius:7px; border:1px solid #ef4444; background:#1e293b; color:#f87171; font-size:10px; font-weight:700; cursor:pointer;">🗑️ Bersihkan Hit/Miss</button>
+        <button onclick="resetAllCooldowns()" style="padding:4px 8px; border-radius:7px; border:1px solid rgba(245,158,11,0.5); background:rgba(15,23,42,0.85); color:#fbbf24; font-size:10px; font-weight:800; cursor:pointer;">♻️ Reset Cooldown</button>
+        <button onclick="clearEvalLogs()" style="padding:4px 8px; border-radius:7px; border:1px solid rgba(239,68,68,0.5); background:rgba(30,41,59,0.85); color:#f87171; font-size:10px; font-weight:800; cursor:pointer;">🗑️ Bersihkan</button>
       </div>
     </div>
-    <div id="eval-log-list" style="display:flex; flex-direction:column; gap:8px; max-height:380px; overflow-y:auto; margin-bottom:12px;"></div>
+    <div id="eval-log-list" style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;"></div>
   </div>
 </div>
+
+<nav id="bh-bottom-nav" aria-label="Navigasi Utama">
+  <button id="bnav-dasbor" class="bh-bnav-btn" onclick="switchTab('DASBOR')">
+    <span class="bh-bnav-ico">⊞</span>
+    <span>Dasbor</span>
+  </button>
+  <button id="bnav-alien" class="bh-bnav-btn bh-bnav-active" onclick="switchTab('ALIEN')">
+    <span class="bh-bnav-ico">🤖</span>
+    <span>ENGINEER ALIEN</span>
+  </button>
+  <button id="bnav-log" class="bh-bnav-btn" onclick="switchTab('LOG')">
+    <span class="bh-bnav-ico">🕘</span>
+    <span>History</span>
+  </button>
+</nav>
 
 <script>
 (function() {
@@ -545,7 +1002,9 @@
   let paitoMarks = {};
   let paitoLimit = 15;
   let lastComputedPred = null;
-  let activePerspective = "DEFAULT";
+  let activePerspective = "KONSENSUS";
+  let autoSelectBestEngine = false;
+  let globalFlowEnabled = false;
   const UI_STATE_KEY = "bh_alien_ui_state_v11_sep";
   const ENGINE_LOCK_KEY = "bh_alien_engine_lock_v11_sep";
   function getEngineLockState() {
@@ -577,7 +1036,9 @@
       localStorage.setItem(UI_STATE_KEY, JSON.stringify({
         activeMarket: activeAlienMarket,
         activePerspective: activePerspective,
+        autoSelectBestEngine: autoSelectBestEngine,
         poltarDigitCount: poltarDigitCount,
+        globalFlowEnabled: globalFlowEnabled,
         activeTab: currentActiveTab,
         topControlsCollapsed: topControlsCollapsed,
         jadwalFilter: jf ? jf.value : "ALL",
@@ -999,10 +1460,16 @@
   }
 
   function syncToneSelectsToPrefs() {
-    document.getElementById("tone-hit").value = prefs.tones.HIT || "CERIA";
-    document.getElementById("tone-miss").value = prefs.tones.MISS || "BIOLA";
-    document.getElementById("tone-buka").value = prefs.tones.BUKA || "NAIK";
-    document.getElementById("tone-tutup").value = prefs.tones.TUTUP || "ALARM";
+    const setToneSafe = (id, val, defVal) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const valid = Array.from(el.options).some(o => o.value === val);
+      el.value = valid ? val : defVal;
+    };
+    setToneSafe("tone-hit", prefs.tones.HIT, "CRYSTAL");
+    setToneSafe("tone-miss", prefs.tones.MISS, "WOOD");
+    setToneSafe("tone-buka", prefs.tones.BUKA, "PLUCK");
+    setToneSafe("tone-tutup", prefs.tones.TUTUP, "WATCH");
   }
 
   document.getElementById("chk-chime").checked = prefs.chime;
@@ -1271,31 +1738,29 @@
 
   function playSynthFallback(category, style) {
     if (category === "HIT") {
-      if (style === "CHIME") playNotesList([{ t: 0.00, freq: 1046.50, dur: 0.18, wave: "sine", vol: 0.36 }, { t: 0.14, freq: 1567.98, dur: 0.22, wave: "sine", vol: 0.38 }, { t: 0.30, freq: 2093.00, dur: 0.45, wave: "triangle", vol: 0.42 }]);
-      else if (style === "TEKNO") playNotesList([{ t: 0.00, freq: 880, dur: 0.08, wave: "square", vol: 0.22 }, { t: 0.08, freq: 1174.66, dur: 0.08, wave: "square", vol: 0.22 }, { t: 0.16, freq: 1567.98, dur: 0.10, wave: "square", vol: 0.24 }, { t: 0.26, freq: 2093.00, dur: 0.32, wave: "triangle", vol: 0.36 }]);
-      else if (style === "LEMBUT") playNotesList([{ t: 0.00, freq: 523.25, dur: 0.35, wave: "sine", vol: 0.32 }, { t: 0.15, freq: 659.25, dur: 0.35, wave: "sine", vol: 0.30 }, { t: 0.30, freq: 783.99, dur: 0.50, wave: "sine", vol: 0.34 }]);
-      else playNotesList([{ t: 0.00, freq: 1046.50, dur: 0.12, wave: "triangle", vol: 0.35 }, { t: 0.08, freq: 1318.51, dur: 0.12, wave: "triangle", vol: 0.36 }, { t: 0.16, freq: 1567.98, dur: 0.12, wave: "triangle", vol: 0.38 }, { t: 0.24, freq: 2093.00, dur: 0.22, wave: "sine", vol: 0.42 }, { t: 0.42, freq: 2093.00, dur: 0.45, wave: "triangle", vol: 0.44 }]);
+      if (style === "GOLD") playNotesList([{ t: 0.00, freq: 1318.51, dur: 0.14, wave: "sine", vol: 0.34 }, { t: 0.10, freq: 1975.53, dur: 0.34, wave: "sine", vol: 0.38 }, { t: 0.18, freq: 2637.02, dur: 0.42, wave: "triangle", vol: 0.22 }]);
+      else if (style === "CHORD") playNotesList([{ t: 0.00, freq: 523.25, dur: 0.42, wave: "sine", vol: 0.28 }, { t: 0.06, freq: 659.25, dur: 0.42, wave: "sine", vol: 0.26 }, { t: 0.12, freq: 783.99, dur: 0.48, wave: "sine", vol: 0.28 }, { t: 0.18, freq: 1046.50, dur: 0.55, wave: "triangle", vol: 0.24 }]);
+      else if (style === "PULSE") playNotesList([{ t: 0.00, freq: 880.00, dur: 0.10, wave: "triangle", vol: 0.30 }, { t: 0.10, freq: 1174.66, dur: 0.10, wave: "triangle", vol: 0.32 }, { t: 0.20, freq: 1760.00, dur: 0.36, wave: "sine", vol: 0.36 }]);
+      else playNotesList([{ t: 0.00, freq: 1046.50, dur: 0.18, wave: "sine", vol: 0.32 }, { t: 0.11, freq: 1318.51, dur: 0.20, wave: "sine", vol: 0.34 }, { t: 0.22, freq: 1567.98, dur: 0.24, wave: "sine", vol: 0.36 }, { t: 0.34, freq: 2093.00, dur: 0.48, wave: "sine", vol: 0.38 }]);
       return;
     }
     if (category === "MISS") {
-      if (style === "TURUN") playNotesList([{ t: 0.00, freq: 587.33, dur: 0.22, wave: "triangle", vol: 0.32 }, { t: 0.22, freq: 523.25, dur: 0.22, wave: "triangle", vol: 0.30 }, { t: 0.44, freq: 440.00, dur: 0.26, wave: "triangle", vol: 0.28 }, { t: 0.70, freq: 349.23, dur: 0.55, wave: "sine", vol: 0.32 }]);
-      else if (style === "LEMBUT") playNotesList([{ t: 0.00, freq: 392.00, dur: 0.45, wave: "sine", vol: 0.28 }, { t: 0.42, freq: 329.63, dur: 0.65, wave: "sine", vol: 0.28 }]);
-      else if (style === "ALARM") playNotesList([{ t: 0.00, freq: 311.13, dur: 0.18, wave: "sawtooth", vol: 0.24 }, { t: 0.24, freq: 277.18, dur: 0.35, wave: "sawtooth", vol: 0.24 }]);
-      else playNotesList([{ t: 0.00, freq: 440.00, slideTo: 428, dur: 0.34, wave: "sawtooth", vol: 0.26 }, { t: 0.32, freq: 392.00, slideTo: 382, dur: 0.32, wave: "sawtooth", vol: 0.25 }, { t: 0.62, freq: 349.23, slideTo: 340, dur: 0.36, wave: "sawtooth", vol: 0.25 }, { t: 0.96, freq: 293.66, slideTo: 277.18, dur: 0.72, wave: "sawtooth", vol: 0.28 }]);
+      if (style === "DROP") playNotesList([{ t: 0.00, freq: 440.00, slideTo: 392.00, dur: 0.18, wave: "sine", vol: 0.26 }, { t: 0.18, freq: 349.23, slideTo: 293.66, dur: 0.32, wave: "sine", vol: 0.24 }]);
+      else if (style === "DEEP") playNotesList([{ t: 0.00, freq: 220.00, dur: 0.20, wave: "sine", vol: 0.30 }, { t: 0.22, freq: 196.00, dur: 0.28, wave: "sine", vol: 0.26 }]);
+      else if (style === "WHISPER") playNotesList([{ t: 0.00, freq: 329.63, dur: 0.26, wave: "sine", vol: 0.18 }, { t: 0.22, freq: 261.63, dur: 0.36, wave: "sine", vol: 0.16 }]);
+      else playNotesList([{ t: 0.00, freq: 293.66, dur: 0.14, wave: "sine", vol: 0.28 }, { t: 0.14, freq: 220.00, dur: 0.26, wave: "sine", vol: 0.26 }]);
       return;
     }
     if (category === "BUKA") {
-      if (style === "CHIME") playNotesList([{ t: 0.00, freq: 783.99, dur: 0.16, wave: "sine", vol: 0.32 }, { t: 0.16, freq: 1046.50, dur: 0.34, wave: "sine", vol: 0.34 }]);
-      else if (style === "TEKNO") playNotesList([{ t: 0.00, freq: 659.25, dur: 0.09, wave: "square", vol: 0.22 }, { t: 0.10, freq: 987.77, dur: 0.22, wave: "square", vol: 0.24 }]);
-      else if (style === "LEMBUT") playNotesList([{ t: 0.00, freq: 523.25, dur: 0.35, wave: "sine", vol: 0.28 }]);
-      else playNotesList([{ t: 0.00, freq: 587.33, dur: 0.14, wave: "triangle", vol: 0.32 }, { t: 0.14, freq: 783.99, dur: 0.14, wave: "triangle", vol: 0.34 }, { t: 0.28, freq: 1046.50, dur: 0.32, wave: "sine", vol: 0.36 }]);
+      if (style === "PING") playNotesList([{ t: 0.00, freq: 1174.66, dur: 0.32, wave: "sine", vol: 0.30 }]);
+      else if (style === "RISE") playNotesList([{ t: 0.00, freq: 659.25, dur: 0.14, wave: "sine", vol: 0.28 }, { t: 0.12, freq: 880.00, dur: 0.16, wave: "sine", vol: 0.30 }, { t: 0.24, freq: 1174.66, dur: 0.30, wave: "sine", vol: 0.30 }]);
+      else playNotesList([{ t: 0.00, freq: 783.99, dur: 0.11, wave: "sine", vol: 0.30 }, { t: 0.10, freq: 987.77, dur: 0.26, wave: "sine", vol: 0.32 }]);
       return;
     }
     if (category === "TUTUP") {
-      if (style === "TURUN") playNotesList([{ t: 0.00, freq: 783.99, dur: 0.18, wave: "triangle", vol: 0.32 }, { t: 0.18, freq: 587.33, dur: 0.18, wave: "triangle", vol: 0.32 }, { t: 0.36, freq: 440.00, dur: 0.35, wave: "triangle", vol: 0.32 }]);
-      else if (style === "TEKNO") playNotesList([{ t: 0.00, freq: 987.77, dur: 0.09, wave: "square", vol: 0.24 }, { t: 0.12, freq: 987.77, dur: 0.09, wave: "square", vol: 0.24 }, { t: 0.24, freq: 783.99, dur: 0.20, wave: "square", vol: 0.24 }]);
-      else if (style === "LEMBUT") playNotesList([{ t: 0.00, freq: 493.88, dur: 0.30, wave: "sine", vol: 0.28 }, { t: 0.34, freq: 440.00, dur: 0.35, wave: "sine", vol: 0.28 }]);
-      else playNotesList([{ t: 0.00, freq: 880.00, dur: 0.15, wave: "sawtooth", vol: 0.28 }, { t: 0.18, freq: 587.33, dur: 0.15, wave: "sawtooth", vol: 0.28 }, { t: 0.36, freq: 880.00, dur: 0.15, wave: "sawtooth", vol: 0.28 }, { t: 0.54, freq: 587.33, dur: 0.25, wave: "sawtooth", vol: 0.28 }]);
+      if (style === "RADAR") playNotesList([{ t: 0.00, freq: 987.77, dur: 0.12, wave: "sine", vol: 0.28 }, { t: 0.20, freq: 987.77, dur: 0.22, wave: "sine", vol: 0.30 }]);
+      else if (style === "ALERT") playNotesList([{ t: 0.00, freq: 659.25, dur: 0.16, wave: "triangle", vol: 0.28 }, { t: 0.18, freq: 523.25, dur: 0.26, wave: "sine", vol: 0.28 }]);
+      else playNotesList([{ t: 0.00, freq: 880.00, dur: 0.10, wave: "triangle", vol: 0.28 }, { t: 0.15, freq: 880.00, dur: 0.16, wave: "triangle", vol: 0.30 }]);
     }
   }
 
@@ -1558,6 +2023,9 @@
   function clampLearningWeight(v) {
     return Math.max(0.35, Math.min(2.20, Number(v) || 1.0));
   }
+  function clampEngineTrust(v) {
+    return Math.max(0.85, Math.min(1.30, Number(v) || 1.0));
+  }
   function getMarketLearning(nama) {
     const key = (nama || "").trim().toUpperCase();
     if (!db.learning) db.learning = {};
@@ -1569,11 +2037,19 @@
         mode: "SEIMBANG",
         tunedForLast4: "",
         upgrades: 0,
+        slotLossStreak: [0, 0, 0, 0],
+        slotHitStreak: [0, 0, 0, 0],
+        sectorStats: { poltar2d: { h: 0, t: 0 }, bbfs: { h: 0, t: 0 }, cb: { h: 0, t: 0 }, mk: { h: 0, t: 0 } },
+        engineTrust: {},
         lastReason: "Mode awal seimbang (siap belajar otomatis)"
       };
     }
     const lr = db.learning[key];
     if (!lr.weights) lr.weights = { ...LEARNING_PRESETS.SEIMBANG };
+    if (!Array.isArray(lr.slotLossStreak) || lr.slotLossStreak.length !== 4) lr.slotLossStreak = [0, 0, 0, 0];
+    if (!Array.isArray(lr.slotHitStreak) || lr.slotHitStreak.length !== 4) lr.slotHitStreak = [0, 0, 0, 0];
+    if (!lr.sectorStats) lr.sectorStats = { poltar2d: { h: 0, t: 0 }, bbfs: { h: 0, t: 0 }, cb: { h: 0, t: 0 }, mk: { h: 0, t: 0 } };
+    if (!lr.engineTrust || typeof lr.engineTrust !== "object") lr.engineTrust = {};
     LEARNING_KEYS.forEach(k => { lr.weights[k] = clampLearningWeight(lr.weights[k]); });
     return lr;
   }
@@ -1622,25 +2098,26 @@
     const mystic = Array.from({ length: 4 }, () => Array(10).fill(0));
     const trans = Array.from({ length: 4 }, () => Array(10).fill(0));
 
+    const microSlice = (Array.isArray(recentFocusSlice) && recentFocusSlice.length >= 3)
+      ? recentFocusSlice.slice(0, 12)
+      : riwSlice.slice(0, 6);
+    microSlice.forEach((draw, idx) => {
+      if (!/^\d{4}$/.test(draw)) return;
+      const wMicro = 1.65 * Math.pow(0.88, idx);
+      for (let p = 0; p < 4; p++) {
+        freqShort[p][parseInt(draw[p], 10)] += wMicro;
+      }
+    });
     riwSlice.slice(0, 60).forEach((draw, idx) => {
       if (!/^\d{4}$/.test(draw)) return;
-      const wS = idx < 5 ? 1.55 : 0;
-      const wML = (idx < 20 ? 0.65 : 0) + (0.25 * Math.pow(0.96, idx));
+      const wS = idx < 5 ? 0.65 : 0;
+      const wML = (idx < 20 ? 0.90 : 0.25) * Math.pow(0.96, idx);
       for (let p = 0; p < 4; p++) {
         const dg = parseInt(draw[p], 10);
         if (wS > 0) freqShort[p][dg] += wS;
         freqMidLong[p][dg] += wML;
       }
     });
-    if (Array.isArray(recentFocusSlice) && recentFocusSlice.length > 0) {
-      recentFocusSlice.slice(0, 12).forEach((draw, idx) => {
-        if (!/^\d{4}$/.test(draw)) return;
-        const wRec = 0.85 * Math.pow(0.88, idx);
-        for (let p = 0; p < 4; p++) {
-          freqShort[p][parseInt(draw[p], 10)] += wRec;
-        }
-      });
-    }
 
     if (hasData) {
       for (let p = 0; p < 4; p++) {
@@ -1837,8 +2314,22 @@
     }
     cd.pairs2d[tail2d] = poltar8_2dHit ? 2 : Math.max(-4, (cd.pairs2d[tail2d] || 0) - 1);
 
-    // SELF-LEARNING & AUTO-RECOVERY: Update bobot komponen otomatis dari hasil evaluasi
+    // SELF-LEARNING & AUTO-RECOVERY: Update bobot komponen & sektor per-posisi otomatis
     const lr = getMarketLearning(keyMkt);
+    const slotHitFlags = [hitAs8, hitKop8, hitKep8, hitEko8];
+    for (let p = 0; p < 4; p++) {
+      if (slotHitFlags[p]) {
+        lr.slotHitStreak[p] = (lr.slotHitStreak[p] || 0) + 1;
+        lr.slotLossStreak[p] = 0;
+      } else {
+        lr.slotLossStreak[p] = (lr.slotLossStreak[p] || 0) + 1;
+        lr.slotHitStreak[p] = 0;
+      }
+    }
+    lr.sectorStats.poltar2d.t += 1; if (poltar8_2dHit) lr.sectorStats.poltar2d.h += 1;
+    lr.sectorStats.bbfs.t += 1; if (bbfs4dHit || bbfsMatchedCount >= 3) lr.sectorStats.bbfs.h += 1;
+    lr.sectorStats.cb.t += 1; if (cbHit) lr.sectorStats.cb.h += 1;
+    lr.sectorStats.mk.t += 1; if (mkHit) lr.sectorStats.mk.h += 1;
     if (saved.compTops) {
       for (const ck of LEARNING_KEYS) {
         const slotTops = saved.compTops[ck];
@@ -1850,6 +2341,22 @@
         if (compHits >= 3) lr.weights[ck] = clampLearningWeight(lr.weights[ck] * 1.08 + 0.04);
         else if (compHits === 2) lr.weights[ck] = clampLearningWeight(lr.weights[ck] * 1.02);
         else lr.weights[ck] = clampLearningWeight(lr.weights[ck] * 0.91 - 0.02);
+      }
+    }
+    if (saved.engTopKBySlot && Array.isArray(saved.engTopKBySlot) && saved.engTopKBySlot.length === 4) {
+      if (!lr.engineTrust || typeof lr.engineTrust !== "object") lr.engineTrust = {};
+      for (const eCode of ENGINE_CODES_ALL) {
+        if (!Array.isArray(lr.engineTrust[eCode]) || lr.engineTrust[eCode].length !== 4) {
+          lr.engineTrust[eCode] = [1.0, 1.0, 1.0, 1.0];
+        }
+        for (let p = 0; p < 4; p++) {
+          const topArr = saved.engTopKBySlot[p] && saved.engTopKBySlot[p][eCode];
+          if (!Array.isArray(topArr) || topArr.length === 0) continue;
+          const isSlotHit = topArr.includes(digits[p]);
+          lr.engineTrust[eCode][p] = isSlotHit
+            ? clampEngineTrust(lr.engineTrust[eCode][p] * 1.04 + 0.015)
+            : clampEngineTrust(lr.engineTrust[eCode][p] * 0.96 - 0.01);
+        }
       }
     }
     if (poltar8_2dHit) {
@@ -1890,12 +2397,16 @@
       calBadge = db.last_calibration.pkl;
       db.last_calibration.marked = true;
     }
+    const wasUserBet = Boolean(db.bet_marks && db.bet_marks[keyMkt]);
+    if (wasUserBet) delete db.bet_marks[keyMkt];
     db.eval_logs.unshift({
       id: forceReeval ? `${keyMkt}_${tgl}_${pkl}_${hasil4d}_M` : `${keyMkt}_${tgl}_${pkl}_${hasil4d}`,
+      userBet: wasUserBet,
       calibrationBadge: calBadge,
       perspective: usedPersp,
       perspectiveLabel: usedPerspLabel,
       poltarDigitCount: saved.poltarDigitCount || 8,
+      globalFlow: !!saved.globalFlow,
       tanggal: (metaInfo && metaInfo.tanggal) ? metaInfo.tanggal : tgl,
       hari,
       pukul: (metaInfo && metaInfo.pukul) ? metaInfo.pukul : pkl,
@@ -1966,54 +2477,31 @@
     switchTab("LOG");
   };
 
-  function computeAlienPrediction(nama) {
-    const info = db.markets[nama] || { jadwal: "TIAP HARI", jam_result: "00:00", jam_tutup: "00:00:00 WIB", riwayat: [], paito_hist: [] };
-    normalizeMarketData(info);
-    const riw = (info.riwayat && info.riwayat.length > 0) ? info.riwayat : [];
+  function computePerspectiveSlotScores(nama, info, riwSlice, recentFocusSlice, globalTrans, perspCode, W, slotLossStreak = [0, 0, 0, 0], matPre = null) {
+    const riw = Array.isArray(riwSlice) ? riwSlice : [];
     const hasData = riw.length > 0;
-    const paitoHist = (info.paito_hist && info.paito_hist.length > 0) ? info.paito_hist : riw.map((r, i) => ({ tgl: "", periode: "", res: r, order_idx: i }));
     const last4 = hasData ? riw[0] : "----";
-    const lastDigits = hasData ? last4.split("").map(Number) : [0, 0, 0, 0];
-    const globalTrans = buildGlobalTransferStats();
-    const cd = getMarketCooldown(nama);
-    const accBoost = getMarketAccuracyBoost(nama);
+    const mat = matPre || computeSlotComponentMatrix(riw, globalTrans, recentFocusSlice);
+    let perspectiveNote = "Standar 5-Sinyal (Dual-Window 3H/20P + Auto-Skill)";
 
-    const recentPack = getRecentLearningSlice(info, riw, 3);
-    const learnRiw = (recentPack.learnRiw && recentPack.learnRiw.length > 0) ? recentPack.learnRiw : riw;
-    const recentFocus = recentPack.focus || [];
-    if (hasData) autoTuneMarketIfReady(nama, learnRiw, globalTrans);
-    const lr = getMarketLearning(nama);
-    const W = lr.weights;
-    const mat = computeSlotComponentMatrix(learnRiw, globalTrans, recentFocus);
-    const compTops = {};
-    LEARNING_KEYS.forEach(ck => {
-      compTops[ck] = mat[ck].map(arr =>
-        arr.map((val, digit) => ({ digit, val })).sort((a, b) => b.val - a.val).slice(0, 5).map(x => x.digit)
-      );
-    });
-
-    let perspectiveNote = "Standar 5-Sinyal (Frekuensi, Due, Mistik, Transisi & Auto-Skill)";
     const timeWaveSlot = Array.from({ length: 4 }, () => Array(10).fill(0));
     let timeWaveCount = 0;
-    if (activePerspective === "TIMEWAVE") {
-      const targetMin = toMinutes(info.jam_result);
+    if (perspCode === "TIMEWAVE") {
+      const targetMin = toMinutes(info && info.jam_result);
       for (const [mName, mInfo] of Object.entries(db.markets)) {
         if (mName === nama || !mInfo || !/^\d{4}$/.test(mInfo.last_result || "")) continue;
         const mMin = toMinutes(mInfo.jam_result);
-        let isNearWave = false;
         if (targetMin !== null && mMin !== null) {
           const diff = (targetMin - mMin + 1440) % 1440;
-          if (diff > 0 && diff <= 120) isNearWave = true;
-        }
-        if (isNearWave) {
-          timeWaveCount++;
-          const diffMin = (targetMin !== null && mMin !== null) ? ((targetMin - mMin + 1440) % 1440) : 60;
-          const tDecay = Math.exp(-diffMin / 55);
-          const ds = mInfo.last_result.split("").map(Number);
-          for (let p = 0; p < 4; p++) {
-            timeWaveSlot[p][ds[p]] += 1.65 * tDecay;
-            timeWaveSlot[p][INDEX_MAP[ds[p]]] += 0.65 * tDecay;
-            timeWaveSlot[p][ML_MAP[ds[p]]] += 0.40 * tDecay;
+          if (diff > 0 && diff <= 120) {
+            timeWaveCount++;
+            const tDecay = Math.exp(-diff / 55);
+            const ds = mInfo.last_result.split("").map(Number);
+            for (let p = 0; p < 4; p++) {
+              timeWaveSlot[p][ds[p]] += 1.65 * tDecay;
+              timeWaveSlot[p][INDEX_MAP[ds[p]]] += 0.65 * tDecay;
+              timeWaveSlot[p][ML_MAP[ds[p]]] += 0.40 * tDecay;
+            }
           }
         }
       }
@@ -2021,8 +2509,8 @@
     }
 
     const structBias = Array.from({ length: 4 }, () => ({ bigBoost: 0, oddBoost: 0 }));
-    if (activePerspective === "STRUKTUR" && hasData) {
-      const sliceS = (recentFocus.length >= 2 ? recentFocus : learnRiw).slice(0, 12);
+    if (perspCode === "STRUKTUR" && hasData) {
+      const sliceS = (Array.isArray(recentFocusSlice) && recentFocusSlice.length >= 2 ? recentFocusSlice : riw).slice(0, 12);
       for (let p = 0; p < 4; p++) {
         let bigCnt = 0, oddCnt = 0;
         sliceS.forEach(dr => {
@@ -2038,9 +2526,9 @@
     }
 
     const ensembleVotes = Array.from({ length: 4 }, () => Array(10).fill(0));
-    if (activePerspective === "ENSEMBLE") {
+    if (perspCode === "ENSEMBLE") {
       const mWeights = [1, 1, 1, 1];
-      const evalSteps = Math.min(Math.max(0, learnRiw.length - 1), 15);
+      const evalSteps = Math.min(Math.max(0, riw.length - 1), 8);
       const getModelScores = (subRiw, mIdx) => {
         const subMat = computeSlotComponentMatrix(subRiw, globalTrans);
         const out = [];
@@ -2062,9 +2550,9 @@
       if (evalSteps >= 2) {
         const hits = [0, 0, 0, 0];
         for (let i = 0; i < evalSteps; i++) {
-          const tgt = learnRiw[i];
+          const tgt = riw[i];
           if (!/^\d{4}$/.test(tgt)) continue;
-          const sub = learnRiw.slice(i + 1);
+          const sub = riw.slice(i + 1);
           for (let mIdx = 0; mIdx < 4; mIdx++) {
             const mSc = getModelScores(sub, mIdx);
             let ok2d8 = true, ok2d6 = true, ok4d4 = true;
@@ -2092,12 +2580,12 @@
       perspectiveNote = `Dewan Rumus Voting (Panas:${mWeights[0]} • Due:${mWeights[1]} • Mistik:${mWeights[2]} • Struktur:${mWeights[3]})`;
     }
 
-    if (activePerspective === "ELIMINASI") {
+    if (perspCode === "ELIMINASI") {
       perspectiveNote = "Eliminasi Terbalik (fokus membuang 2 digit paling jenuh/ulang per slot)";
     }
 
     let dualFilterStats = null;
-    if (activePerspective === "DUALFILTER") {
+    if (perspCode === "DUALFILTER") {
       if (hasData) {
         const validRiw = riw.filter(x => /^\d{4}$/.test(x));
         const btWindow = Math.min(20, Math.max(0, validRiw.length - 1));
@@ -2137,7 +2625,7 @@
       }
     }
 
-    const slotProbs = [], slotRankings = [];
+    const slotRawScores = [];
     for (let p = 0; p < 4; p++) {
       const rawScores = Array(10).fill(1.0);
       if (hasData) {
@@ -2149,7 +2637,7 @@
             + W.trans * mat.trans[p][d];
         }
       }
-      if (activePerspective === "ELIMINASI" && hasData) {
+      if (perspCode === "ELIMINASI" && hasData) {
         const repWin = Math.min(20, Math.max(1, riw.length - 1));
         let slotRep = 0;
         for (let t = 0; t < repWin; t++) {
@@ -2165,28 +2653,22 @@
           const safeBase = 6.0 + mat.dueGap[p][d] * 1.35 + mat.mystic[p][d] * 0.95 + mat.trans[p][d] * 0.85;
           rawScores[d] = Math.max(0.25, safeBase - satPenalty);
         }
-      } else if (activePerspective === "STRUKTUR" && hasData) {
+      } else if (perspCode === "STRUKTUR" && hasData) {
         for (let d = 0; d < 10; d++) {
           rawScores[d] += (d >= 5 ? structBias[p].bigBoost : -structBias[p].bigBoost);
           rawScores[d] += (d % 2 === 1 ? structBias[p].oddBoost : -structBias[p].oddBoost);
           if (parseInt(last4[p], 10) === d) rawScores[d] *= 0.82;
           rawScores[d] = Math.max(0.25, rawScores[d]);
         }
-      } else if (activePerspective === "TIMEWAVE") {
-        for (let d = 0; d < 10; d++) {
-          rawScores[d] += timeWaveSlot[p][d];
-        }
-      } else if (activePerspective === "ENSEMBLE") {
-        for (let d = 0; d < 10; d++) {
-          rawScores[d] = Math.max(0.25, ensembleVotes[p][d]);
-        }
-      } else if (activePerspective === "DUALFILTER" && hasData && dualFilterStats) {
+      } else if (perspCode === "TIMEWAVE") {
+        for (let d = 0; d < 10; d++) rawScores[d] += timeWaveSlot[p][d];
+      } else if (perspCode === "ENSEMBLE") {
+        for (let d = 0; d < 10; d++) rawScores[d] = Math.max(0.25, ensembleVotes[p][d]);
+      } else if (perspCode === "DUALFILTER" && hasData && dualFilterStats) {
         const { elimScale, streakPol, validCount } = dualFilterStats;
         const meanFreq = validCount > 0 ? (validCount / 10) : 1;
         for (let d = 0; d < 10; d++) {
-          // Sisi 1: Yang Mungkin (korelasi transisi + dueGap + frekuensi aktif)
           const posScore = 2.4 + mat.trans[p][d] * 1.45 + mat.dueGap[p][d] * 1.25 + mat.freqShort[p][d] * 1.15 + mat.mystic[p][d] * 0.85;
-          // Sisi 2: Yang Tidak Mungkin (kuantil terbawah, ulang langsung teruji backtest, kejenuhan tren)
           let negPenalty = 0;
           if (parseInt(last4[p], 10) === d) negPenalty += 2.1 * elimScale;
           const cnt4 = riw.slice(0, 4).filter(x => /^\d{4}$/.test(x) && parseInt(x[p], 10) === d).length;
@@ -2194,27 +2676,423 @@
           const bs = streakPol[p].bigStreak;
           if (Math.abs(bs) >= 3) {
             const satIsBig = bs > 0;
-            if ((d >= 5) === satIsBig) negPenalty += 0.95;
-            else negPenalty -= 0.75;
+            if ((d >= 5) === satIsBig) negPenalty += 0.95; else negPenalty -= 0.75;
           }
           const os = streakPol[p].oddStreak;
           if (Math.abs(os) >= 3) {
             const satIsOdd = os > 0;
-            if ((d % 2 === 1) === satIsOdd) negPenalty += 0.9;
-            else negPenalty -= 0.7;
+            if ((d % 2 === 1) === satIsOdd) negPenalty += 0.9; else negPenalty -= 0.7;
           }
           const histObs = riw.filter(x => /^\d{4}$/.test(x) && parseInt(x[p], 10) === d).length;
-          if (validCount >= 20 && histObs < meanFreq * 0.45 && mat.dueGap[p][d] < 0.8) {
-            negPenalty += 0.85;
-          }
+          if (validCount >= 20 && histObs < meanFreq * 0.45 && mat.dueGap[p][d] < 0.8) negPenalty += 0.85;
           rawScores[d] = Math.max(0.25, posScore - negPenalty);
         }
       }
 
+      // Penyelarasan kompas Auto-Skill halus (±14-20%) untuk 3 mesin independen tanpa menghilangkan karakter aslinya
+      if (hasData && (perspCode === "ELIMINASI" || perspCode === "ENSEMBLE" || perspCode === "DUALFILTER")) {
+        const skillVec = Array(10).fill(0);
+        for (let d = 0; d < 10; d++) {
+          skillVec[d] = W.freqShort * mat.freqShort[p][d]
+            + W.freqMidLong * mat.freqMidLong[p][d]
+            + W.dueGap * mat.dueGap[p][d]
+            + W.mystic * mat.mystic[p][d]
+            + W.trans * mat.trans[p][d];
+        }
+        const maxSkill = Math.max(...skillVec) || 1;
+        const alignScale = ((slotLossStreak[p] || 0) >= 2) ? 0.20 : 0.14;
+        for (let d = 0; d < 10; d++) {
+          const normS = Math.max(0, Math.min(1, skillVec[d] / maxSkill));
+          rawScores[d] = Math.max(0.20, rawScores[d] * (1 + (normS - 0.5) * 2 * alignScale));
+        }
+      }
+
+      if (perspCode === "SIKLUS_HARI" && hasData) {
+        const pHist = (info && Array.isArray(info.paito_hist)) ? info.paito_hist : [];
+        const targetDow = getTglHariPkl().w.getDay();
+        const dowScores = Array(10).fill(0);
+        let dowMatches = 0;
+        pHist.forEach((pr, idx) => {
+          const r4 = String(pr && pr.res || "").trim();
+          const tIso = normalizeDateIsoJS(pr && pr.tgl || "");
+          if (!/^\d{4}$/.test(r4) || !/^\d{4}-\d{2}-\d{2}$/.test(tIso)) return;
+          const pts = tIso.split("-");
+          const dt = new Date(parseInt(pts[0], 10), parseInt(pts[1], 10) - 1, parseInt(pts[2], 10));
+          if (dt.getDay() === targetDow) {
+            dowMatches++;
+            dowScores[parseInt(r4[p], 10)] += 1.45 * Math.pow(0.92, idx);
+          }
+        });
+        if (riw.length >= 7 && /^\d{4}$/.test(riw[6])) {
+          dowScores[parseInt(riw[6][p], 10)] += 1.15;
+        }
+        const maxDow = Math.max(...dowScores) || 1;
+        for (let d = 0; d < 10; d++) {
+          rawScores[d] = 1.0 + (dowMatches > 0 ? (dowScores[d] / maxDow) * 3.4 : 0) + mat.trans[p][d] * 0.85 + mat.dueGap[p][d] * 0.65;
+        }
+      } else if (perspCode === "DELTA_SELISIH" && hasData) {
+        const deltaScores = Array(10).fill(0.4);
+        const lastD = parseInt(last4[p], 10);
+        const dLimit = Math.min(24, riw.length - 1);
+        for (let t = 0; t < dLimit; t++) {
+          if (!/^\d{4}$/.test(riw[t]) || !/^\d{4}$/.test(riw[t + 1])) continue;
+          const stepDelta = (parseInt(riw[t][p], 10) - parseInt(riw[t + 1][p], 10) + 10) % 10;
+          const nextD = (lastD + stepDelta) % 10;
+          deltaScores[nextD] += 1.35 * Math.pow(0.92, t);
+        }
+        for (let d = 0; d < 10; d++) {
+          rawScores[d] = deltaScores[d] + mat.trans[p][d] * 0.7 + mat.mystic[p][d] * 0.5;
+        }
+      } else if (perspCode === "KORELASI_SLOT" && hasData) {
+        const corrScores = Array(10).fill(0.5);
+        const cLimit = Math.min(35, riw.length - 1);
+        const lastDs = last4.split("").map(Number);
+        for (let t = 0; t < cLimit; t++) {
+          if (!/^\d{4}$/.test(riw[t]) || !/^\d{4}$/.test(riw[t + 1])) continue;
+          let sameOther = 0;
+          for (let q = 0; q < 4; q++) {
+            if (q !== p && parseInt(riw[t + 1][q], 10) === lastDs[q]) sameOther++;
+          }
+          if (sameOther > 0) {
+            corrScores[parseInt(riw[t][p], 10)] += (0.85 * sameOther) * Math.pow(0.94, t);
+          }
+        }
+        for (let d = 0; d < 10; d++) {
+          rawScores[d] = corrScores[d] + mat.trans[p][d] * 0.8 + mat.freqShort[p][d] * 0.55;
+        }
+      } else if (perspCode === "REBOUND_TIDUR" && hasData) {
+        const rebScores = Array(10).fill(0.4);
+        let maxGapD = 0, maxGapVal = -1;
+        for (let d = 0; d < 10; d++) {
+          let gap = riw.findIndex(dr => /^\d{4}$/.test(dr) && parseInt(dr[p], 10) === d);
+          if (gap === -1) gap = riw.length + 5;
+          if (gap > maxGapVal) { maxGapVal = gap; maxGapD = d; }
+          rebScores[d] += Math.min(2.8, gap * 0.22);
+        }
+        rebScores[maxGapD] += 1.1;
+        rebScores[INDEX_MAP[maxGapD]] += 0.95;
+        rebScores[ML_MAP[maxGapD]] += 0.85;
+        rebScores[MB_MAP[maxGapD]] += 0.85;
+        for (let d = 0; d < 10; d++) {
+          rawScores[d] = rebScores[d] + mat.dueGap[p][d] * 0.75;
+        }
+      }
+
+      if (hasData && slotLossStreak && slotLossStreak[p] >= 2) {
+        for (let d = 0; d < 10; d++) {
+          rawScores[d] += mat.dueGap[p][d] * 0.55 + mat.mystic[p][d] * 0.45;
+        }
+      }
+      slotRawScores.push(rawScores);
+    }
+
+    if (hasData && riw.length >= 4) {
+      const sumCnt = Array(10).fill(0), diffCnt = Array(10).fill(0);
+      const win15 = riw.slice(0, 15).filter(x => /^\d{4}$/.test(x));
+      win15.forEach(dr => {
+        const k = parseInt(dr[2], 10), e = parseInt(dr[3], 10);
+        sumCnt[(k + e) % 10]++;
+        diffCnt[Math.abs(k - e)]++;
+      });
+      const topKep = slotRawScores[2].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, 4).map(x => x.d);
+      const topEko = slotRawScores[3].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, 4).map(x => x.d);
+      for (let d = 0; d < 10; d++) {
+        let kepBonus = 0, ekoBonus = 0;
+        topEko.forEach(e => {
+          const s = (d + e) % 10, df = Math.abs(d - e);
+          if (sumCnt[s] === 0) kepBonus += 0.08; else if (sumCnt[s] >= 2) kepBonus += 0.04;
+          if (diffCnt[df] === 0) kepBonus += 0.06;
+        });
+        topKep.forEach(k => {
+          const s = (k + d) % 10, df = Math.abs(k - d);
+          if (sumCnt[s] === 0) ekoBonus += 0.08; else if (sumCnt[s] >= 2) ekoBonus += 0.04;
+          if (diffCnt[df] === 0) ekoBonus += 0.06;
+        });
+        slotRawScores[2][d] += kepBonus;
+        slotRawScores[3][d] += ekoBonus;
+      }
+    }
+
+    return { slotRawScores, mat, perspectiveNote, dualFilterStats };
+  }
+
+  const ENGINE_CODES_ALL = [
+    "DEFAULT", "ELIMINASI", "STRUKTUR", "TIMEWAVE", "ENSEMBLE", "DUALFILTER",
+    "SIKLUS_HARI", "DELTA_SELISIH", "KORELASI_SLOT", "REBOUND_TIDUR"
+  ];
+  const ENGINE_SHORT_NAMES = {
+    DEFAULT: "5-Sinyal", ELIMINASI: "Eliminasi", STRUKTUR: "Struktur",
+    TIMEWAVE: "Gelombang", ENSEMBLE: "Dewan", DUALFILTER: "Dual-Filter",
+    SIKLUS_HARI: "SiklusHari", DELTA_SELISIH: "Delta", KORELASI_SLOT: "Korelasi", REBOUND_TIDUR: "Rebound"
+  };
+  const __engineBacktestCache = {};
+  function backtestAllEnginesForMarket(nama, riw, info, globalTrans, W, poltarN = 8, maxSteps = 12) {
+    if (!Array.isArray(riw) || riw.length < 6) return null;
+    const steps = Math.min(maxSteps, riw.length - 1);
+    const cacheKey = `${nama}|${riw[0]}|${riw.length}|${poltarN}|${steps}`;
+    if (__engineBacktestCache[cacheKey]) return __engineBacktestCache[cacheKey];
+
+    const results = {};
+    let bestEngine = "DEFAULT", bestScore = -1;
+    for (const code of ENGINE_CODES_ALL) {
+      let hit2d = 0, hit3d = 0, hit4d = 0, slotHitsTotal = 0, totalScore = 0;
+      const slotScores = [0, 0, 0, 0];
+      const slotHits = [0, 0, 0, 0];
+      for (let i = 0; i < steps; i++) {
+        const tgt = riw[i];
+        if (!/^\d{4}$/.test(tgt)) continue;
+        const sub = riw.slice(i + 1);
+        const { slotRawScores } = computePerspectiveSlotScores(nama, info, sub, null, globalTrans, code, W, [0, 0, 0, 0]);
+        let h = [false, false, false, false];
+        for (let p = 0; p < 4; p++) {
+          const ranked = slotRawScores[p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
+          const td = parseInt(tgt[p], 10);
+          const rk = ranked.indexOf(td);
+          if (rk >= 0 && rk < poltarN) {
+            h[p] = true;
+            slotHits[p]++;
+            slotHitsTotal++;
+            if (poltarN === 4) slotScores[p] += (rk < 2 ? 2.15 : 1.75);
+            else if (poltarN === 6) slotScores[p] += (rk < 4 ? 1.7 : 1.35);
+            else slotScores[p] += (rk < 4 ? 1.6 : (rk < 6 ? 1.25 : 1.0));
+          }
+        }
+        const ok2 = h[2] && h[3], ok3 = h[1] && ok2, ok4 = h[0] && ok3;
+        if (ok2) {
+          hit2d++;
+          if (poltarN <= 6) {
+            const jBoost = (poltarN === 4) ? 1.75 : 1.25;
+            slotScores[2] += jBoost;
+            slotScores[3] += jBoost;
+          }
+        }
+        if (ok3) hit3d++;
+        if (ok4) hit4d++;
+        totalScore += (ok4 ? 4.0 : 0) + (ok3 ? 2.5 : 0) + (ok2 ? 2.0 : 0) + ((h[0] + h[1] + h[2] + h[3]) * 0.45);
+      }
+      const pct2d = steps > 0 ? Math.round((hit2d / steps) * 100) : 0;
+      const pct4d = steps > 0 ? Math.round((hit4d / steps) * 100) : 0;
+      results[code] = { hit2d, hit3d, hit4d, slotHits, slotScores, slotHitsTotal, pct2d, pct4d, score: totalScore };
+      if (totalScore > bestScore) { bestScore = totalScore; bestEngine = code; }
+    }
+    const out = { bestEngine, bestScore, results, steps };
+    __engineBacktestCache[cacheKey] = out;
+    return out;
+  }
+
+  function computeGlobalSequenceScores(excludeMarket) {
+    const scores = Array.from({ length: 4 }, () => Array(10).fill(0));
+    const seq = [];
+    const exKey = (excludeMarket || "").trim().toUpperCase();
+    if (Array.isArray(db.rekap_harian)) {
+      for (let i = 0; i < db.rekap_harian.length && seq.length < 36; i++) {
+        const r = db.rekap_harian[i];
+        if (!r || !/^\d{4}$/.test(r.hasil || "")) continue;
+        if (i === 0 && (r.pasaran || "").trim().toUpperCase() === exKey) continue;
+        seq.push(r.hasil);
+      }
+    }
+    if (seq.length < 12 && db.markets) {
+      for (const [mName, mInfo] of Object.entries(db.markets)) {
+        if (seq.length >= 36) break;
+        if (mName === exKey || !mInfo || !/^\d{4}$/.test(mInfo.last_result || "")) continue;
+        seq.push(mInfo.last_result);
+      }
+    }
+    if (seq.length === 0) return { scores, sampleCount: 0 };
+    seq.forEach((res4, idx) => {
+      const decay = Math.pow(0.92, idx);
+      const ds = res4.split("").map(Number);
+      for (let p = 0; p < 4; p++) {
+        scores[p][ds[p]] += 1.0 * decay;
+        scores[p][INDEX_MAP[ds[p]]] += 0.30 * decay;
+        scores[p][ML_MAP[ds[p]]] += 0.20 * decay;
+      }
+    });
+    for (let p = 0; p < 4; p++) {
+      const mx = Math.max(...scores[p]) || 1;
+      for (let d = 0; d < 10; d++) scores[p][d] = scores[p][d] / mx;
+    }
+    return { scores, sampleCount: seq.length };
+  }
+
+  function computeAlienPrediction(nama) {
+    const info = db.markets[nama] || { jadwal: "TIAP HARI", jam_result: "00:00", jam_tutup: "00:00:00 WIB", riwayat: [], paito_hist: [] };
+    normalizeMarketData(info);
+    const riw = (info.riwayat && info.riwayat.length > 0) ? info.riwayat : [];
+    const hasData = riw.length > 0;
+    const paitoHist = (info.paito_hist && info.paito_hist.length > 0) ? info.paito_hist : riw.map((r, i) => ({ tgl: "", periode: "", res: r, order_idx: i }));
+    const last4 = hasData ? riw[0] : "----";
+    const lastDigits = hasData ? last4.split("").map(Number) : [0, 0, 0, 0];
+    const globalTrans = buildGlobalTransferStats();
+    const cd = getMarketCooldown(nama);
+    const accBoost = getMarketAccuracyBoost(nama);
+
+    const recentPack = getRecentLearningSlice(info, riw, 3);
+    const learnRiw = (recentPack.learnRiw && recentPack.learnRiw.length > 0) ? recentPack.learnRiw : riw;
+    const recentFocus = recentPack.focus || [];
+    if (hasData) autoTuneMarketIfReady(nama, learnRiw, globalTrans);
+    const lr = getMarketLearning(nama);
+    const W = lr.weights;
+    const poltarN = [8, 6, 4].includes(poltarDigitCount) ? poltarDigitCount : 8;
+
+    const btResult = hasData ? backtestAllEnginesForMarket(nama, learnRiw, info, globalTrans, W, poltarN, 12) : null;
+    let usedPerspective = isEngineLocked() ? (activePerspective || "KONSENSUS") : "KONSENSUS";
+    activePerspective = usedPerspective;
+
+    let slotRawScores, mat, basePerspNote, dualFilterStats = null, engTopKBySlot = null;
+    if (usedPerspective === "KONSENSUS") {
+      const matBase = computeSlotComponentMatrix(learnRiw, globalTrans, recentFocus);
+      mat = matBase;
+      const combined = Array.from({ length: 4 }, () => Array(10).fill(0));
+      const weakVotes = Array.from({ length: 4 }, () => Array(10).fill(0));
+      const allEngScores = {};
+      engTopKBySlot = Array.from({ length: 4 }, () => ({}));
+      for (const code of ENGINE_CODES_ALL) {
+        const resEng = computePerspectiveSlotScores(
+          nama, info, learnRiw, recentFocus, globalTrans, code, W, lr.slotLossStreak || [0, 0, 0, 0], matBase
+        );
+        allEngScores[code] = resEng.slotRawScores;
+        for (let p = 0; p < 4; p++) {
+          const rankedEngD = resEng.slotRawScores[p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
+          engTopKBySlot[p][code] = rankedEngD.slice(0, poltarN);
+          rankedEngD.slice(-2).forEach(d => { weakVotes[p][d]++; });
+        }
+      }
+      const slotLeaderLabels = [];
+      const slotNames = ["AS", "KOP", "KEP", "EKOR"];
+      const topEngCount = (poltarN === 4) ? 3 : 4;
+      for (let p = 0; p < 4; p++) {
+        const rankedEngines = ENGINE_CODES_ALL.map(code => {
+          const sScore = (btResult && btResult.results && btResult.results[code] && btResult.results[code].slotScores)
+            ? btResult.results[code].slotScores[p]
+            : 1.0;
+          const trustMult = (lr.engineTrust && Array.isArray(lr.engineTrust[code]))
+            ? clampEngineTrust(lr.engineTrust[code][p])
+            : 1.0;
+          return { code, sScore: sScore * trustMult };
+        }).sort((a, b) => b.sScore - a.sScore);
+        const topEngines = btResult ? rankedEngines.slice(0, topEngCount) : rankedEngines;
+        slotLeaderLabels.push(`${slotNames[p]}:${ENGINE_SHORT_NAMES[topEngines[0].code] || topEngines[0].code}`);
+        for (const { code, sScore } of topEngines) {
+          const wSlot = Math.pow(Math.max(1.0, sScore), 1.4);
+          const arr = allEngScores[code][p];
+          const maxS = Math.max(...arr) || 1;
+          for (let d = 0; d < 10; d++) {
+            combined[p][d] += (arr[d] / maxS) * wSlot;
+          }
+        }
+        // Khusus mode 6D & 4D: Voting Peringkat Top-K + Fokus Ketat KEP & EKOR (8D tetap tidak disentuh)
+        if (poltarN <= 6) {
+          const topKVotes = Array(10).fill(0);
+          const botCutVotes = Array(10).fill(0);
+          const botCutCount = (poltarN === 4) ? 5 : 4;
+          for (const code of ENGINE_CODES_ALL) {
+            const sortedAll = allEngScores[code][p].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).map(x => x.d);
+            sortedAll.slice(0, poltarN).forEach(d => { topKVotes[d]++; });
+            sortedAll.slice(-botCutCount).forEach(d => { botCutVotes[d]++; });
+          }
+          const voteWeight = (p >= 2) ? 0.70 : 0.45;
+          for (let d = 0; d < 10; d++) {
+            combined[p][d] *= (1 + (topKVotes[d] / ENGINE_CODES_ALL.length) * voteWeight);
+            if (p >= 2 && botCutVotes[d] >= 6) {
+              combined[p][d] *= (poltarN === 4 ? 0.74 : 0.78);
+            }
+          }
+        }
+        // Veto Konsensus: digit yang masuk 2 terbawah di >= 5 dari 10 mesin ditekan 0.72x
+        for (let d = 0; d < 10; d++) {
+          if (weakVotes[p][d] >= 5) combined[p][d] *= 0.72;
+        }
+      }
+      // Penguat Sinergi 2D (KEP <-> EKOR) khusus 6D & 4D berbasis paito pasangan + Taysen + Jumlah/Selisih
+      if (poltarN <= 6 && hasData && riw.length >= 4) {
+        const pairW = Array.from({ length: 10 }, () => Array(10).fill(0));
+        const sum15 = Array(10).fill(0), diff15 = Array(10).fill(0);
+        riw.slice(0, 60).forEach((dr, idx) => {
+          if (!/^\d{4}$/.test(dr)) return;
+          const k = parseInt(dr[2], 10), e = parseInt(dr[3], 10);
+          pairW[k][e] += Math.pow(0.96, idx);
+          if (idx < 15) { sum15[(k + e) % 10]++; diff15[Math.abs(k - e)]++; }
+        });
+        const lTail = parseInt(last4.slice(2, 4), 10);
+        const tayPair = TAYSEN_2D[lTail] || "00";
+        const tayK = parseInt(tayPair[0], 10), tayE = parseInt(tayPair[1], 10);
+        const topEko = combined[3].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
+        const topKep = combined[2].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
+        const kepBoost = Array(10).fill(1.0), ekoBoost = Array(10).fill(1.0);
+        for (let k = 0; k < 10; k++) {
+          let bestSyn = 0;
+          for (const e of topEko) {
+            let syn = Math.min(0.14, pairW[k][e] * 0.05);
+            if (sum15[(k + e) % 10] === 0) syn += 0.04;
+            if (diff15[Math.abs(k - e)] === 0) syn += 0.03;
+            if (syn > bestSyn) bestSyn = syn;
+          }
+          if (k === tayK || k === INDEX_MAP[lastDigits[2]] || k === ML_MAP[lastDigits[2]]) bestSyn += 0.04;
+          kepBoost[k] = 1.0 + Math.min(0.22, bestSyn);
+        }
+        for (let e = 0; e < 10; e++) {
+          let bestSyn = 0;
+          for (const k of topKep) {
+            let syn = Math.min(0.14, pairW[k][e] * 0.05);
+            if (sum15[(k + e) % 10] === 0) syn += 0.04;
+            if (diff15[Math.abs(k - e)] === 0) syn += 0.03;
+            if (syn > bestSyn) bestSyn = syn;
+          }
+          if (e === tayE || e === INDEX_MAP[lastDigits[3]] || e === ML_MAP[lastDigits[3]]) bestSyn += 0.04;
+          ekoBoost[e] = 1.0 + Math.min(0.22, bestSyn);
+        }
+        for (let d = 0; d < 10; d++) {
+          combined[2][d] *= kepBoost[d];
+          combined[3][d] *= ekoBoost[d];
+        }
+      }
+      slotRawScores = combined;
+      basePerspNote = (poltarN <= 6)
+        ? `Komando 10-Mesin [${poltarN}D: Vote Top-${poltarN} + Top-${topEngCount}/Posisi] • ${slotLeaderLabels.join(" • ")}`
+        : `Komando 10-Mesin (Top-4/Posisi + Veto) • ${slotLeaderLabels.join(" • ")}`;
+    } else {
+      const resSingle = computePerspectiveSlotScores(
+        nama, info, learnRiw, recentFocus, globalTrans, usedPerspective, W, lr.slotLossStreak || [0, 0, 0, 0]
+      );
+      slotRawScores = resSingle.slotRawScores;
+      mat = resSingle.mat;
+      basePerspNote = resSingle.perspectiveNote;
+      dualFilterStats = resSingle.dualFilterStats;
+    }
+    let perspectiveNote = basePerspNote;
+    if (globalFlowEnabled) {
+      const gFlow = computeGlobalSequenceScores(nama);
+      if (gFlow.sampleCount > 0) {
+        for (let p = 0; p < 4; p++) {
+          const maxV = Math.max(...slotRawScores[p]) || 1;
+          for (let d = 0; d < 10; d++) {
+            slotRawScores[p][d] = (slotRawScores[p][d] / maxV) * 0.82 + gFlow.scores[p][d] * 0.18;
+          }
+        }
+        perspectiveNote += ` • 🌐 Arus Global 18% (${gFlow.sampleCount} putaran)`;
+      }
+    }
+
+    const compTops = {};
+    LEARNING_KEYS.forEach(ck => {
+      compTops[ck] = mat[ck].map(arr =>
+        arr.map((val, digit) => ({ digit, val })).sort((a, b) => b.val - a.val).slice(0, 5).map(x => x.digit)
+      );
+    });
+
+    const slotProbs = [], slotRankings = [];
+    for (let p = 0; p < 4; p++) {
+      const rawScores = [...slotRawScores[p]];
       for (let d = 0; d < 10; d++) {
         if (paitoMarks[`${nama}_${p}_${d}`]) rawScores[d] += paitoMarks[`${nama}_${p}_${d}`] * 0.75;
         const streak = (cd.slots[p] && cd.slots[p][d]) ? cd.slots[p][d] : 0;
-        if (streak > 0) rawScores[d] *= Math.max(0.72, 1 - 0.09 * streak);
+        if (streak > 0) {
+          rawScores[d] *= (poltarN <= 6)
+            ? Math.max(0.86, 1 - 0.045 * streak)
+            : Math.max(0.72, 1 - 0.09 * streak);
+        }
       }
       const total = rawScores.reduce((a, b) => a + b, 0);
       const probs = rawScores.map(s => s / total);
@@ -2223,7 +3101,6 @@
     }
 
     // POLTAR 8D / 6D / 4D PER POSISI (AS, KOP, KEPALA, EKOR)
-    const poltarN = [8, 6, 4].includes(poltarDigitCount) ? poltarDigitCount : 8;
     const poltar8D = slotRankings.map(r => r.slice(0, poltarN).map(x => x.digit));
     const poltar8Weak = slotRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
     const poltar8SlotProb = slotRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
@@ -2346,6 +3223,13 @@
 
     const recentTail3 = riw.slice(0, 3).map(x => x.slice(2, 4));
     const recentBiji12 = new Set(riw.slice(0, 12).map(x => ((parseInt(x[2], 10) + parseInt(x[3], 10) - 1 + 9) % 9) + 1));
+    const sum15Freq = Array(10).fill(0), diff15Freq = Array(10).fill(0);
+    riw.slice(0, 15).forEach(x => {
+      if (!/^\d{4}$/.test(x)) return;
+      const k = parseInt(x[2], 10), e = parseInt(x[3], 10);
+      sum15Freq[(k + e) % 10]++;
+      diff15Freq[Math.abs(k - e)]++;
+    });
     const coldKep3 = new Set(slotRankings[2].slice(-3).map(x => x.digit));
     const coldEko3 = new Set(slotRankings[3].slice(-3).map(x => x.digit));
 
@@ -2362,6 +3246,9 @@
           if (rIdx === 0) sc *= 0.62; else if (rIdx === 1) sc *= 0.78; else if (rIdx === 2) sc *= 0.90;
           if (a === b) sc *= 1.14;
           if (!recentBiji12.has(((a + b - 1 + 9) % 9) + 1)) sc *= 1.12;
+          const s10 = (a + b) % 10, df = Math.abs(a - b);
+          if (sum15Freq[s10] === 0) sc *= 1.09; else if (sum15Freq[s10] >= 3) sc *= 0.93;
+          if (diff15Freq[df] === 0) sc *= 1.07; else if (diff15Freq[df] >= 4) sc *= 0.94;
           const pCd = (cd.pairs2d && cd.pairs2d[lineStr]) ? cd.pairs2d[lineStr] : 0;
           if (pCd > 0) sc *= 0.76;
           else if (pCd < -2) sc *= Math.max(0.75, 1 + pCd * 0.06);
@@ -2409,7 +3296,7 @@
       nama, info, riw, paitoHist, hasData, last4, slotProbs, slotRankings,
       poltar8D, poltar8Weak, poltar8SlotProb, poltar8_2dTop, poltar8_3dTop, poltar8_4dTop,
       cbList, mkList, nagaList, bbfsDigits, bbfs4dLines, pairsDepan, pairsTengah, pairsBelakang,
-      core4, bb24Lines, poltar95, activePoltarLines, poltarLabel, compTops, learningInfo: lr, poltarDigitCount: poltarN, perspective: activePerspective, perspectiveNote
+      core4, bb24Lines, poltar95, activePoltarLines, poltarLabel, compTops, engTopKBySlot, learningInfo: lr, poltarDigitCount: poltarN, perspective: usedPerspective, perspectiveNote, btResult, globalFlow: !!globalFlowEnabled
     };
   }
 
@@ -2490,6 +3377,25 @@
   window.setBbfsLen = function(n) { bbfsLen = n; renderAlienView(); };
   window.toggleNormalCurve = function() { normalCurveOn = !normalCurveOn; renderAlienView(); };
   window.setPoltarMode = function(m) { poltarMode = m; renderAlienView(); };
+  window.toggleGlobalFlow = function() {
+    globalFlowEnabled = !globalFlowEnabled;
+    saveUiState();
+    if (!isEngineLocked() && activeAlienMarket) {
+      const keyMkt = (activeAlienMarket || "").trim().toUpperCase();
+      const ex = db.saved_preds && db.saved_preds[keyMkt];
+      if (!ex || !ex.evaluatedFor) {
+        const comp = computeAlienPrediction(activeAlienMarket);
+        if (comp && comp.hasData) {
+          persistPredictionSnapshot(comp, true, true);
+          saveState();
+        }
+      }
+    }
+    renderAlienView();
+    bhNotify(globalFlowEnabled
+      ? "🌐 Arus Global (Hybrid 18%) AKTIF — menggabungkan urutan result terbaru lintas 183 pasaran."
+      : "🌐 Arus Global NONAKTIF — kembali ke hitungan murni per pasaran.");
+  };
   window.setPoltarDigitCount = function(n) {
     if (isEngineLocked() && Number(n) !== Number(poltarDigitCount)) {
       return bhNotify("🔒 Mesin Prediksi sedang di-Lock. Buka kunci dulu untuk pindah mode 8D / 6D / 4D.");
@@ -2504,16 +3410,31 @@
     STRUKTUR: "📐 Struktur Utuh",
     TIMEWAVE: "🌊 Gelombang Jam",
     ENSEMBLE: "🧠 Dewan Rumus",
-    DUALFILTER: "⚖️ Dual-Filter Sig."
+    DUALFILTER: "⚖️ Dual-Filter Sig.",
+    SIKLUS_HARI: "📅 Siklus Hari",
+    DELTA_SELISIH: "➗ Delta & Jumlah",
+    KORELASI_SLOT: "🔗 Pasangan Terkait",
+    REBOUND_TIDUR: "🔄 Rebound Tidur",
+    KONSENSUS: "⚡ Konsensus 10-Mesin"
   };
   function getPerspectiveLabel(code) {
     return PERSPECTIVE_LABELS[code] || PERSPECTIVE_LABELS.DEFAULT;
   }
 
+  window.toggleAutoSelectEngine = function() {
+    if (isEngineLocked()) {
+      return bhNotify("🔒 Mesin Prediksi sedang di-Lock. Buka kunci dulu untuk mengubah mode Auto-Pilih.");
+    }
+    autoSelectBestEngine = !autoSelectBestEngine;
+    saveUiState();
+    renderAlienView();
+  };
+
   window.setPredictionPerspective = function(mode) {
     if (isEngineLocked() && mode !== activePerspective) {
       return bhNotify("🔒 Mesin Prediksi sedang di-Lock. Klik Buka Kunci dulu untuk mengganti mesin.");
     }
+    autoSelectBestEngine = false;
     activePerspective = mode || "DEFAULT";
     saveUiState();
     renderAlienView();
@@ -2524,7 +3445,7 @@
     const pLabel = typeof getPerspectiveLabel === "function" ? getPerspectiveLabel(activePerspective) : activePerspective;
     if (cur.locked) {
       bhConfirm(
-        `Buka kunci mesin ${pLabel} (${poltarDigitCount}D)?\n\nSetelah dibuka, kamu bisa bebas mengganti mesin prediksi dan mode 8D / 6D / 4D.`,
+        `Buka kunci mode ${poltarDigitCount}D (${pLabel})?\n\nSetelah dibuka, kamu bisa bebas mengganti mode 8D / 6D / 4D.`,
         () => {
           const next = { locked: false, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: 0 };
           db.engine_lock = next;
@@ -2532,14 +3453,14 @@
           saveState(false);
           renderAlienView();
         },
-        "🔓 Konfirmasi Unlock Mesin"
+        "🔓 Konfirmasi Unlock Mode"
       );
     } else {
       const allMkts = Object.entries(db.markets || {});
       const totalMkts = allMkts.length;
       const snapCount = allMkts.filter(([, mInfo]) => mInfo && Array.isArray(mInfo.riwayat) && mInfo.riwayat.length > 0).length;
       bhConfirm(
-        `Kunci mesin ${pLabel} (${poltarDigitCount}D) untuk semua ${totalMkts} pasaran (${snapCount} snapshot aktif${totalMkts > snapCount ? `, ${totalMkts - snapCount} menunggu riwayat` : ""})?\n\nSelama di-Lock, pilihan mesin & mode 8D/6D/4D tidak bisa dipindah, dan reset 3 jam tetap menjaga angka Lock sampai dievaluasi.`,
+        `Kunci mode ${poltarDigitCount}D untuk semua ${totalMkts} pasaran (${snapCount} snapshot aktif${totalMkts > snapCount ? `, ${totalMkts - snapCount} menunggu riwayat` : ""})?\n\nSelama di-Lock, mode 8D/6D/4D tidak bisa dipindah, dan kalibrasi 3 jam tetap menjaga angka Lock sampai dievaluasi.`,
         () => {
           const next = { locked: true, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: Date.now() };
           db.engine_lock = next;
@@ -2556,7 +3477,7 @@
           saveUiState();
           renderAlienView();
         },
-        "🔒 Konfirmasi Lock Mesin"
+        "🔒 Konfirmasi Lock Mode"
       );
     }
   };
@@ -2564,6 +3485,42 @@
   window.togglePaitoMark = function(slot, digit) {
     const key = `${activeAlienMarket}_${slot}_${digit}`;
     paitoMarks[key] = paitoMarks[key] ? 0 : 1;
+    renderAlienView();
+  };
+
+  window.focusMarketSelector = function() {
+    const inp = document.getElementById("alien-market-input");
+    if (inp) {
+      inp.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => { inp.focus(); inp.select(); }, 220);
+    }
+  };
+  function syncDockBetButton(nama) {
+    const btn = document.getElementById("dock-bet-btn");
+    if (!btn) return;
+    const active = isMarketBetMarked(nama);
+    btn.textContent = active ? "🎯 BET" : "🎯 Bet";
+    btn.style.background = active ? "rgba(245,158,11,0.22)" : "#131c2e";
+    btn.style.borderColor = active ? "#fbbf24" : "rgba(148,163,184,0.16)";
+    btn.style.color = active ? "#fde047" : "#e2e8f0";
+  }
+  function isMarketBetMarked(nama) {
+    const key = (nama || "").trim().toUpperCase();
+    return Boolean(db.bet_marks && db.bet_marks[key]);
+  }
+  window.toggleMarketBetMark = function(nama) {
+    const key = (nama || "").trim().toUpperCase();
+    if (!key) return;
+    if (!db.bet_marks || typeof db.bet_marks !== "object") db.bet_marks = {};
+    if (db.bet_marks[key]) {
+      delete db.bet_marks[key];
+    } else {
+      db.bet_marks[key] = true;
+      if (db.markets && db.markets[key] && db.markets[key].riwayat && db.markets[key].riwayat.length > 0) {
+        persistPredictionSnapshot(computeAlienPrediction(key), true, false);
+      }
+    }
+    saveState(true);
     renderAlienView();
   };
 
@@ -2583,6 +3540,7 @@
       locked: true,
       perspective: p.perspective || activePerspective,
       poltarDigitCount: p.poltarDigitCount || poltarDigitCount,
+      globalFlow: (p.globalFlow !== undefined) ? !!p.globalFlow : !!globalFlowEnabled,
       poltar8D: p.poltar8D.map(arr => [...arr]),
       poltar8Weak: p.poltar8Weak.map(arr => [...arr]),
       poltar8SlotProb: [...p.poltar8SlotProb],
@@ -2598,7 +3556,8 @@
       poltar95Lines: p.poltar95.map(x => x.line),
       poltarLines: p.activePoltarLines.map(x => x.line),
       slotTopDigits: p.slotRankings.map(r => r.slice(0, 8).map(x => x.digit)),
-      compTops: p.compTops || null
+      compTops: p.compTops || null,
+      engTopKBySlot: p.engTopKBySlot || null
     };
     saveState(isManualClick);
   }
@@ -2769,10 +3728,14 @@
       ? `<div style="font-size:10px; color:#34d399; margin-top:3px;">🔒 Prediksi Putaran Berikutnya Terkunci (${savedSnap.savedAt || "Aktif"}) • Acuan: <b>${savedSnap.basedOnLast || p.last4}</b> • Menunggu result baru</div>`
       : `<div style="font-size:10px; color:#94a3b8; margin-top:3px;">ℹ️ Siap dikunci untuk putaran / hari berikutnya</div>`;
 
+    syncDockBetButton(p.nama);
     document.getElementById("alien-market-banner").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;">
         <div>
-          <div style="font-size:17px; font-weight:900; color:#f8fafc;">${formatMarketLabel(p.nama)} ${statusBadge}</div>
+          <div style="font-size:17px; font-weight:900; color:#f8fafc; display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
+            <span>${formatMarketLabel(p.nama)}</span> ${statusBadge}
+            <button onclick="toggleMarketBetMark('${p.nama}')" title="Tandai pasaran ini sedang kamu bet" style="padding:2px 8px; border-radius:999px; font-size:10px; font-weight:900; cursor:pointer; ${isMarketBetMarked(p.nama) ? "background:rgba(245,158,11,0.24); border:1px solid #fbbf24; color:#fde047; box-shadow:0 0 10px rgba(251,191,36,0.25);" : "background:rgba(30,41,59,0.85); border:1px solid rgba(148,163,184,0.28); color:#94a3b8;"}">${isMarketBetMarked(p.nama) ? "🎯 BET" : "🎯 Bet"}</button>
+          </div>
           <div style="font-size:11px; color:#94a3b8; margin-top:3px;">
             Jadwal: <b style="color:#e2e8f0;">${p.info.jadwal}</b> • Tutup: <b style="color:#fbbf24;">${formatTutupSec(p.info.jam_tutup)}</b> • Result: <b style="color:#38bdf8;">${p.info.jam_result} WIB</b> • <span onclick="toggleMarketHistoryModal()" style="cursor:pointer; text-decoration:underline dotted; color:#34d399; font-weight:800;">Paito: ${p.riw.length}x ▾</span>
           </div>
@@ -2806,27 +3769,11 @@
 
     const pBar = document.getElementById("bh-perspective-bar");
     if (pBar) {
-      const pOpts = [
-        ["DEFAULT", "⚙️ Standar 5-Sinyal"],
-        ["ELIMINASI", "🛡️ Eliminasi Terbalik"],
-        ["STRUKTUR", "📐 Struktur Utuh"],
-        ["TIMEWAVE", "🌊 Gelombang Jam"],
-        ["ENSEMBLE", "🧠 Dewan Rumus"],
-        ["DUALFILTER", "⚖️ Dual-Filter Sig."]
-      ];
-      const engLocked = isEngineLocked();
       pBar.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:3px;">
-          <span style="font-size:11px; font-weight:900; color:#7dd3fc; line-height:1.25;">🧭 MESIN PREDIKSI PRO</span>
-          <button onclick="toggleEngineLock()" style="flex-shrink:0; padding:3px 8px; border-radius:7px; border:1px solid ${engLocked ? "#10b981" : "#f59e0b"}; background:${engLocked ? "#064e3b" : "#451a03"}; color:${engLocked ? "#6ee7b7" : "#fde68a"}; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">${engLocked ? "🔒 Mesin Terkunci" : "🔓 Lock Mesin"}</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px; flex-wrap:wrap;">
+          <span style="font-size:11px; font-weight:900; color:#7dd3fc; line-height:1.25;">🧭 MESIN PREDIKSI PRO • <span style="color:#fbbf24;">⚡ Konsensus 10-Mesin</span></span>
         </div>
-        <div style="font-size:10px; color:#94a3b8; margin-bottom:6px;">${p.perspectiveNote || ""}</div>
-        <div style="display:flex; gap:5px; flex-wrap:wrap;">
-          ${pOpts.map(([code, lbl]) => {
-            const act = activePerspective === code;
-            return `<button onclick="setPredictionPerspective('${code}')" style="padding:5px 9px; border-radius:8px; border:1px solid ${act ? "#38bdf8" : "#334155"}; background:${act ? "#0284c7" : "#0f172a"}; color:${act ? "#fff" : "#cbd5e1"}; font-size:10px; font-weight:800; cursor:pointer;">${lbl}</button>`;
-          }).join("")}
-        </div>
+        <div style="font-size:10px; color:#94a3b8; line-height:1.4;">${p.perspectiveNote || ""}</div>
       `;
     }
 
@@ -2882,18 +3829,20 @@
 
     document.getElementById("card-poltar-8d").innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        <div>
-          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-            <span style="font-size:14px; font-weight:900; color:#fbbf24;">🎯 POLTAR ${pN} DIGIT (AS • KOP • KEP • EKOR)</span>
-            <div style="display:inline-flex; gap:4px;">
+        <div style="width:100%;">
+          <div style="font-size:14px; font-weight:900; color:#fbbf24; margin-bottom:5px;">🎯 POLTAR ${pN} DIGIT (AS • KOP • KEP • EKOR)</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; margin-bottom:5px;">
+            <div style="display:inline-flex; align-items:center; gap:4px;">
               ${[8, 6, 4].map(n => {
                 const isAct = pN === n;
                 const lockedOther = isEngineLocked() && !isAct;
-                return `<button onclick="setPoltarDigitCount(${n})" style="padding:3px 8px; border-radius:6px; border:1px solid ${lockedOther ? "#475569" : "#fbbf24"}; background:${isAct ? "#fbbf24" : "#0f172a"}; color:${isAct ? "#0f172a" : (lockedOther ? "#64748b" : "#fde047")}; font-size:10px; font-weight:900; cursor:${lockedOther ? "not-allowed" : "pointer"}; opacity:${lockedOther ? "0.45" : "1"};">${n}D${(isEngineLocked() && isAct) ? " 🔒" : ""}</button>`;
+                return `<button onclick="setPoltarDigitCount(${n})" style="padding:3px 9px; border-radius:6px; border:1px solid ${lockedOther ? "#475569" : "#fbbf24"}; background:${isAct ? "#fbbf24" : "#0f172a"}; color:${isAct ? "#0f172a" : (lockedOther ? "#64748b" : "#fde047")}; font-size:10px; font-weight:900; cursor:${lockedOther ? "not-allowed" : "pointer"}; opacity:${lockedOther ? "0.45" : "1"};">${n}D${(isEngineLocked() && isAct) ? " 🔒" : ""}</button>`;
               }).join("")}
+              <button onclick="toggleGlobalFlow()" title="Campur 18% tren urutan result terbaru lintas 183 pasaran (82% tetap per pasaran)" style="padding:3px 8px; border-radius:6px; border:1px solid ${globalFlowEnabled ? "#38bdf8" : "rgba(148,163,184,0.35)"}; background:${globalFlowEnabled ? "rgba(14,116,144,0.65)" : "#0f172a"}; color:${globalFlowEnabled ? "#e0f2fe" : "#94a3b8"}; font-size:10px; font-weight:800; cursor:pointer; margin-left:3px;">🌐 Global: ${globalFlowEnabled ? "ON" : "OFF"}</button>
             </div>
+            <button onclick="toggleEngineLock()" style="flex-shrink:0; padding:3px 9px; border-radius:7px; border:1px solid ${isEngineLocked() ? "#10b981" : "rgba(245,158,11,0.55)"}; background:${isEngineLocked() ? "rgba(6,78,59,0.85)" : "rgba(69,26,3,0.75)"}; color:${isEngineLocked() ? "#6ee7b7" : "#fde68a"}; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">${isEngineLocked() ? `🔒 ${pN}D Terkunci` : `🔓 Lock ${pN}D`}</button>
           </div>
-          <div style="font-size:11px; color:#cbd5e1; margin-top:3px;">Format Poltar (${pN}D): <b id="bh-poltar8-fmt-text" style="font-family:monospace; color:#38bdf8; font-size:13px;">${poltarFormatStar}</b></div>
+          <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">Format Poltar (${pN}D): <b id="bh-poltar8-fmt-text" style="font-family:monospace; color:#38bdf8; font-size:13px;">${poltarFormatStar}</b></div>
         </div>
         <div style="display:flex; gap:4px; flex-wrap:wrap;">
           <button id="btn-copy-p8-fmt" onclick="copyPredPayload('btn-copy-p8-fmt', 'poltarStar')" style="padding:5px 9px; border-radius:7px; border:none; background:#fbbf24; color:#0f172a; font-size:10px; font-weight:900; cursor:pointer;">📋 Salin AS*KOP*KEP*EKOR</button>
@@ -4050,6 +4999,39 @@
     runOneLiveCycle();
   };
 
+
+  const THEME_KEY = "bh_alien_theme_v11_sep";
+  const THEME_LABELS = {
+    swiss_titanium: "Swiss Titanium",
+    royal_emerald: "Royal Emerald",
+    alabaster_light: "Alabaster Siang",
+    obsidian_fintech: "Obsidian Fintech"
+  };
+
+  window.setAppTheme = function(themeId) {
+    const valid = THEME_LABELS[themeId] ? themeId : "swiss_titanium";
+    const app = document.getElementById("bh-alien-app");
+    if (app) app.setAttribute("data-theme", valid);
+    document.body.classList.remove("theme-swiss_titanium", "theme-royal_emerald", "theme-alabaster_light", "theme-obsidian_fintech");
+    document.body.classList.add("theme-" + valid);
+    Object.keys(THEME_LABELS).forEach(k => {
+      const b = document.getElementById("btn-theme-" + k);
+      if (b) b.classList.toggle("bh-theme-active", k === valid);
+    });
+    const lbl = document.getElementById("bh-theme-active-label");
+    if (lbl) lbl.textContent = THEME_LABELS[valid];
+    try { localStorage.setItem(THEME_KEY, valid); } catch (e) {}
+  };
+
+  function initAppTheme() {
+    let saved = "swiss_titanium";
+    try {
+      const t = localStorage.getItem(THEME_KEY);
+      if (t && THEME_LABELS[t]) saved = t;
+    } catch (e) {}
+    window.setAppTheme(saved);
+  }
+
   window.toggleTopControlsDrawer = function(forceCollapsed) {
     const drawer = document.getElementById("bh-top-controls-drawer");
     const btn = document.getElementById("btn-toggle-top-controls");
@@ -4265,17 +5247,73 @@
 
   window.switchTab = function(tabName) {
     currentActiveTab = tabName || "ALIEN";
-    ["ALIEN", "JADWAL", "REKAP", "LOG"].forEach(t => {
-      const view = document.getElementById("view-" + t.toLowerCase()), btn = document.getElementById("tab-" + t.toLowerCase() + "-btn");
-      if (t === tabName) { view.style.display = "block"; btn.style.background = "#0284c7"; btn.style.color = "#fff"; btn.style.border = "none"; }
-      else { view.style.display = "none"; btn.style.background = "#1e293b"; btn.style.color = "#cbd5e1"; btn.style.border = "1px solid #334155"; }
+    ["DASBOR", "ALIEN", "JADWAL", "REKAP", "LOG"].forEach(t => {
+      const view = document.getElementById("view-" + t.toLowerCase());
+      const btn = document.getElementById("tab-" + t.toLowerCase() + "-btn");
+      if (view) view.style.display = (t === currentActiveTab) ? "block" : "none";
+      if (btn) {
+        if (t === currentActiveTab) { btn.style.background = "linear-gradient(135deg, #059669, #0284c7)"; btn.style.color = "#fff"; btn.style.border = "none"; }
+        else { btn.style.background = "rgba(30,41,59,0.72)"; btn.style.color = "#cbd5e1"; btn.style.border = "1px solid rgba(148,163,184,0.16)"; }
+      }
     });
-    if (tabName === "ALIEN") renderAlienView();
-    if (tabName === "JADWAL") renderJadwalList();
-    if (tabName === "REKAP") renderRekapTable();
-    if (tabName === "LOG") renderLogTab();
+    const bDas = document.getElementById("bnav-dasbor");
+    const bAli = document.getElementById("bnav-alien");
+    const bLog = document.getElementById("bnav-log");
+    if (bDas) bDas.classList.toggle("bh-bnav-active", currentActiveTab === "DASBOR" || currentActiveTab === "JADWAL" || currentActiveTab === "REKAP");
+    if (bAli) bAli.classList.toggle("bh-bnav-active", currentActiveTab === "ALIEN");
+    if (bLog) bLog.classList.toggle("bh-bnav-active", currentActiveTab === "LOG");
+
+    if (currentActiveTab === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
+    if (currentActiveTab === "ALIEN") renderAlienView();
+    if (currentActiveTab === "JADWAL") renderJadwalList();
+    if (currentActiveTab === "REKAP") renderRekapTable();
+    if (currentActiveTab === "LOG") renderLogTab();
     saveUiState();
   };
+
+  function updateDasborView() {
+    try {
+      const { w } = getTglHariPkl();
+      const openList = [];
+      for (const nama of getActiveSourceMarketKeys()) {
+        const info = db.markets[nama];
+        if (!info) continue;
+        const cd = computeMarketCountdown(nama, info, w);
+        if (cd && cd.isOpen) openList.push(cd);
+      }
+      openList.sort((a, b) => a.diffCloseSec - b.diffCloseSec);
+      const jc = document.getElementById("dasbor-jadwal-count");
+      const nc = document.getElementById("dasbor-next-close");
+      const rc = document.getElementById("dasbor-rekap-count");
+      const pb = document.getElementById("dasbor-perf-badge");
+      const ps = document.getElementById("dasbor-perf-sub");
+      if (jc) jc.textContent = `${getActiveSourceMarketKeys().length} Pasaran`;
+      if (nc) nc.textContent = openList.length ? `${formatMarketLabel(openList[0].nama)} (${formatSecHMS(openList[0].diffCloseSec)})` : "Semua tutup / menunggu";
+      if (rc) rc.textContent = `${(db.rekap_harian || []).length} Data`;
+      const totEv = (db.eval_logs || []).length;
+      const hit2d = (db.eval_logs || []).filter(x => Boolean(x.poltar8_2dHit)).length;
+      const pct2d = totEv > 0 ? ((hit2d / totEv) * 100).toFixed(1) : "0.0";
+      if (pb) pb.textContent = `${pct2d}% 2D`;
+      if (ps) ps.textContent = totEv > 0 ? `${hit2d}/${totEv} evaluasi 2D HIT` : "Belum ada evaluasi";
+
+      const clEl = document.getElementById("dasbor-closing-list");
+      if (clEl) {
+        const top5 = openList.slice(0, 5);
+        clEl.innerHTML = top5.length ? top5.map(x => `
+          <div onclick="selectAlienMarket('${x.nama}'); switchTab('ALIEN');" style="display:flex; justify-content:space-between; align-items:center; padding:9px 11px; border-radius:11px; background:rgba(15,23,42,0.78); border:1px solid rgba(148,163,184,0.14); cursor:pointer;">
+            <div>
+              <div style="font-size:12px; font-weight:900; color:#f8fafc;">${formatMarketLabel(x.nama)}</div>
+              <div style="font-size:10px; color:#94a3b8; font-family:monospace;">Result: ${x.info.jam_result || "-"} • Last: <b style="color:#fbbf24;">${x.info.last_result || "----"}</b></div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:11px; font-weight:900; color:#34d399; font-family:monospace;">⏱ ${formatSecHMS(x.diffCloseSec)}</div>
+              <div style="font-size:9.5px; color:#7dd3fc; font-weight:700;">Buka Prediksi →</div>
+            </div>
+          </div>
+        `).join("") : `<div style="text-align:center; padding:12px; color:#94a3b8; font-size:11px;">Tidak ada pasaran yang sedang buka saat ini.</div>`;
+      }
+    } catch (e) {}
+  }
 
   function updateCounters() {
     const bRekap = document.getElementById("badge-rekap"), bAlarm = document.getElementById("badge-alarm");
@@ -4432,48 +5470,64 @@
     const cbHits = db.eval_logs.filter(x => x.cbHit).length;
     const mkHits = db.eval_logs.filter(x => x.mkHit).length;
     const nagaHits = db.eval_logs.filter(x => x.nagaHit).length;
+    const bbfsHits = db.eval_logs.filter(x => Boolean(x.bbfs4dHit)).length;
     const pct = v => total > 0 ? ((v / total) * 100).toFixed(1) : "0.0";
 
     document.getElementById("eval-stats-panel").innerHTML = `
-      <div style="font-size:12px; font-weight:900; color:#fbbf24; margin-bottom:6px;">📈 PERFORMA POLTAR 8 DIGIT & ALIEN (${total} Evaluasi)</div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(105px, 1fr)); gap:6px; text-align:center; font-size:11px;">
-        <div style="background:#0f172a; padding:7px; border-radius:8px; border:1px solid #fbbf24;"><div style="color:#94a3b8;">Poltar8D 4D</div><b style="color:#fbbf24;">${p8_4dHits}/${total} (${pct(p8_4dHits)}%)</b></div>
-        <div style="background:#0f172a; padding:7px; border-radius:8px; border:1px solid #38bdf8;"><div style="color:#94a3b8;">Poltar8D 3D</div><b style="color:#38bdf8;">${p8_3dHits}/${total} (${pct(p8_3dHits)}%)</b></div>
-        <div style="background:#0f172a; padding:7px; border-radius:8px; border:1px solid #34d399;"><div style="color:#94a3b8;">Poltar8D 2D</div><b style="color:#34d399;">${p8_2dHits}/${total} (${pct(p8_2dHits)}%)</b></div>
-        <div style="background:#0f172a; padding:7px; border-radius:8px;"><div style="color:#94a3b8;">CB 1D</div><b style="color:#34d399;">${cbHits}/${total} (${pct(cbHits)}%)</b></div>
-        <div style="background:#0f172a; padding:7px; border-radius:8px;"><div style="color:#94a3b8;">MK 2D</div><b style="color:#38bdf8;">${mkHits}/${total} (${pct(mkHits)}%)</b></div>
-        <div style="background:#0f172a; padding:7px; border-radius:8px;"><div style="color:#94a3b8;">Naga 3D</div><b style="color:#d8b4fe;">${nagaHits}/${total} (${pct(nagaHits)}%)</b></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:11px; font-weight:900; color:#fbbf24;">📈 PERFORMA POLTAR & ALIEN</span>
+        <span style="font-size:10px; color:#94a3b8; font-weight:700;">${total} Evaluasi</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:5px; text-align:center; font-size:10px; margin-bottom:5px;">
+        <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#94a3b8;">Poltar 4D</div><b style="color:#fbbf24;">${p8_4dHits}/${total} (${pct(p8_4dHits)}%)</b></div>
+        <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(56,189,248,0.45);"><div style="color:#94a3b8;">Poltar 3D</div><b style="color:#38bdf8;">${p8_3dHits}/${total} (${pct(p8_3dHits)}%)</b></div>
+        <div style="background:rgba(15,23,42,0.85); padding:5px 4px; border-radius:8px; border:1px solid rgba(52,211,153,0.45);"><div style="color:#94a3b8;">Poltar 2D</div><b style="color:#34d399;">${p8_2dHits}/${total} (${pct(p8_2dHits)}%)</b></div>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; text-align:center; font-size:9.5px;">
+        <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">CB 1D</div><b style="color:#34d399;">${pct(cbHits)}%</b></div>
+        <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">MK 2D</div><b style="color:#38bdf8;">${pct(mkHits)}%</b></div>
+        <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">Naga 3D</div><b style="color:#d8b4fe;">${pct(nagaHits)}%</b></div>
+        <div style="background:rgba(245,158,11,0.12); padding:4px 2px; border-radius:7px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#fde047;">BBFS</div><b style="color:#fbbf24;">${pct(bbfsHits)}%</b></div>
       </div>
     `;
 
-    const badge = (label, ok, detail) => `<span style="display:inline-block; padding:2px 6px; border-radius:5px; font-size:10px; font-weight:800; background:${ok ? "#065f46" : "#334155"}; color:${ok ? "#34d399" : "#94a3b8"};">${ok ? "✓" : "✕"} ${label}: ${detail}</span>`;
+    const badge = (label, ok, detail) => `<span style="display:inline-block; padding:2px 6px; border-radius:5px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.9)" : "rgba(51,65,85,0.75)"}; color:${ok ? "#34d399" : "#94a3b8"};">${ok ? "✓" : "✕"} ${label}: ${detail}</span>`;
+    const slotCell = (label, ok, digit) => `<div style="text-align:center; padding:3px 4px; border-radius:6px; font-size:9.5px; font-weight:800; background:${ok ? "rgba(6,95,70,0.85)" : "rgba(51,65,85,0.65)"}; color:${ok ? "#34d399" : "#94a3b8"}; border:1px solid ${ok ? "rgba(52,211,153,0.35)" : "rgba(148,163,184,0.12)"};">${ok ? "✓" : "✕"} ${label} <b>${digit}</b></div>`;
 
     document.getElementById("eval-log-list").innerHTML = total ? db.eval_logs.map(ev => {
       const topBadge = ev.poltar8_4dHit ? "👑 4D HIT" : (ev.poltar8_3dHit ? "🔥 3D HIT" : (ev.poltar8_2dHit ? "🪙 2D HIT" : "🎻 MISS"));
+      const pd = ev.poltarDigitCount || 8;
       return `
-      <div style="background:#1e293b; border-left:4px solid ${ev.poltar8_2dHit ? "#10b981" : "#f43f5e"}; padding:9px 11px; border-radius:9px; font-size:11px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:5px;">
-          <b style="color:#f8fafc; font-size:12px;">${formatMarketLabel(ev.pasaran)} • ${ev.basedOnLast ? `<span style="color:#94a3b8; font-weight:700;">Acuan ${ev.basedOnLast} → </span>` : ""}Result: <span style="color:#fbbf24; font-family:monospace; font-size:14px;">${ev.hasil}</span> (${topBadge}) <span style="display:inline-block; padding:1px 6px; border-radius:5px; background:#0f172a; border:1px solid #38bdf8; color:#7dd3fc; font-size:10px; font-weight:800; vertical-align:middle;">${ev.perspectiveLabel || getPerspectiveLabel(ev.perspective || "DEFAULT")}</span></b>
-          <span style="color:#94a3b8; font-size:10px;">${ev.tanggal} ${ev.pukul} WIB</span>
+      <div style="background:linear-gradient(155deg, rgba(24,34,54,0.92), rgba(15,23,42,0.96)); border:1px solid ${ev.userBet ? "rgba(251,191,36,0.55)" : "rgba(148,163,184,0.14)"}; border-left:3.5px solid ${ev.poltar8_2dHit ? "#10b981" : (ev.userBet ? "#fbbf24" : "#f43f5e")}; padding:8px 10px; border-radius:11px; font-size:10.5px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:5px;">
+            <b style="color:#f8fafc; font-size:11.5px;">${formatMarketLabel(ev.pasaran)}</b>
+            ${ev.userBet ? `<span style="padding:1px 6px; border-radius:999px; background:rgba(245,158,11,0.22); border:1px solid rgba(251,191,36,0.65); color:#fde047; font-size:9.5px; font-weight:900;">🎯 BET</span>` : ""}
+            ${ev.basedOnLast ? `<span style="color:#94a3b8; font-size:10px;">Acuan ${ev.basedOnLast} →</span>` : ""}
+            <span style="color:#fbbf24; font-family:monospace; font-weight:900; font-size:13px;">${ev.hasil}</span>
+            <span style="font-size:10px; font-weight:800; color:${ev.poltar8_2dHit ? "#34d399" : "#fda4af"};">${topBadge}</span>
+          </div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:5px;">
+            ${ev.globalFlow ? `<span style="padding:1px 6px; border-radius:5px; background:rgba(14,116,144,0.45); border:1px solid rgba(56,189,248,0.65); color:#bae6fd; font-size:9.5px; font-weight:900;">🌐 GLOBAL ON</span>` : ""}
+            <span style="padding:1px 6px; border-radius:5px; background:rgba(15,23,42,0.85); border:1px solid rgba(56,189,248,0.4); color:#7dd3fc; font-size:9.5px; font-weight:800;">${ev.perspectiveLabel || getPerspectiveLabel(ev.perspective || "DEFAULT")}</span>
+            <span style="color:#94a3b8; font-size:9.5px;">${ev.tanggal} ${ev.pukul}</span>
+          </div>
         </div>
-        ${ev.poltar8Str ? `<div style="font-size:10px; color:#cbd5e1; margin-bottom:4px; font-family:monospace;">Poltar ${ev.poltarDigitCount || 8}D: <b>${ev.poltar8Str}</b></div>` : ""}
-        <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
-          ${badge(`AS ${ev.poltarDigitCount || 8}D`, ev.hitAs8, ev.hasil[0])}
-          ${badge(`KOP ${ev.poltarDigitCount || 8}D`, ev.hitKop8, ev.hasil[1])}
-          ${badge(`KEP ${ev.poltarDigitCount || 8}D`, ev.hitKep8, ev.hasil[2])}
-          ${badge(`EKOR ${ev.poltarDigitCount || 8}D`, ev.hitEko8, ev.hasil[3])}
-          ${badge("4D Poltar", ev.poltar8_4dHit, ev.hasil)}
-          ${badge("3D Poltar", ev.poltar8_3dHit, ev.hasil.slice(1,4))}
-          ${badge("2D Poltar", ev.poltar8_2dHit, ev.tail2d)}
+        ${ev.poltar8Str ? `<div style="font-size:9.5px; color:#cbd5e1; margin-bottom:4px; font-family:monospace; white-space:nowrap; overflow-x:auto;">Poltar ${pd}D: <b>${ev.poltar8Str}</b></div>` : ""}
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; margin-bottom:5px;">
+          ${slotCell(`AS`, ev.hitAs8, ev.hasil[0])}
+          ${slotCell(`KOP`, ev.hitKop8, ev.hasil[1])}
+          ${slotCell(`KEP`, ev.hitKep8, ev.hasil[2])}
+          ${slotCell(`EKOR`, ev.hitEko8, ev.hasil[3])}
         </div>
-        <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:5px; flex-wrap:wrap;">
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; flex-wrap:wrap;">
+          <div style="display:flex; gap:4px; flex-wrap:wrap;">
             ${badge("CB 1D", ev.cbHit, `${ev.cbMain}/${ev.cbBackup}`)}
             ${badge("MK 2D", ev.mkHit, ev.mkTopStr || "-")}
             ${badge("Naga 3D", ev.nagaHit, ev.nagaTopStr || "-")}
-            ${badge(`BBFS (${ev.bbfsDigits || "-"})`, ev.bbfs4dHit, `${ev.bbfsMatchedCount}/4 digit`)}
+            ${badge(`BBFS (${ev.bbfsDigits || "-"})`, ev.bbfs4dHit, `${ev.bbfsMatchedCount}/4`)}
           </div>
-          ${ev.calibrationBadge ? `<span style="margin-left:auto; display:inline-block; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:800; background:rgba(14,116,144,0.35); border:1px solid #38bdf8; color:#7dd3fc; white-space:nowrap;">🔄 Kalibrasi 3J • ${ev.calibrationBadge}</span>` : ""}
+          ${ev.calibrationBadge ? `<span style="margin-left:auto; display:inline-block; padding:1px 7px; border-radius:999px; font-size:9.5px; font-weight:800; background:rgba(14,116,144,0.35); border:1px solid rgba(56,189,248,0.5); color:#7dd3fc; white-space:nowrap;">🔄 Kalibrasi 3J • ${ev.calibrationBadge}</span>` : ""}
         </div>
       </div>`;
     }).join("") : `<div style="text-align:center; padding:14px; color:#94a3b8;">Belum ada catatan evaluasi.</div>`;
@@ -4584,6 +5638,7 @@
     }
 
     updateQuickClosingBar(w);
+    if (currentActiveTab === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
     if (w.getSeconds() === 0 || w.getSeconds() === 30) checkScheduleAlarms();
   }
 
@@ -4622,6 +5677,7 @@
 
   const savedUiState = loadUiState();
   if (savedUiState) {
+    if (typeof savedUiState.autoSelectBestEngine === "boolean") autoSelectBestEngine = savedUiState.autoSelectBestEngine;
     if (savedUiState.activeMarket && db.markets[savedUiState.activeMarket]) {
       activeAlienMarket = savedUiState.activeMarket;
     }
@@ -4634,6 +5690,8 @@
     applyEngineLockOnBoot();
     const jfEl = document.getElementById("jadwal-filter");
     if (jfEl && savedUiState.jadwalFilter) jfEl.value = savedUiState.jadwalFilter;
+    initAppTheme();
+    if (savedUiState && typeof savedUiState.globalFlowEnabled === "boolean") globalFlowEnabled = savedUiState.globalFlowEnabled;
     if (typeof savedUiState.topControlsCollapsed === "boolean") {
       toggleTopControlsDrawer(savedUiState.topControlsCollapsed);
     }
@@ -4684,21 +5742,40 @@
       if (!forceNow && (nowMs - lastResetMs) < ENGINE_RESET_INTERVAL_MS) return false;
       localStorage.setItem(ENGINE_RESET_KEY, String(nowMs));
 
+      for (const ck of Object.keys(__engineBacktestCache)) delete __engineBacktestCache[ck];
+      if (!isEngineLocked()) activePerspective = "KONSENSUS";
       const { w, pkl } = getTglHariPkl();
       const pklShort = String(pkl || "").slice(0, 5) || `${String(w.getHours()).padStart(2, "0")}:${String(w.getMinutes()).padStart(2, "0")}`;
       db.last_calibration = { ts: nowMs, pkl: pklShort, marked: false };
       for (const [mName, mInfo] of Object.entries(db.markets || {})) {
         const key = mName.trim().toUpperCase();
         if (db.learning && db.learning[key]) {
-          db.learning[key] = {
-            weights: { ...LEARNING_PRESETS.SEIMBANG },
-            lossStreak: 0,
-            hitStreak: 0,
-            mode: "SEIMBANG",
-            tunedForLast4: "",
-            upgrades: 0,
-            lastReason: "Kalibrasi ulang 3-jam (fokus result 2-3 hari terakhir)"
-          };
+          const curLr = db.learning[key];
+          if ((curLr.hitStreak || 0) >= 1 && (curLr.lossStreak || 0) === 0) {
+            curLr.lastReason = "Kalibrasi 3J: bobot HIT & trust mesin dipertahankan";
+          } else {
+            const decayedTrust = {};
+            if (curLr.engineTrust && typeof curLr.engineTrust === "object") {
+              for (const [ec, arr] of Object.entries(curLr.engineTrust)) {
+                if (Array.isArray(arr) && arr.length === 4) {
+                  decayedTrust[ec] = arr.map(v => clampEngineTrust(1.0 + ((Number(v) || 1.0) - 1.0) * 0.5));
+                }
+              }
+            }
+            db.learning[key] = {
+              weights: { ...LEARNING_PRESETS.SEIMBANG },
+              lossStreak: 0,
+              hitStreak: 0,
+              mode: "SEIMBANG",
+              tunedForLast4: "",
+              upgrades: 0,
+              slotLossStreak: [0, 0, 0, 0],
+              slotHitStreak: [0, 0, 0, 0],
+              sectorStats: curLr.sectorStats || { poltar2d: { h: 0, t: 0 }, bbfs: { h: 0, t: 0 }, cb: { h: 0, t: 0 }, mk: { h: 0, t: 0 } },
+              engineTrust: decayedTrust,
+              lastReason: "Kalibrasi ulang 3-jam (fokus tren 3H + 20P)"
+            };
+          }
         }
         const cd = computeMarketCountdown(key, mInfo, w);
         const isWaitingClosedResult = Boolean(cd && !cd.libur && !cd.isOpen && !cd.alreadyResulted);
