@@ -493,6 +493,20 @@
     color: #34d399 !important;
   }
 
+
+  #bh-market-history-panel {
+    transform: scale(0.86);
+    opacity: 0;
+    transform-origin: top center;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.20s ease;
+    pointer-events: none;
+  }
+  #bh-market-history-panel.bh-mh-open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
 </style>
 <div id="bh-inline-dialog" style="display:none; position:fixed; inset:0; z-index:1000000; background:rgba(2,6,23,0.78); backdrop-filter:blur(4px); align-items:center; justify-content:center; padding:16px;">
   <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:14px; max-width:380px; width:100%; padding:14px; box-shadow:0 20px 50px rgba(0,0,0,0.8); color:#f8fafc; font-family:inherit;">
@@ -801,16 +815,17 @@
       <div id="bh-quick-perf-bar" style="font-size:10px; color:#94a3b8; font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; padding-top:6px; border-top:1px solid rgba(148,163,184,0.15);"></div>
     </div>
 
+    <div id="bh-market-banner-wrap" style="position:relative;">
     <div id="alien-market-banner" style="background:linear-gradient(135deg, #0f172a 0%, #1e293b 100%); padding:12px; border-radius:12px; border:1.5px solid #0284c7; margin-bottom:10px;"></div>
-    <div id="bh-market-history-panel" style="display:none; background:#0f172a; padding:10px 12px; border-radius:12px; border:1.5px solid #fbbf24; margin-bottom:10px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-        <span id="bh-mh-title" style="font-size:12px; font-weight:900; color:#fde047;">📜 RIWAYAT RESULT LENGKAP</span>
-        <div style="display:flex; gap:5px; align-items:center;">
-          <button id="btn-copy-mh" onclick="copyActiveMarketHistory()" style="padding:4px 9px; border-radius:7px; border:none; background:#10b981; color:#0f172a; font-weight:800; font-size:10px; cursor:pointer;">📋 Salin</button>
-          <button onclick="toggleMarketHistoryModal(false)" style="background:none; border:none; color:#94a3b8; font-weight:900; font-size:14px; cursor:pointer;">✕</button>
+    <div id="bh-market-history-panel" onclick="event.stopPropagation()" style="display:none; position:absolute; top:0; left:0; right:0; z-index:9999; flex-direction:column; width:100%; box-sizing:border-box; background:rgba(15,23,42,0.98); backdrop-filter:blur(12px); padding:11px; border-radius:12px; border:1.5px solid #fbbf24; box-shadow:0 16px 40px rgba(0,0,0,0.85);">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:nowrap; margin-bottom:8px;">
+        <span id="bh-mh-title" style="font-size:11.5px; font-weight:900; color:#fde047; min-width:0; flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">📜 RIWAYAT RESULT LENGKAP</span>
+        <div style="display:flex; gap:5px; align-items:center; flex-shrink:0; margin-left:auto;">
+          <button onclick="toggleMarketHistoryModal(false)" title="Tutup" style="padding:4px 9px; border-radius:7px; border:none; background:#dc2626; color:#fff; font-weight:900; font-size:11px; line-height:1; cursor:pointer;">✖</button>
         </div>
       </div>
       <div id="bh-mh-list" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:4px; font-family:monospace; font-size:11px;"></div>
+    </div>
     </div>
 
     <div id="bh-perspective-bar" class="bh-card-modern" style="padding:9px 11px; border-radius:12px; margin-bottom:10px;"></div>
@@ -1066,6 +1081,7 @@
         activePerspective: activePerspective,
         autoSelectBestEngine: autoSelectBestEngine,
         poltarDigitCount: poltarDigitCount,
+        bbfsLen: bbfsLen,
         globalFlowEnabled: globalFlowEnabled,
         activeTab: currentActiveTab,
         topControlsCollapsed: topControlsCollapsed,
@@ -2947,6 +2963,133 @@
     return { scores, sampleCount: seq.length };
   }
 
+  function computePrecision6D4DScores(nama, riw, globalTrans, poltarN, lr) {
+    const valid = Array.isArray(riw) ? riw.filter(r => /^\d{4}$/.test(String(r || "").trim())) : [];
+    const scores = Array.from({ length: 4 }, () => Array(10).fill(1.0));
+    if (valid.length === 0) return scores;
+
+    const last4 = valid[0];
+    const prev4 = valid[1] || valid[0];
+    const MB_MAP = [8, 7, 6, 9, 5, 4, 2, 1, 0, 3];
+
+    // Self-calibrate transformation weights from market's own history (Index, ML, MB, Repeat)
+    const transAcc = Array.from({ length: 4 }, () => ({ idx: 0, ml: 0, mb: 0, rep: 0, tot: 0 }));
+    const calN = Math.min(35, valid.length - 1);
+    for (let t = 0; t < calN; t++) {
+      for (let p = 0; p < 4; p++) {
+        const cur = parseInt(valid[t][p], 10);
+        const prv = parseInt(valid[t + 1][p], 10);
+        transAcc[p].tot++;
+        if (cur === prv) transAcc[p].rep++;
+        if (cur === INDEX_MAP[prv]) transAcc[p].idx++;
+        if (cur === ML_MAP[prv]) transAcc[p].ml++;
+        if (cur === MB_MAP[prv]) transAcc[p].mb++;
+      }
+    }
+
+    for (let p = 0; p < 4; p++) {
+      const slotSc = Array(10).fill(0);
+      const curD = parseInt(last4[p], 10);
+      const prvD = parseInt(prev4[p], 10);
+
+      // Layer 1: Sharp 8-round momentum + 1-step & 2-step exact Markov transition
+      valid.slice(0, 14).forEach((r, idx) => {
+        const d = parseInt(r[p], 10);
+        slotSc[d] += 2.2 * Math.pow(0.76, idx);
+      });
+
+      const mk1 = Array(10).fill(0);
+      const mk2 = Array(10).fill(0);
+      for (let t = 0; t < valid.length - 1; t++) {
+        const nxt = parseInt(valid[t][p], 10);
+        const a1 = parseInt(valid[t + 1][p], 10);
+        const wDecay = Math.pow(0.93, t);
+        if (a1 === curD) mk1[nxt] += 2.4 * wDecay;
+        if (t + 2 < valid.length && parseInt(valid[t + 2][p], 10) === prvD && a1 === curD) {
+          mk2[nxt] += 3.2 * wDecay;
+        }
+      }
+      for (let d = 0; d < 10; d++) {
+        slotSc[d] += mk1[d] + mk2[d];
+        if (globalTrans && globalTrans[p] && globalTrans[p][curD]) {
+          slotSc[d] += (globalTrans[p][curD][d] || 0) * 0.45;
+        }
+      }
+
+      // Layer 2: Self-calibrated transformations from last 2 rounds
+      const ta = transAcc[p];
+      const denom = Math.max(1, ta.tot);
+      const wIdx = 1.1 + (ta.idx / denom) * 4.5;
+      const wMl  = 0.9 + (ta.ml  / denom) * 4.2;
+      const wMb  = 0.9 + (ta.mb  / denom) * 4.2;
+      const wRep = (ta.rep / denom) * 4.8;
+
+      slotSc[INDEX_MAP[curD]] += wIdx;
+      slotSc[ML_MAP[curD]]    += wMl;
+      slotSc[MB_MAP[curD]]    += wMb;
+      slotSc[curD]            += wRep;
+
+      // Mirror / neighboring (+/-1) resonance from last result
+      slotSc[(curD + 1) % 10] += 0.75;
+      slotSc[(curD + 9) % 10] += 0.75;
+      slotSc[INDEX_MAP[prvD]] += 0.55;
+
+      // Layer 3: Gap / Due sweet spot (digits absent 2-6 rounds get boost; 0-1 or >10 stay realistic)
+      for (let d = 0; d < 10; d++) {
+        let gap = valid.findIndex(r => parseInt(r[p], 10) === d);
+        if (gap === -1) gap = valid.length + 2;
+        if (gap >= 2 && gap <= 5) slotSc[d] += 1.15;
+        else if (gap >= 6 && gap <= 9) slotSc[d] += 0.65;
+      }
+
+      // Normalize slot 0..1 with sharp contrast
+      const mn = Math.min(...slotSc);
+      const mx = Math.max(...slotSc);
+      const sp = (mx - mn) || 1;
+      for (let d = 0; d < 10; d++) {
+        scores[p][d] = 0.08 + Math.pow((slotSc[d] - mn) / sp, 1.25);
+      }
+    }
+
+    // Layer 4: Cross-slot Pair Synergy (AS<->KOP and KEP<->EKOR) using historical co-occurrence + Sum/Diff
+    if (valid.length >= 4) {
+      const linkPairs = [[0, 1], [2, 3]];
+      for (const [sA, sB] of linkPairs) {
+        const pairM = Array.from({ length: 10 }, () => Array(10).fill(0));
+        const sumM = Array(10).fill(0);
+        valid.slice(0, 45).forEach((r, idx) => {
+          const a = parseInt(r[sA], 10), b = parseInt(r[sB], 10);
+          pairM[a][b] += Math.pow(0.94, idx);
+          if (idx < 12) sumM[(a + b) % 10]++;
+        });
+        const topB = scores[sB].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
+        const topA = scores[sA].map((v, d) => ({ d, v })).sort((a, b) => b.v - a.v).slice(0, poltarN).map(x => x.d);
+        const boostA = Array(10).fill(1.0), boostB = Array(10).fill(1.0);
+        for (let a = 0; a < 10; a++) {
+          let best = 0;
+          for (const b of topB) {
+            const syn = Math.min(0.28, pairM[a][b] * 0.14) + (sumM[(a + b) % 10] >= 2 ? 0.08 : 0);
+            if (syn > best) best = syn;
+          }
+          boostA[a] += best;
+        }
+        for (let b = 0; b < 10; b++) {
+          let best = 0;
+          for (const a of topA) {
+            const syn = Math.min(0.28, pairM[a][b] * 0.14) + (sumM[(a + b) % 10] >= 2 ? 0.08 : 0);
+            if (syn > best) best = syn;
+          }
+          boostB[b] += best;
+        }
+        for (let d = 0; d < 10; d++) {
+          scores[sA][d] *= boostA[d];
+          scores[sB][d] *= boostB[d];
+        }
+      }
+    }
+    return scores;
+  }
+
   function computeAlienPrediction(nama) {
     const info = db.markets[nama] || { jadwal: "TIAP HARI", jam_result: "00:00", jam_tutup: "00:00:00 WIB", riwayat: [], paito_hist: [] };
     normalizeMarketData(info);
@@ -3084,9 +3227,22 @@
           combined[3][d] *= ekoBoost[d];
         }
       }
+      if (poltarN <= 6) {
+        const sniperScores = computePrecision6D4DScores(nama, learnRiw, globalTrans, poltarN, lr);
+        for (let p = 0; p < 4; p++) {
+          const mnC = Math.min(...combined[p]), mxC = Math.max(...combined[p]), spC = (mxC - mnC) || 1;
+          const mnS = Math.min(...sniperScores[p]), mxS = Math.max(...sniperScores[p]), spS = (mxS - mnS) || 1;
+          for (let d = 0; d < 10; d++) {
+            const cNorm = (combined[p][d] - mnC) / spC;
+            const sNorm = (sniperScores[p][d] - mnS) / spS;
+            // 75% Sniper Presisi 6D/4D + 25% Komando 10-Mesin
+            combined[p][d] = 0.05 + (sNorm * 0.75 + cNorm * 0.25);
+          }
+        }
+      }
       slotRawScores = combined;
       basePerspNote = (poltarN <= 6)
-        ? `Komando 10-Mesin [${poltarN}D: Vote Top-${poltarN} + Top-${topEngCount}/Posisi] • ${slotLeaderLabels.join(" • ")}`
+        ? `🎯 Sniper Presisi ${poltarN}D (Markov 2-Langkah + Transformasi Adaptif + Sinergi 4-Slot)`
         : `Komando 10-Mesin (Top-4/Posisi + Veto) • ${slotLeaderLabels.join(" • ")}`;
     } else {
       const resSingle = computePerspectiveSlotScores(
@@ -3127,10 +3283,8 @@
       for (let d = 0; d < 10; d++) {
         if (paitoMarks[`${nama}_${p}_${d}`]) rawScores[d] += paitoMarks[`${nama}_${p}_${d}`] * 0.75;
         const streak = (cd.slots[p] && cd.slots[p][d]) ? cd.slots[p][d] : 0;
-        if (streak > 0) {
-          rawScores[d] *= (poltarN <= 6)
-            ? Math.max(0.86, 1 - 0.045 * streak)
-            : Math.max(0.72, 1 - 0.09 * streak);
+        if (streak > 0 && poltarN === 8) {
+          rawScores[d] *= Math.max(0.72, 1 - 0.09 * streak);
         }
       }
       const total = rawScores.reduce((a, b) => a + b, 0);
@@ -3413,7 +3567,32 @@
     }
   };
 
-  window.setBbfsLen = function(n) { bbfsLen = n; renderAlienView(); };
+  window.setBbfsLen = function(n) {
+    bbfsLen = [4, 5, 6, 7].includes(Number(n)) ? Number(n) : 6;
+    saveUiState();
+    if (!isEngineLocked()) {
+      const keyMkt = (activeAlienMarket || "").trim().toUpperCase();
+      if (db.saved_preds) {
+        Object.keys(db.saved_preds).forEach(k => {
+          const sp = db.saved_preds[k];
+          if (sp && !sp.evaluatedFor && !isMarketBetMarked(k) && k !== keyMkt) {
+            delete db.saved_preds[k];
+          }
+        });
+      }
+      if (activeAlienMarket) {
+        const ex = db.saved_preds && db.saved_preds[keyMkt];
+        if (!ex || !ex.evaluatedFor) {
+          const comp = computeAlienPrediction(activeAlienMarket);
+          if (comp && comp.hasData) {
+            persistPredictionSnapshot(comp, true, true);
+          }
+        }
+      }
+      saveState();
+    }
+    renderAlienView();
+  };
   window.toggleNormalCurve = function() { normalCurveOn = !normalCurveOn; renderAlienView(); };
   window.setPoltarMode = function(m) { poltarMode = m; renderAlienView(); };
   window.toggleGlobalFlow = function() {
@@ -3666,12 +3845,43 @@
     }).join("");
   };
 
+  let mhPanelHideTid = null;
   window.toggleMarketHistoryModal = function(forceState) {
     const panel = document.getElementById("bh-market-history-panel");
     if (!panel) return;
-    const willOpen = typeof forceState === "boolean" ? forceState : (panel.style.display === "none");
-    panel.style.display = willOpen ? "block" : "none";
-    if (willOpen) renderMarketHistoryModal();
+    const wrap = document.getElementById("bh-market-banner-wrap");
+    const anchor = document.getElementById("bh-riwayat-overlay-anchor");
+    if (wrap && panel.parentNode !== wrap) wrap.appendChild(panel);
+    const isCurrentlyOpen = panel.style.display !== "none" && panel.classList.contains("bh-mh-open");
+    const willOpen = typeof forceState === "boolean" ? forceState : !isCurrentlyOpen;
+    if (mhPanelHideTid) { clearTimeout(mhPanelHideTid); mhPanelHideTid = null; }
+    if (willOpen) {
+      let topPx = 68;
+      let hPx = Math.round(window.innerHeight * 0.52);
+      if (wrap && anchor) {
+        const wRect = wrap.getBoundingClientRect();
+        const aRect = anchor.getBoundingClientRect();
+        topPx = Math.max(8, Math.round(aRect.top - wRect.top));
+        hPx = Math.max(200, Math.round(window.innerHeight - aRect.top - 96));
+      }
+      panel.style.top = topPx + "px";
+      panel.style.maxHeight = hPx + "px";
+      const listEl = document.getElementById("bh-mh-list");
+      if (listEl) listEl.style.maxHeight = Math.max(140, hPx - 58) + "px";
+      renderMarketHistoryModal();
+      panel.classList.remove("bh-mh-open");
+      panel.style.display = "flex";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          panel.classList.add("bh-mh-open");
+        });
+      });
+    } else {
+      panel.classList.remove("bh-mh-open");
+      mhPanelHideTid = setTimeout(() => {
+        if (!panel.classList.contains("bh-mh-open")) panel.style.display = "none";
+      }, 220);
+    }
   };
 
   window.copyActiveMarketHistory = function() {
@@ -3722,7 +3932,7 @@
 
     if (p.hasData) {
       const curSnap = db.saved_preds[p.nama];
-      if (!curSnap || curSnap.evaluatedFor || curSnap.basedOnLast !== p.last4 || (curSnap.perspective || "DEFAULT") !== activePerspective || (curSnap.poltarDigitCount || 8) !== poltarDigitCount || (!isEngineLocked() && !isMarketBetMarked(activeAlienMarket) && Boolean(curSnap.globalFlow) !== Boolean(p.globalFlow))) {
+      if (!curSnap || curSnap.evaluatedFor || curSnap.basedOnLast !== p.last4 || (curSnap.perspective || "DEFAULT") !== activePerspective || (curSnap.poltarDigitCount || 8) !== poltarDigitCount || (!isEngineLocked() && !isMarketBetMarked(activeAlienMarket) && Boolean(curSnap.globalFlow) !== Boolean(p.globalFlow) || (!isEngineLocked() && !isMarketBetMarked(activeAlienMarket) && String(curSnap.bbfsDigits || "").length !== bbfsLen))) {
         persistPredictionSnapshot(p, false, true);
       } else if (curSnap.poltar8D && curSnap.poltar8D.length === 4) {
         p.poltar8D = curSnap.poltar8D.map(arr => [...arr]);
@@ -3808,6 +4018,7 @@
           <div style="font-size:11px; color:#94a3b8; margin-top:3px;">
             Jadwal: <b style="color:#e2e8f0;">${p.info.jadwal}</b> • Tutup: <b style="color:#fbbf24;">${formatTutupSec(p.info.jam_tutup)}</b> • Result: <b style="color:#38bdf8;">${p.info.jam_result} WIB</b> • <span onclick="toggleMarketHistoryModal()" style="cursor:pointer; text-decoration:underline dotted; color:#34d399; font-weight:800;">Paito: ${p.riw.length}x ▾</span>
           </div>
+          <div id="bh-riwayat-overlay-anchor" style="position:relative; margin-top:5px;">
           <div onclick="toggleMarketHistoryModal()" title="Ketuk untuk melihat semua riwayat result" style="font-size:11px; color:#cbd5e1; margin-top:5px; cursor:pointer; background:rgba(15,23,42,0.68); padding:5px 8px; border-radius:8px; border:1px dashed rgba(148,163,184,0.35); display:flex; flex-wrap:wrap; align-items:center; gap:4px;">
             <span style="font-weight:700; color:#94a3b8;">Riwayat (${p.riw.length}x):</span>
             ${(() => {
@@ -3822,6 +4033,7 @@
               }).join("");
             })()}
             <span style="color:#38bdf8; font-weight:800; font-size:10px; margin-left:2px;">[Lihat Semua ▾]</span>
+          </div>
           </div>
           ${officialBadge}
           ${lockNote}
@@ -3860,7 +4072,7 @@
 
     // RENDER KARTU POLTAR 8 DIGIT (AS 8D, KOP 8D, KEP 8D, EKOR 8D -> 4D / 3D / 2D)
     const mhPanel = document.getElementById("bh-market-history-panel");
-    if (mhPanel && mhPanel.style.display !== "none") renderMarketHistoryModal();
+    if (mhPanel && mhPanel.style.display !== "none" && mhPanel.classList.contains("bh-mh-open")) renderMarketHistoryModal();
     if (typeof renderQuickClosingBar === "function") renderQuickClosingBar();
     const p8 = p.poltar8D;
     const poltarFormatStar = `${p8[0].join("")}*${p8[1].join("")}*${p8[2].join("")}*${p8[3].join("")}`;
@@ -3994,7 +4206,7 @@
       </div>
       <div style="font-family:monospace; font-size:22px; font-weight:900; color:#fbbf24; letter-spacing:3px; margin:4px 0;">${bbfsStr}</div>
       <div style="display:flex; gap:4px; align-items:center; flex-wrap:wrap; margin-top:6px;">
-        ${[5, 6, 7].map(n => `<button onclick="setBbfsLen(${n})" style="padding:3px 7px; border-radius:5px; border:1px solid #f59e0b; background:${bbfsLen === n ? "#f59e0b" : "#0f172a"}; color:${bbfsLen === n ? "#0f172a" : "#fde047"}; font-size:10px; font-weight:800; cursor:pointer;">${n}D</button>`).join("")}
+        ${[4, 5, 6, 7].map(n => `<button onclick="setBbfsLen(${n})" style="padding:3px 7px; border-radius:5px; border:1px solid #f59e0b; background:${bbfsLen === n ? "#f59e0b" : "#0f172a"}; color:${bbfsLen === n ? "#0f172a" : "#fde047"}; font-size:10px; font-weight:800; cursor:pointer;">${n}D</button>`).join("")}
         <button onclick="toggleNormalCurve()" style="padding:3px 8px; border-radius:5px; border:1px solid #38bdf8; background:${normalCurveOn ? "#0284c7" : "#0f172a"}; color:#fff; font-size:10px; font-weight:800; cursor:pointer;">Kurva: ${normalCurveOn ? "ON" : "OFF"}</button>
       </div>
     `;
@@ -5633,7 +5845,7 @@
             ${badge("CB 1D", ev.cbHit, `${ev.cbMain}/${ev.cbBackup}`)}
             ${badge("MK 2D", ev.mkHit, ev.mkTopStr || "-")}
             ${badge("Naga 3D", ev.nagaHit, ev.nagaTopStr || "-")}
-            ${badge(`BBFS (${ev.bbfsDigits || "-"})`, ev.bbfs4dHit, `${ev.bbfsMatchedCount}/4`)}
+            ${badge(`BBFS ${ev.bbfsDigits ? ev.bbfsDigits.length + "D " : ""}(${ev.bbfsDigits || "-"})`, ev.bbfs4dHit, `${ev.bbfsMatchedCount}/4`)}
           </div>
           ${ev.calibrationBadge ? `<span style="margin-left:auto; display:inline-block; padding:1px 7px; border-radius:999px; font-size:9.5px; font-weight:800; background:rgba(14,116,144,0.35); border:1px solid rgba(56,189,248,0.5); color:#7dd3fc; white-space:nowrap;">🔄 Kalibrasi 3J • ${ev.calibrationBadge}</span>` : ""}
         </div>
@@ -5800,6 +6012,7 @@
     if (jfEl && savedUiState.jadwalFilter) jfEl.value = savedUiState.jadwalFilter;
     initAppTheme();
     if (savedUiState && typeof savedUiState.globalFlowEnabled === "boolean") globalFlowEnabled = savedUiState.globalFlowEnabled;
+    if (savedUiState && [4, 5, 6, 7].includes(Number(savedUiState.bbfsLen))) bbfsLen = Number(savedUiState.bbfsLen);
     if (typeof savedUiState.topControlsCollapsed === "boolean") {
       toggleTopControlsDrawer(savedUiState.topControlsCollapsed);
     }
