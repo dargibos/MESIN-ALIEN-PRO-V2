@@ -5724,8 +5724,58 @@
     reader.readAsText(file);
   };
 
+  let _lastTabTap = { name: "", ts: 0 };
+  let _scrollTopRaf = 0;
+  function cancelScrollToTop() {
+    if (_scrollTopRaf) {
+      cancelAnimationFrame(_scrollTopRaf);
+      _scrollTopRaf = 0;
+    }
+  }
+  if (!window._bhScrollHoldBound) {
+    window._bhScrollHoldBound = true;
+    ["touchstart", "pointerdown", "wheel"].forEach(evt => {
+      window.addEventListener(evt, (e) => {
+        if (e.target && e.target.closest && e.target.closest("#bh-bottom-nav")) return;
+        cancelScrollToTop();
+      }, { passive: true });
+    });
+  }
+  function scrollAppToTop() {
+    cancelScrollToTop();
+    const appEl = document.getElementById("bh-alien-app");
+    const getWinY = () => window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    const startWinY = getWinY();
+    const startAppY = appEl ? appEl.scrollTop : 0;
+    if (startWinY <= 0 && startAppY <= 0) return;
+    const duration = Math.min(1450, Math.max(550, Math.round(Math.max(startWinY, startAppY) * 0.55)));
+    const startTime = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - t, 2.4);
+      if (startWinY > 0) window.scrollTo(0, Math.round(startWinY * (1 - ease)));
+      if (appEl && startAppY > 0) appEl.scrollTop = Math.round(startAppY * (1 - ease));
+      if (t < 1 && _scrollTopRaf) {
+        _scrollTopRaf = requestAnimationFrame(step);
+      } else {
+        _scrollTopRaf = 0;
+      }
+    }
+    _scrollTopRaf = requestAnimationFrame(step);
+  }
   window.switchTab = function(tabName) {
-    currentActiveTab = tabName || "ALIEN";
+    const targetTab = tabName || "ALIEN";
+    const nowTs = Date.now();
+    const isSameTab = (currentActiveTab === targetTab);
+    const isFastDoubleTap = (_lastTabTap.name === targetTab && (nowTs - _lastTabTap.ts) <= 340);
+    _lastTabTap = { name: targetTab, ts: nowTs };
+    if (isFastDoubleTap) {
+      scrollAppToTop();
+      if (isSameTab) return;
+    } else if (isSameTab) {
+      return;
+    }
+    currentActiveTab = targetTab;
     ["DASBOR", "ALIEN", "JADWAL", "REKAP", "LOG"].forEach(t => {
       const view = document.getElementById("view-" + t.toLowerCase());
       const btn = document.getElementById("tab-" + t.toLowerCase() + "-btn");
