@@ -2329,9 +2329,9 @@
 
     const cbMatches = [saved.cbMain, saved.cbBackup].filter(d => digits.includes(d));
     const cbHit = cbMatches.length > 0;
-    const mkMatchedPairs = (saved.mkTop || []).filter(pair => digits.includes(pair[0]) && digits.includes(pair[1])).map(pair => pair.join(""));
+    const mkMatchedPairs = (saved.mkTop || []).filter(pair => hasil4d.includes(pair.join(""))).map(pair => pair.join(""));
     const mkHit = mkMatchedPairs.length > 0;
-    const nagaMatchedTri = (saved.nagaTop || []).filter(tri => digits.includes(tri[0]) && digits.includes(tri[1]) && digits.includes(tri[2])).map(tri => tri.join(""));
+    const nagaMatchedTri = (saved.nagaTop || []).filter(tri => hasil4d.includes(tri.join(""))).map(tri => tri.join(""));
     const nagaHit = nagaMatchedTri.length > 0;
     const d2BelakangHit = (saved.topBelakang || []).includes(tail2d);
     const d2TengahHit = (saved.topTengah || []).includes(mid2d);
@@ -3287,7 +3287,14 @@
           rawScores[d] *= Math.max(0.72, 1 - 0.09 * streak);
         }
       }
-      const total = rawScores.reduce((a, b) => a + b, 0);
+      // Pertajam prioritas baris depan (Top-3 per posisi) tanpa mengubah angka buangan 8D
+      const preRanked = rawScores.map((s, d) => ({ d, s })).sort((a, b) => b.s - a.s);
+      preRanked.forEach((item, idx) => {
+        if (idx === 0) rawScores[item.d] *= 1.16;
+        else if (idx === 1) rawScores[item.d] *= 1.10;
+        else if (idx === 2) rawScores[item.d] *= 1.05;
+      });
+      const total = rawScores.reduce((a, b) => a + b, 0) || 1;
       const probs = rawScores.map(s => s / total);
       slotProbs.push(probs);
       slotRankings.push(probs.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob));
@@ -3298,16 +3305,33 @@
     const poltar8Weak = slotRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
     const poltar8SlotProb = slotRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
 
-    // Line Top dari Poltar 8 Digit untuk 4D (4096 kombinasi), 3D (512 kombinasi), 2D (64 kombinasi)
+    // Bobot prioritas angka baris depan (Rank 0, 1, 2 di setiap posisi Poltar)
+    const slotFrontMult = Array.from({ length: 4 }, () => Array(10).fill(1.0));
+    for (let p = 0; p < 4; p++) {
+      poltar8D[p].forEach((dig, idx) => {
+        if (idx === 0) slotFrontMult[p][dig] = 1.24;
+        else if (idx === 1) slotFrontMult[p][dig] = 1.16;
+        else if (idx === 2) slotFrontMult[p][dig] = 1.09;
+        else if (idx === 3) slotFrontMult[p][dig] = 1.03;
+      });
+    }
+
+    // Line Top dari Poltar untuk 4D, 3D, 2D dengan prioritas tinggi pada angka baris depan
     const kepEkorHist = Array.from({ length: 10 }, () => Array(10).fill(0));
+    const kopKepHist = Array.from({ length: 10 }, () => Array(10).fill(0));
     riw.slice(0, 80).forEach((dr, idx) => {
-      if (/^\d{4}$/.test(dr)) kepEkorHist[parseInt(dr[2], 10)][parseInt(dr[3], 10)] += Math.pow(0.97, idx);
+      if (/^\d{4}$/.test(dr)) {
+        const w = Math.pow(0.97, idx);
+        kepEkorHist[parseInt(dr[2], 10)][parseInt(dr[3], 10)] += w;
+        kopKepHist[parseInt(dr[1], 10)][parseInt(dr[2], 10)] += w;
+      }
     });
     const poltar8_2dTop = [];
     for (const k of poltar8D[2]) {
       for (const e of poltar8D[3]) {
         const pairBonus = 1 + Math.min(0.35, kepEkorHist[k][e] * 0.08);
-        poltar8_2dTop.push({ line: `${k}${e}`, score: slotProbs[2][k] * slotProbs[3][e] * pairBonus });
+        const frontMult = slotFrontMult[2][k] * slotFrontMult[3][e];
+        poltar8_2dTop.push({ line: `${k}${e}`, score: slotProbs[2][k] * slotProbs[3][e] * pairBonus * frontMult });
       }
     }
     poltar8_2dTop.sort((a, b) => b.score - a.score);
@@ -3316,7 +3340,9 @@
     for (const kp of poltar8D[1]) {
       for (const k of poltar8D[2]) {
         for (const e of poltar8D[3]) {
-          poltar8_3dTop.push({ line: `${kp}${k}${e}`, score: slotProbs[1][kp] * slotProbs[2][k] * slotProbs[3][e] });
+          const syn3 = (1 + Math.min(0.25, kepEkorHist[k][e] * 0.06)) * (1 + Math.min(0.18, kopKepHist[kp][k] * 0.05));
+          const frontMult = slotFrontMult[1][kp] * slotFrontMult[2][k] * slotFrontMult[3][e];
+          poltar8_3dTop.push({ line: `${kp}${k}${e}`, score: slotProbs[1][kp] * slotProbs[2][k] * slotProbs[3][e] * syn3 * frontMult });
         }
       }
     }
@@ -3327,7 +3353,9 @@
       for (const kp of poltar8D[1]) {
         for (const k of poltar8D[2]) {
           for (const e of poltar8D[3]) {
-            poltar8_4dTop.push({ line: `${a}${kp}${k}${e}`, score: slotProbs[0][a] * slotProbs[1][kp] * slotProbs[2][k] * slotProbs[3][e] });
+            const syn4 = (1 + Math.min(0.25, kepEkorHist[k][e] * 0.06)) * (1 + Math.min(0.18, kopKepHist[kp][k] * 0.05));
+            const frontMult = slotFrontMult[0][a] * slotFrontMult[1][kp] * slotFrontMult[2][k] * slotFrontMult[3][e];
+            poltar8_4dTop.push({ line: `${a}${kp}${k}${e}`, score: slotProbs[0][a] * slotProbs[1][kp] * slotProbs[2][k] * slotProbs[3][e] * syn4 * frontMult });
           }
         }
       }
@@ -3343,66 +3371,223 @@
     const lastDigitSet = new Set(lastDigits);
     const mysticDerivedSet = new Set([...lastDigits.map(d => INDEX_MAP[d]), ...lastDigits.map(d => ML_MAP[d]), ...lastDigits.map(d => MB_MAP[d])]);
 
-    const cbList = [];
+    // Pisahkan bbfsBaseList agar BBFS (4D-7D) & Poltar tetap 100% tidak berubah
+    const bbfsBaseList = [];
     for (let d = 0; d < 10; d++) {
       let pMissAll = 1.0;
       for (let p = 0; p < 4; p++) pMissAll *= (1 - slotProbs[p][d]);
-      cbList.push({ digit: d, prob: (1 - pMissAll) * accBoost.cb });
+      bbfsBaseList.push({ digit: d, prob: (1 - pMissAll) * accBoost.cb });
+    }
+    bbfsBaseList.sort((a, b) => b.prob - a.prob);
+    const baseProbMap = Array(10).fill(0);
+    const maxBaseProb = Math.max(...bbfsBaseList.map(x => x.prob)) || 1;
+    bbfsBaseList.forEach(x => { baseProbMap[x.digit] = x.prob / maxBaseProb; });
+
+    // Mesin Khusus CB / MK / NAGA: Ambil 15 result terakhir + pertimbangkan Angka Trend & Angka Tidur
+    const riw15 = riw.slice(0, 15).map(r => String(r || "").replace(/\D/g, "").padStart(4, "0").slice(-4));
+    const n15 = riw15.length;
+    const appear15 = Array(10).fill(0);
+    const recent5 = Array(10).fill(0);
+    const weightedTrend15 = Array(10).fill(0);
+    const gap15 = Array(10).fill(n15);
+    let maxTrendWeight15 = 0;
+    const riw15Sets = riw15.map((r, idx) => {
+      const w = Math.pow(0.88, idx);
+      maxTrendWeight15 += w;
+      const s = new Set(r.split("").map(Number));
+      s.forEach(d => {
+        appear15[d]++;
+        if (idx < 5) recent5[d]++;
+        weightedTrend15[d] += w;
+        if (gap15[d] === n15) gap15[d] = idx;
+      });
+      return s;
+    });
+    if (maxTrendWeight15 <= 0) maxTrendWeight15 = 1;
+
+    const trendScore15 = Array(10).fill(0);
+    const sleepScore15 = Array(10).fill(0);
+    const isTrendDigit = Array(10).fill(false);
+    const isSleepDigit = Array(10).fill(false);
+    const cbList = [];
+    const histFactor15 = Math.min(1, n15 / 15);
+    for (let d = 0; d < 10; d++) {
+      const tNorm = weightedTrend15[d] / maxTrendWeight15;
+      const r5Norm = n15 > 0 ? recent5[d] / Math.min(5, n15) : 0;
+      trendScore15[d] = 0.58 * tNorm + 0.42 * r5Norm;
+      isTrendDigit[d] = (recent5[d] >= 2 || tNorm >= 0.42);
+
+      const g = gap15[d];
+      let sVal = 0;
+      if (n15 > 0 && g >= 3) {
+        sVal = Math.min(1.0, (g - 2) / 9);
+        if (g >= 6) sVal += 0.16;
+        if (g === n15 && n15 >= 8) sVal += 0.22;
+      }
+      sleepScore15[d] = Math.min(1.25, sVal);
+      isSleepDigit[d] = (n15 >= 4 && g >= 4);
+
+      const freq15 = n15 > 0 ? appear15[d] / n15 : 0;
+      const score15 = 0.45 * trendScore15[d] + 0.42 * sleepScore15[d] + 0.13 * freq15;
+      const blended = n15 > 0
+        ? (histFactor15 * score15 + (1 - histFactor15 * 0.85) * baseProbMap[d])
+        : baseProbMap[d];
+      cbList.push({ digit: d, prob: Math.max(0.01, blended) * accBoost.cb });
     }
     cbList.sort((a, b) => b.prob - a.prob);
+    const cbScoreMap = Array(10).fill(0);
+    cbList.forEach(x => { cbScoreMap[x.digit] = x.prob; });
 
+    // MK 2D Lurus Berurutan (AB != BA, normalisasi seimbang + rantai posisi + anti-kembar bolak-balik di Top-3)
+    const maxCbScore = Math.max(...cbScoreMap) || 1;
+    const cbNormMap = cbScoreMap.map(v => v / maxCbScore);
+
+    const mkRaw = [];
+    let maxAdj2Slot = 0, maxStraight2 = 0, maxEither2 = 0;
+    for (let a = 0; a < 10; a++) {
+      for (let b = 0; b < 10; b++) {
+        if (a === b) continue;
+        const pairStr = `${a}${b}`;
+        let straight2W = 0, either2W = 0;
+        for (let idx = 0; idx < n15; idx++) {
+          const w = Math.pow(0.88, idx);
+          if (riw15[idx].includes(pairStr)) straight2W += w;
+          if (riw15Sets[idx].has(a) || riw15Sets[idx].has(b)) either2W += w;
+        }
+        const pAdj = Math.max(
+          slotProbs[0][a] * slotProbs[1][b],
+          slotProbs[1][a] * slotProbs[2][b],
+          slotProbs[2][a] * slotProbs[3][b]
+        );
+        if (pAdj > maxAdj2Slot) maxAdj2Slot = pAdj;
+        if (straight2W > maxStraight2) maxStraight2 = straight2W;
+        if (either2W > maxEither2) maxEither2 = either2W;
+        mkRaw.push({ a, b, straight2W, either2W, pAdj });
+      }
+    }
+    if (maxAdj2Slot <= 0) maxAdj2Slot = 1;
+    if (maxStraight2 <= 0) maxStraight2 = 1;
+    if (maxEither2 <= 0) maxEither2 = 1;
+
+    const mkScoreGrid = Array.from({ length: 10 }, () => Array(10).fill(0));
+    const mkAll = mkRaw.map(({ a, b, straight2W, either2W, pAdj }) => {
+      const cbPairNorm = (cbNormMap[a] + cbNormMap[b]) / 2;
+      const straight2Norm = straight2W / maxStraight2;
+      const eitherNorm = either2W / maxEither2;
+      const pAdjNorm = pAdj / maxAdj2Slot;
+
+      let mkProb = (0.34 * cbPairNorm + 0.30 * pAdjNorm + 0.26 * straight2Norm + 0.10 * eitherNorm) * accBoost.mk;
+      if ((isTrendDigit[a] && isSleepDigit[b]) || (isTrendDigit[b] && isSleepDigit[a])) mkProb *= 1.15;
+      else if (isTrendDigit[a] && isTrendDigit[b]) mkProb *= 1.07;
+      if (n15 === 0) mkProb = Math.max(0.01, 0.6 * pAdjNorm + 0.4 * ((baseProbMap[a] + baseProbMap[b]) / 2)) * accBoost.mk;
+      const finalP = Math.max(0.01, mkProb);
+      mkScoreGrid[a][b] = finalP;
+      return { pair: [a, b], prob: finalP };
+    }).sort((a, b) => b.prob - a.prob);
+
+    // Pilih Top-3 MK tanpa mengulang pasangan bolak-balik yang sama (misal 46 & 64 sekaligus)
     const mkList = [];
-    for (let a = 0; a < 10; a++) {
-      for (let b = a + 1; b < 10; b++) {
-        let pNoA = 1, pNoB = 1, pNoAB = 1;
-        for (let p = 0; p < 4; p++) {
-          const pa = slotProbs[p][a], pb = slotProbs[p][b];
-          pNoA *= (1 - pa);
-          pNoB *= (1 - pb);
-          pNoAB *= (1 - pa) * (1 - pb);
+    const usedMkMirror = new Set();
+    for (const item of mkAll) {
+      const key = item.pair[0] < item.pair[1] ? `${item.pair[0]}${item.pair[1]}` : `${item.pair[1]}${item.pair[0]}`;
+      if (mkList.length < 3) {
+        if (!usedMkMirror.has(key)) {
+          mkList.push(item);
+          usedMkMirror.add(key);
         }
-        let mkProb = Math.max(0.01, (1 - pNoA) + (1 - pNoB) - (1 - pNoAB)) * accBoost.mk;
-        const activeHits = (lastDigitSet.has(a) ? 1 : 0) + (lastDigitSet.has(b) ? 1 : 0);
-        if (activeHits === 1) mkProb *= 1.15; else if (activeHits === 2) mkProb *= 1.10;
-        if (mysticDerivedSet.has(a) && mysticDerivedSet.has(b)) mkProb *= 1.12;
-        else if (mysticDerivedSet.has(a) || mysticDerivedSet.has(b)) mkProb *= 1.05;
-        mkProb *= (1 + (digitFreq5[a] + digitFreq5[b]) * 0.045);
-        mkList.push({ pair: [a, b], prob: mkProb });
+      } else {
+        mkList.push(item);
       }
     }
-    mkList.sort((a, b) => b.prob - a.prob);
+    for (const item of mkAll) {
+      if (!mkList.includes(item)) mkList.push(item);
+    }
 
+    // Colok Naga 3D Lurus Berurutan (ABC, rantai sambung AB->BC + anti-permutasi kembar di Top-2)
     const topCbSet = new Set(cbList.slice(0, 4).map(x => x.digit));
-    const nagaList = [];
+    const nagaRaw = [];
+    let maxAdj3Slot = 0, maxStraight3 = 0, maxSub2 = 0, maxChain = 0;
     for (let a = 0; a < 10; a++) {
-      for (let b = a + 1; b < 10; b++) {
-        for (let c = b + 1; c < 10; c++) {
-          let pNoA = 1, pNoB = 1, pNoC = 1, pNoAB = 1, pNoAC = 1, pNoBC = 1, pNoABC = 1;
-          for (let p = 0; p < 4; p++) {
-            const pa = slotProbs[p][a], pb = slotProbs[p][b], pc = slotProbs[p][c];
-            pNoA *= (1 - pa);
-            pNoB *= (1 - pb);
-            pNoC *= (1 - pc);
-            pNoAB *= (1 - pa) * (1 - pb);
-            pNoAC *= (1 - pa) * (1 - pc);
-            pNoBC *= (1 - pb) * (1 - pc);
-            pNoABC *= (1 - pa) * (1 - pb) * (1 - pc);
+      for (let b = 0; b < 10; b++) {
+        if (a === b) continue;
+        for (let c = 0; c < 10; c++) {
+          if (c === a || c === b) continue;
+          const triStr = `${a}${b}${c}`;
+          const abStr = `${a}${b}`;
+          const bcStr = `${b}${c}`;
+          let straight3W = 0, sub2W = 0;
+          for (let idx = 0; idx < n15; idx++) {
+            const w = Math.pow(0.88, idx);
+            if (riw15[idx].includes(triStr)) straight3W += w;
+            if (riw15[idx].includes(abStr) || riw15[idx].includes(bcStr)) sub2W += w;
           }
-          let nagaProb = Math.max(0.005, 1 - (pNoA + pNoB + pNoC - pNoAB - pNoAC - pNoBC + pNoABC)) * accBoost.naga;
-          const cbAnchorCount = (topCbSet.has(a) ? 1 : 0) + (topCbSet.has(b) ? 1 : 0) + (topCbSet.has(c) ? 1 : 0);
-          if (cbAnchorCount >= 2) nagaProb *= 1.18;
-          const activeTri = (lastDigitSet.has(a) ? 1 : 0) + (lastDigitSet.has(b) ? 1 : 0) + (lastDigitSet.has(c) ? 1 : 0);
-          if (activeTri === 1 || activeTri === 2) nagaProb *= 1.14;
-          const oddTri = (a % 2) + (b % 2) + (c % 2);
-          if (oddTri === 1 || oddTri === 2) nagaProb *= 1.09;
-          nagaProb *= (1 + (digitFreq5[a] + digitFreq5[b] + digitFreq5[c]) * 0.035);
-          nagaList.push({ triple: [a, b, c], prob: nagaProb });
+          const pAdj3 = Math.max(
+            slotProbs[0][a] * slotProbs[1][b] * slotProbs[2][c],
+            slotProbs[1][a] * slotProbs[2][b] * slotProbs[3][c]
+          );
+          const chainVal = Math.sqrt(mkScoreGrid[a][b] * mkScoreGrid[b][c]);
+          if (pAdj3 > maxAdj3Slot) maxAdj3Slot = pAdj3;
+          if (straight3W > maxStraight3) maxStraight3 = straight3W;
+          if (sub2W > maxSub2) maxSub2 = sub2W;
+          if (chainVal > maxChain) maxChain = chainVal;
+          nagaRaw.push({ a, b, c, straight3W, sub2W, pAdj3, chainVal });
         }
       }
     }
-    nagaList.sort((a, b) => b.prob - a.prob);
+    if (maxAdj3Slot <= 0) maxAdj3Slot = 1;
+    if (maxStraight3 <= 0) maxStraight3 = 1;
+    if (maxSub2 <= 0) maxSub2 = 1;
+    if (maxChain <= 0) maxChain = 1;
 
-    const bbfsDigits = cbList.slice(0, bbfsLen).map(x => x.digit);
+    const nagaAll = nagaRaw.map(({ a, b, c, straight3W, sub2W, pAdj3, chainVal }) => {
+      const cbTriNorm = (cbNormMap[a] + cbNormMap[b] + cbNormMap[c]) / 3;
+      const pAdj3Norm = pAdj3 / maxAdj3Slot;
+      const straight3Norm = straight3W / maxStraight3;
+      const sub2Norm = sub2W / maxSub2;
+      const chainNorm = chainVal / maxChain;
+
+      let nagaProb = (0.28 * cbTriNorm + 0.25 * pAdj3Norm + 0.22 * chainNorm + 0.15 * sub2Norm + 0.10 * straight3Norm) * accBoost.naga;
+      const cbAnchorCount = (topCbSet.has(a) ? 1 : 0) + (topCbSet.has(b) ? 1 : 0) + (topCbSet.has(c) ? 1 : 0);
+      if (cbAnchorCount >= 2) nagaProb *= 1.15;
+      const hasTrend = isTrendDigit[a] || isTrendDigit[b] || isTrendDigit[c];
+      const hasSleep = isSleepDigit[a] || isSleepDigit[b] || isSleepDigit[c];
+      if (hasTrend && hasSleep) nagaProb *= 1.14;
+      const oddTri = (a % 2) + (b % 2) + (c % 2);
+      if (oddTri === 1 || oddTri === 2) nagaProb *= 1.07;
+      if (n15 === 0) nagaProb = Math.max(0.005, 0.55 * pAdj3Norm + 0.45 * ((baseProbMap[a] + baseProbMap[b] + baseProbMap[c]) / 3)) * accBoost.naga;
+      return { triple: [a, b, c], prob: Math.max(0.005, nagaProb) };
+    }).sort((a, b) => b.prob - a.prob);
+
+    // Pilih Top-2 Naga dari kombinasi 3 angka yang berbeda agar tidak duplikat permutasi
+    const nagaList = [];
+    const usedNagaSet = new Set();
+    for (const item of nagaAll) {
+      const key = [...item.triple].sort((x, y) => x - y).join("");
+      if (nagaList.length < 2) {
+        if (!usedNagaSet.has(key)) {
+          nagaList.push(item);
+          usedNagaSet.add(key);
+        }
+      } else {
+        break;
+      }
+    }
+    for (const item of nagaAll) {
+      if (!nagaList.includes(item)) nagaList.push(item);
+    }
+
+    // Prioritaskan digit baris depan Poltar (Rank 1-3 per posisi) untuk BBFS
+    const bbfsPriorityList = bbfsBaseList.map(x => {
+      let frontHits = 0;
+      for (let p = 0; p < 4; p++) {
+        const rIdx = poltar8D[p].indexOf(x.digit);
+        if (rIdx === 0) frontHits += 0.22;
+        else if (rIdx === 1) frontHits += 0.14;
+        else if (rIdx === 2) frontHits += 0.08;
+      }
+      return { digit: x.digit, prob: x.prob * (1 + frontHits) };
+    }).sort((a, b) => b.prob - a.prob);
+    const bbfsDigits = bbfsPriorityList.slice(0, bbfsLen).map(x => x.digit);
     const bbfs4dLines = [];
     for (let i = 0; i < bbfsDigits.length; i++) for (let j = 0; j < bbfsDigits.length; j++) if (j !== i)
       for (let k = 0; k < bbfsDigits.length; k++) if (k !== i && k !== j)
@@ -3410,7 +3595,8 @@
           const d0 = bbfsDigits[i], d1 = bbfsDigits[j], d2 = bbfsDigits[k], d3 = bbfsDigits[l];
           const sum = d0 + d1 + d2 + d3, oddCnt = (d0 % 2) + (d1 % 2) + (d2 % 2) + (d3 % 2);
           if (normalCurveOn && (sum < 11 || sum > 25 || oddCnt === 0 || oddCnt === 4)) continue;
-          bbfs4dLines.push({ line: `${d0}${d1}${d2}${d3}`, score: slotProbs[0][d0] * slotProbs[1][d1] * slotProbs[2][d2] * slotProbs[3][d3] });
+          const frontMult = slotFrontMult[0][d0] * slotFrontMult[1][d1] * slotFrontMult[2][d2] * slotFrontMult[3][d3];
+          bbfs4dLines.push({ line: `${d0}${d1}${d2}${d3}`, score: slotProbs[0][d0] * slotProbs[1][d1] * slotProbs[2][d2] * slotProbs[3][d3] * frontMult });
         }
     bbfs4dLines.sort((a, b) => b.score - a.score);
 
@@ -3464,7 +3650,7 @@
       if (cand) core4.push(cand.digit);
     }
     while (core4.length < 4) {
-      const nextCb = cbList.find(x => !core4.includes(x.digit));
+      const nextCb = bbfsBaseList.find(x => !core4.includes(x.digit));
       core4.push(nextCb ? nextCb.digit : core4.length);
     }
     const bb24Lines = [];
