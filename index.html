@@ -2693,6 +2693,10 @@
       poltarCount: poltar95Arr.length, poltarHit: poltar8_2dHit || poltar95Hit
     });
     db.eval_logs = db.eval_logs.slice(0, 500);
+    if ([6, 5, 4].includes(Number(saved.poltarDigitCount)) && Array.isArray(saved.rawSlotRankings10) && saved.ensUpdatedFor !== hasil4d) {
+      updateEnsembleAutoV1(Number(saved.poltarDigitCount), keyMkt, saved.rawSlotRankings10, hasil4d);
+      saved.ensUpdatedFor = hasil4d;
+    }
     saved.evaluatedFor = hasil4d;
     saved.locked = false;
     saveState(true);
@@ -3333,6 +3337,110 @@
     return scores;
   }
 
+  // === ENSEMBLE AUTO v1 (NORMAL + TERBALIK + TENGAH × GLOBAL + PER PASARAN + PER SLOT) ===
+  function _ensInitStat() {
+    return {
+      normal: { h: 1.0, t: 2.0 },
+      terbalik: { h: 1.0, t: 2.0 },
+      tengah: { h: 1.0, t: 2.0 }
+    };
+  }
+  function _ensGetBucket(mode) {
+    if (!db.ensemble_v1 || typeof db.ensemble_v1 !== "object") db.ensemble_v1 = {};
+    const k = String(mode);
+    if (!db.ensemble_v1[k] || typeof db.ensemble_v1[k] !== "object") {
+      db.ensemble_v1[k] = {
+        gAll: _ensInitStat(),
+        gSlot: [_ensInitStat(), _ensInitStat(), _ensInitStat(), _ensInitStat()],
+        mAll: {},
+        mSlot: {}
+      };
+    }
+    const b = db.ensemble_v1[k];
+    if (!b.gAll) b.gAll = _ensInitStat();
+    if (!Array.isArray(b.gSlot) || b.gSlot.length !== 4) b.gSlot = [_ensInitStat(), _ensInitStat(), _ensInitStat(), _ensInitStat()];
+    if (!b.mAll || typeof b.mAll !== "object") b.mAll = {};
+    if (!b.mSlot || typeof b.mSlot !== "object") b.mSlot = {};
+    return b;
+  }
+  function _ensRate(st, dir) {
+    if (!st || !st[dir] || !st[dir].t) return 0.5;
+    return st[dir].h / st[dir].t;
+  }
+  function applyEnsembleAutoV1(nama, riw, slotRankings, poltarN) {
+    const b = _ensGetBucket(poltarN);
+    const mKey = String(nama || "");
+    const mAllSt = b.mAll[mKey] || _ensInitStat();
+    const mSlotSt = (Array.isArray(b.mSlot[mKey]) && b.mSlot[mKey].length === 4)
+      ? b.mSlot[mKey]
+      : [_ensInitStat(), _ensInitStat(), _ensInitStat(), _ensInitStat()];
+    const mShare = Math.min(0.60, ((riw && riw.length) || 0) / 20);
+    const dirs = ["normal", "terbalik", "tengah"];
+
+    return slotRankings.map((r, s) => {
+      const wRaw = {};
+      let wSum = 0;
+      for (const dir of dirs) {
+        const rG = 0.55 * _ensRate(b.gAll, dir) + 0.45 * _ensRate(b.gSlot[s], dir);
+        const rM = 0.55 * _ensRate(mAllSt, dir) + 0.45 * _ensRate(mSlotSt[s], dir);
+        const wt = Math.pow(Math.max(0.05, (1 - mShare) * rG + mShare * rM), 2.0);
+        wRaw[dir] = wt;
+        wSum += wt;
+      }
+      const wN = wRaw.normal / (wSum || 1);
+      const wR = wRaw.terbalik / (wSum || 1);
+      const wT = wRaw.tengah / (wSum || 1);
+
+      return r.map((item, idx) => {
+        const sN = (9 - idx) / 9;
+        const sR = idx / 9;
+        const sT = 1 - Math.abs(idx - 4.5) / 4.5;
+        return {
+          digit: item.digit,
+          prob: item.prob,
+          ensScore: wN * sN + wR * sR + wT * sT
+        };
+      }).sort((a, b2) => (b2.ensScore - a.ensScore) || (b2.prob - a.prob));
+    });
+  }
+  function updateEnsembleAutoV1(mode, nama, rawRankingsBySlot, hasil4d) {
+    const m = Number(mode);
+    if (![6, 5, 4].includes(m)) return;
+    if (!Array.isArray(rawRankingsBySlot) || rawRankingsBySlot.length !== 4) return;
+    const h = String(hasil4d || "");
+    if (!/^\d{4}$/.test(h)) return;
+
+    const decay = 0.85;
+    const b = _ensGetBucket(m);
+    const mKey = String(nama || "");
+    if (!b.mAll[mKey]) b.mAll[mKey] = _ensInitStat();
+    if (!Array.isArray(b.mSlot[mKey]) || b.mSlot[mKey].length !== 4) {
+      b.mSlot[mKey] = [_ensInitStat(), _ensInitStat(), _ensInitStat(), _ensInitStat()];
+    }
+    const startT = Math.floor((10 - m) / 2);
+    for (let s = 0; s < 4; s++) {
+      const d10 = Array.isArray(rawRankingsBySlot[s]) ? rawRankingsBySlot[s].map(Number) : [];
+      if (d10.length !== 10) continue;
+      const actualD = parseInt(h[s], 10);
+      const hits = {
+        normal: d10.slice(0, m).includes(actualD) ? 1 : 0,
+        terbalik: d10.slice().reverse().slice(0, m).includes(actualD) ? 1 : 0,
+        tengah: d10.slice(startT, startT + m).includes(actualD) ? 1 : 0
+      };
+      for (const dir of ["normal", "terbalik", "tengah"]) {
+        const v = hits[dir];
+        b.gAll[dir].h = b.gAll[dir].h * decay + v;
+        b.gAll[dir].t = b.gAll[dir].t * decay + 1;
+        b.gSlot[s][dir].h = b.gSlot[s][dir].h * decay + v;
+        b.gSlot[s][dir].t = b.gSlot[s][dir].t * decay + 1;
+        b.mAll[mKey][dir].h = b.mAll[mKey][dir].h * decay + v;
+        b.mAll[mKey][dir].t = b.mAll[mKey][dir].t * decay + 1;
+        b.mSlot[mKey][s][dir].h = b.mSlot[mKey][s][dir].h * decay + v;
+        b.mSlot[mKey][s][dir].t = b.mSlot[mKey][s][dir].t * decay + 1;
+      }
+    }
+  }
+
   function computeAlienPrediction(nama) {
     const info = db.markets[nama] || { jadwal: "TIAP HARI", jam_result: "00:00", jam_tutup: "00:00:00 WIB", riwayat: [], paito_hist: [] };
     normalizeMarketData(info);
@@ -3651,8 +3759,11 @@
       slotRankings.push(probs.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob));
     }
 
-    // POLTAR 8D / 6D / 4D PER POSISI (AS, KOP, KEPALA, EKOR) — 6D & 4D memakai pola terbalik
-    const orderedRankings = slotRankings.map(r => (poltarN <= 6) ? [...r].reverse() : r);
+    // POLTAR 8D / 6D / 5D / 4D PER POSISI (AS, KOP, KEPALA, EKOR)
+    // Mode 6D/5D/4D memakai Ensemble Auto v1 (gabungan halus Normal + Terbalik + Tengah × Global + Per Pasaran + Per Slot)
+    const orderedRankings = (poltarN <= 6)
+      ? applyEnsembleAutoV1(nama, riw, slotRankings, poltarN)
+      : slotRankings;
     const poltar8D = orderedRankings.map(r => r.slice(0, poltarN).map(x => x.digit));
     const poltar8Weak = orderedRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
     const poltar8SlotProb = orderedRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
@@ -3779,7 +3890,7 @@
       isSleepDigit[d] = (n15 >= 4 && g >= 4);
 
       const freq15 = n15 > 0 ? appear15[d] / n15 : 0;
-      const score15 = 0.45 * trendScore15[d] + 0.42 * sleepScore15[d] + 0.13 * freq15;
+      const score15 = 0.35 * trendScore15[d] + 0.52 * sleepScore15[d] + 0.13 * freq15;
       const blended = n15 > 0
         ? (histFactor15 * score15 + (1 - histFactor15 * 0.85) * baseProbMap[d])
         : baseProbMap[d];
@@ -4311,6 +4422,7 @@
       poltar95Lines: p.poltar95.map(x => x.line),
       poltarLines: p.activePoltarLines.map(x => x.line),
       slotTopDigits: p.slotRankings.map(r => r.slice(0, 8).map(x => x.digit)),
+      rawSlotRankings10: p.slotRankings.map(r => r.map(x => x.digit)),
       compTops: p.compTops || null,
       engTopKBySlot: p.engTopKBySlot || null
     };
@@ -4673,9 +4785,11 @@
             <span style="font-size:10px; color:#94a3b8;">Bobot ${cov}%</span>
           </div>
           <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:5px;">${pills}</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:#94a3b8;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:10px; color:#94a3b8; gap:6px; flex-wrap:wrap;">
             <span>Str: <b style="color:#fff; font-family:monospace; font-size:12px;">${digs.join("")}</b></span>
-            <span style="color:#f87171;">Buang: <b>${weak.join(", ")}</b></span>
+            ${pN <= 6 && weak.length >= 2
+              ? `<span><span style="color:#fbbf24;">Waspada: <b>${weak.slice(0, 2).join(", ")}</b></span> • <span style="color:#f87171;">Buang: <b>${weak.slice(2).join(", ")}</b></span></span>`
+              : `<span style="color:#f87171;">Buang: <b>${weak.join(", ")}</b></span>`}
           </div>
         </div>
       `;
@@ -6132,6 +6246,9 @@
           imported.eval_logs.forEach(x => { if (!seen.has(x.id)) { db.eval_logs.push(x); seen.add(x.id); } });
         }
         if (imported.saved_preds) db.saved_preds = { ...db.saved_preds, ...imported.saved_preds };
+        if (imported.ensemble_v1 && typeof imported.ensemble_v1 === "object") {
+          db.ensemble_v1 = imported.ensemble_v1;
+        }
         saveState(true, [], imported.markets);
         renderRekapTable();
         renderAlienView();
@@ -6972,7 +7089,7 @@
         <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">CB 1D</div><b style="color:#34d399;">${pct(cbHits)}%</b></div>
         <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">MK 2D</div><b style="color:#38bdf8;">${pct(mkHits)}%</b></div>
         <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">Naga 3D</div><b style="color:#d8b4fe;">${pct(nagaHits)}%</b></div>
-        <div style="background:rgba(245,158,11,0.12); padding:4px 2px; border-radius:7px; border:1px solid rgba(251,191,36,0.45);"><div style="color:#fde047;">BBFS</div><b style="color:#fbbf24;">${pct(bbfsHits)}%</b></div>
+        <div style="background:rgba(15,23,42,0.75); padding:4px 2px; border-radius:7px; border:1px solid rgba(148,163,184,0.12);"><div style="color:#94a3b8;">BBFS</div><b style="color:#fbbf24;">${pct(bbfsHits)}%</b></div>
       </div>
       ${(() => {
         if (!total) return "";
