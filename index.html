@@ -1256,14 +1256,14 @@
     return { locked: false, perspective: activePerspective, poltarDigitCount: poltarDigitCount, lockedAt: 0 };
   }
   function isEngineLocked() {
-    return Boolean(getEngineLockState().locked);
+    return false;
   }
   function applyEngineLockOnBoot() {
     const lk = getEngineLockState();
     if (lk && lk.locked) {
-      if (lk.perspective) activePerspective = lk.perspective;
       if ([8, 6, 5, 4].includes(Number(lk.poltarDigitCount))) poltarDigitCount = Number(lk.poltarDigitCount);
-      if (db) db.engine_lock = { ...lk };
+      if (db) db.engine_lock = { locked: false, perspective: "KONSENSUS", poltarDigitCount: poltarDigitCount, lockedAt: 0 };
+      try { localStorage.removeItem(ENGINE_LOCK_KEY); } catch (_) {}
     }
   }
   let currentActiveTab = "ALIEN";
@@ -3759,11 +3759,37 @@
       slotRankings.push(probs.map((prob, digit) => ({ digit, prob })).sort((a, b) => b.prob - a.prob));
     }
 
+    // Anti-pola-kembar untuk pasaran riwayat tipis (< 4 putaran): campur 35% pengaruh 3 slot tetangga
+    const effectiveSlotRankings = (riw.length < 4 && /^\d{4}$/.test(last4))
+      ? slotRankings.map((r, p) => {
+          const digitsA = last4.split("").map(Number);
+          const others = [0, 1, 2, 3].filter(i => i !== p);
+          const crossRaw = Array(10).fill(0);
+          for (const o of others) {
+            const dO = digitsA[o];
+            const nbArr = slotRankings[o];
+            for (let d = 0; d < 10; d++) {
+              const dist = Math.min(Math.abs(d - dO), 10 - Math.abs(d - dO));
+              const nbItem = nbArr.find(x => x.digit === d);
+              const nbProb = nbItem ? nbItem.prob : 0.1;
+              crossRaw[d] += nbProb * 0.65 + (1 - dist / 5) * 0.035;
+            }
+          }
+          const maxC = Math.max(...crossRaw) || 1;
+          const maxP = Math.max(...r.map(x => x.prob)) || 1;
+          const alpha = 0.35;
+          return r.map(x => ({
+            digit: x.digit,
+            prob: (1 - alpha) * (x.prob / maxP) + alpha * (crossRaw[x.digit] / maxC)
+          })).sort((a, b) => b.prob - a.prob);
+        })
+      : slotRankings;
+
     // POLTAR 8D / 6D / 5D / 4D PER POSISI (AS, KOP, KEPALA, EKOR)
     // Mode 6D/5D/4D memakai Ensemble Auto v1 (gabungan halus Normal + Terbalik + Tengah × Global + Per Pasaran + Per Slot)
     const orderedRankings = (poltarN <= 6)
-      ? applyEnsembleAutoV1(nama, riw, slotRankings, poltarN)
-      : slotRankings;
+      ? applyEnsembleAutoV1(nama, riw, effectiveSlotRankings, poltarN)
+      : effectiveSlotRankings;
     const poltar8D = orderedRankings.map(r => r.slice(0, poltarN).map(x => x.digit));
     const poltar8Weak = orderedRankings.map(r => r.slice(poltarN, 10).map(x => x.digit));
     const poltar8SlotProb = orderedRankings.map(r => r.slice(0, poltarN).reduce((acc, x) => acc + x.prob, 0));
@@ -4804,11 +4830,10 @@
               ${[8, 6, 5, 4].map(n => {
                 const isAct = pN === n;
                 const lockedOther = isEngineLocked() && !isAct;
-                return `<button onclick="setPoltarDigitCount(${n})" style="padding:3px 9px; border-radius:6px; border:1px solid ${lockedOther ? "#475569" : "#fbbf24"}; background:${isAct ? "#fbbf24" : "#0f172a"}; color:${isAct ? "#0f172a" : (lockedOther ? "#64748b" : "#fde047")}; font-size:10px; font-weight:900; cursor:${lockedOther ? "not-allowed" : "pointer"}; opacity:${lockedOther ? "0.45" : "1"};">${n}D${(isEngineLocked() && isAct) ? " 🔒" : ""}</button>`;
+                return `<button onclick="setPoltarDigitCount(${n})" style="padding:3px 9px; border-radius:6px; border:1px solid ${lockedOther ? "#475569" : "#fbbf24"}; background:${isAct ? "#fbbf24" : "#0f172a"}; color:${isAct ? "#0f172a" : (lockedOther ? "#64748b" : "#fde047")}; font-size:10px; font-weight:900; cursor:${lockedOther ? "not-allowed" : "pointer"}; opacity:${lockedOther ? "0.45" : "1"};">${n}D</button>`;
               }).join("")}
               <button onclick="toggleGlobalFlow()" title="Campur 35% tren urutan result terbaru lintas 183 pasaran (65% tetap per pasaran)" style="padding:3px 8px; border-radius:6px; border:1px solid ${isEngineLocked() ? "#475569" : (globalFlowEnabled ? "#38bdf8" : "rgba(148,163,184,0.35)")}; background:${globalFlowEnabled ? "rgba(14,116,144,0.65)" : "#0f172a"}; color:${isEngineLocked() ? "#64748b" : (globalFlowEnabled ? "#e0f2fe" : "#94a3b8")}; font-size:10px; font-weight:800; cursor:${isEngineLocked() ? "not-allowed" : "pointer"}; opacity:${isEngineLocked() ? "0.55" : "1"}; margin-left:3px;">🌐 Global: ${globalFlowEnabled ? "ON" : "OFF"}</button>
             </div>
-            <button onclick="toggleEngineLock()" style="flex-shrink:0; padding:3px 9px; border-radius:7px; border:1px solid ${isEngineLocked() ? "#10b981" : "rgba(245,158,11,0.55)"}; background:${isEngineLocked() ? "rgba(6,78,59,0.85)" : "rgba(69,26,3,0.75)"}; color:${isEngineLocked() ? "#6ee7b7" : "#fde68a"}; font-size:10px; font-weight:900; cursor:pointer; white-space:nowrap;">${isEngineLocked() ? `🔒 ${pN}D Terkunci` : `🔓 Lock ${pN}D`}</button>
           </div>
           <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">Format Poltar (${pN}D): <b id="bh-poltar8-fmt-text" style="font-family:monospace; color:#38bdf8; font-size:13px;">${poltarFormatStar}</b></div>
         </div>
@@ -6210,15 +6235,60 @@
   };
 
   window.exportFullDbJson = function() {
-    const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `Backup_Mesin_Alien_v11_${getTglHariPkl().tgl}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    try {
+      const jsonStr = JSON.stringify(db, null, 2);
+      const fileName = `Backup_Mesin_Alien_v11_${getTglHariPkl().tgl}.json`;
+      const blob = new Blob([jsonStr], { type: "application/json" });
+
+      // 1) Web Share API (paling andal di Android HP / PWA untuk simpan ke File Manager atau kirim langsung)
+      if (typeof File === "function" && navigator && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+        try {
+          const shareFile = new File([blob], fileName, { type: "application/json" });
+          if (navigator.canShare({ files: [shareFile] })) {
+            navigator.share({ files: [shareFile], title: fileName })
+              .then(() => showMiniToast("💾 Backup JSON dibagikan/disimpan", "ok"))
+              .catch(() => {});
+            return;
+          }
+        } catch (_) {}
+      }
+
+      // 2) Fallback unduhan langsung + tunda revokeObjectURL agar browser mobile tidak membatalkan download
+      let downloadStarted = false;
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        downloadStarted = true;
+        setTimeout(() => {
+          try { if (a.parentNode) a.parentNode.removeChild(a); } catch (_) {}
+          try { URL.revokeObjectURL(url); } catch (_) {}
+        }, 2500);
+      } catch (_) {}
+
+      if (downloadStarted) {
+        showMiniToast(`💾 Mengunduh ${fileName}...`, "ok");
+      }
+
+      // 3) Jika APK/WebView/Pratinjau memblokir download Blob, beri dialog salin teks + info jelas
+      if (typeof bhNotify === "function") {
+        const kb = (jsonStr.length / 1024).toFixed(1);
+        const dlg = document.getElementById("bh-inline-dialog");
+        const cBox = document.getElementById("bh-dlg-copybox");
+        bhNotify(`File ${fileName} (${kb} KB) telah diproses. Jika tidak muncul di folder Unduhan (mis. di APK WebView/Pratinjau), salin teks JSON di kotak bawah ini:`, "💾 Backup JSON");
+        if (dlg && cBox) {
+          cBox.style.display = "block";
+          cBox.value = jsonStr;
+        }
+      }
+    } catch (e) {
+      showMiniToast("❌ Gagal membuat Backup JSON", "warn");
+    }
   };
 
   window.importFullDbJson = function(inputEl) {
@@ -7042,10 +7112,58 @@
   };
 
   window.downloadRekapCsv = function() {
-    if (!db.rekap_harian.length) return bhNotify("Belum ada data rekap.");
-    const lines = ["Tanggal,Hari,Pukul_WIB,Pasaran,Result,Sumber", ...db.rekap_harian.map(r => `"${r.tanggal}","${r.hari}","${r.pukul}","${r.pasaran}","${r.result}","${r.sumber || "Live"}"`)];
-    const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" }), url = URL.createObjectURL(blob);
-    const a = document.createElement("a"); a.href = url; a.download = `Rekap_24J_v11_${getTglHariPkl().tgl}.csv`; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    try {
+      if (!db.rekap_harian.length) return bhNotify("Belum ada data rekap.");
+      const lines = ["Tanggal,Hari,Pukul_WIB,Pasaran,Result,Sumber", ...db.rekap_harian.map(r => `"${r.tanggal}","${r.hari}","${r.pukul}","${r.pasaran}","${r.result}","${r.sumber || "Live"}"`)];
+      const csvStr = lines.join("\n");
+      const fileName = `Rekap_24J_v11_${getTglHariPkl().tgl}.csv`;
+      const blob = new Blob([csvStr], { type: "text/csv;charset=utf-8;" });
+
+      if (typeof File === "function" && navigator && typeof navigator.share === "function" && typeof navigator.canShare === "function") {
+        try {
+          const shareFile = new File([blob], fileName, { type: "text/csv" });
+          if (navigator.canShare({ files: [shareFile] })) {
+            navigator.share({ files: [shareFile], title: fileName })
+              .then(() => showMiniToast("📥 File CSV dibagikan/disimpan", "ok"))
+              .catch(() => {});
+            return;
+          }
+        } catch (_) {}
+      }
+
+      let downloadStarted = false;
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fileName;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        downloadStarted = true;
+        setTimeout(() => {
+          try { if (a.parentNode) a.parentNode.removeChild(a); } catch (_) {}
+          try { URL.revokeObjectURL(url); } catch (_) {}
+        }, 2500);
+      } catch (_) {}
+
+      if (downloadStarted) {
+        showMiniToast(`📥 Mengunduh ${fileName}...`, "ok");
+      }
+
+      if (typeof bhNotify === "function") {
+        const dlg = document.getElementById("bh-inline-dialog");
+        const cBox = document.getElementById("bh-dlg-copybox");
+        bhNotify(`File ${fileName} (${db.rekap_harian.length} baris) telah diproses. Jika tidak muncul di folder Unduhan, salin teks CSV di kotak bawah ini:`, "📥 Export CSV");
+        if (dlg && cBox) {
+          cBox.style.display = "block";
+          cBox.value = csvStr;
+        }
+      }
+    } catch (e) {
+      showMiniToast("❌ Gagal membuat file CSV", "warn");
+    }
   };
 
   window.resetAllCooldowns = function() { db.cooldown = {}; saveState(true); renderAlienView(); bhNotify("Cooldown direset."); };
@@ -7260,7 +7378,57 @@
 
     updateQuickClosingBar(w);
     if (currentActiveTab === "DASBOR" && typeof updateDasborView === "function") updateDasborView();
+    checkAutoSwitchClosedMarket(w);
   }
+  let __lastTrackedMkt = "";
+  let __lastTrackedOpen = null;
+  function findNextOpenMarket(excludeName, nowW) {
+    const refW = nowW || getTglHariPkl().w;
+    let bestName = "";
+    let bestDiff = Infinity;
+    for (const [mName, mInfo] of Object.entries(db.markets || {})) {
+      if (mName === excludeName) continue;
+      const cd = computeMarketCountdown(mName, mInfo, refW);
+      if (!cd || cd.libur || cd.alreadyResulted || !cd.isOpen) continue;
+      const d = Number(cd.diffCloseSec);
+      if (Number.isFinite(d) && d > 0 && d < bestDiff) {
+        bestDiff = d;
+        bestName = mName;
+      }
+    }
+    return bestName;
+  }
+  function checkAutoSwitchClosedMarket(w) {
+    if (!activeAlienMarket || !db.markets || !db.markets[activeAlienMarket]) return;
+    const curCd = computeMarketCountdown(activeAlienMarket, db.markets[activeAlienMarket], w);
+    const isNowOpen = Boolean(curCd && !curCd.libur && !curCd.alreadyResulted && curCd.isOpen && curCd.diffCloseSec > 0);
+    if (activeAlienMarket !== __lastTrackedMkt) {
+      __lastTrackedMkt = activeAlienMarket;
+      __lastTrackedOpen = isNowOpen;
+      return;
+    }
+    if (__lastTrackedOpen === true && !isNowOpen) {
+      __lastTrackedOpen = false;
+      if (currentActiveTab === "ALIEN") {
+        const nextMkt = findNextOpenMarket(activeAlienMarket, w);
+        if (nextMkt) {
+          const prevMkt = activeAlienMarket;
+          activeAlienMarket = nextMkt;
+          const inp = document.getElementById("alien-market-input");
+          if (inp) inp.value = formatMarketLabel(nextMkt);
+          const nextCd = computeMarketCountdown(nextMkt, db.markets[nextMkt], w);
+          __lastTrackedMkt = nextMkt;
+          __lastTrackedOpen = Boolean(nextCd && !nextCd.libur && !nextCd.alreadyResulted && nextCd.isOpen);
+          saveUiState();
+          renderAlienView();
+          showMiniToast(`⏭️ ${formatMarketLabel(prevMkt)} tutup → ${formatMarketLabel(nextMkt)}`, "info");
+        }
+      }
+    } else if (isNowOpen) {
+      __lastTrackedOpen = true;
+    }
+  }
+
 
   let deferredPwaPrompt = null;
   window.addEventListener("beforeinstallprompt", function(e) {
@@ -7300,6 +7468,11 @@
     if (typeof savedUiState.autoSelectBestEngine === "boolean") autoSelectBestEngine = savedUiState.autoSelectBestEngine;
     if (savedUiState.activeMarket && db.markets[savedUiState.activeMarket]) {
       activeAlienMarket = savedUiState.activeMarket;
+      const bootCd = computeMarketCountdown(activeAlienMarket, db.markets[activeAlienMarket], getTglHariPkl().w);
+      if (!bootCd || bootCd.libur || bootCd.alreadyResulted || !bootCd.isOpen) {
+        const openBoot = findNextOpenMarket(activeAlienMarket, getTglHariPkl().w);
+        if (openBoot) activeAlienMarket = openBoot;
+      }
     }
     if (savedUiState.activePerspective && ["DEFAULT", "ELIMINASI", "STRUKTUR", "TIMEWAVE", "ENSEMBLE", "DUALFILTER"].includes(savedUiState.activePerspective)) {
       activePerspective = savedUiState.activePerspective;
